@@ -134,7 +134,7 @@ const accepts = (shop: Shop, method: PaymentMethod) => (shop.pay ? shop.pay.incl
  * shop in the bag has published details for. A shop that has added no MoMo or Airtel number keeps the plain Mobile
  * Money to its own number, so an item can always be bought.
  */
-export function checkoutMethods(shops: (Shop | null | undefined)[], onlineEnabled: boolean) {
+export function checkoutMethods(shops: (Shop | null | undefined)[], onlineEnabled: boolean, off: string[] = []) {
   const every = (method: PaymentMethod) => shops.length > 0 && shops.every((s) => !!s && accepts(s, method));
   const allowed = new Set<PaymentMethod>();
   if (onlineEnabled) allowed.add('online');
@@ -142,7 +142,8 @@ export function checkoutMethods(shops: (Shop | null | undefined)[], onlineEnable
   if (shops.some((s) => !s || (!accepts(s, 'mtn_momo') && !accepts(s, 'airtel_money')))) allowed.add('mobile_money');
   allowed.add('cash_on_delivery');
   allowed.add('pickup');
-  return PAYMENT_METHODS.filter((m) => allowed.has(m.value));
+  // Ways the main admin switched off (Admin → Features → Ways to pay) are never offered.
+  return PAYMENT_METHODS.filter((m) => allowed.has(m.value) && !off.includes(m.value));
 }
 
 export const ORDER_STATUSES: { value: OrderStatus; label: string }[] = [
@@ -201,7 +202,7 @@ export function useOrders(as: 'buyer' | 'seller') {
   return orders;
 }
 
-export type PaymentConfig = { enabled: boolean; currency: string; rate: number; methods: string[] };
+export type PaymentConfig = { enabled: boolean; currency: string; rate: number; methods: string[]; off?: string[] };
 
 /** Whether online payment (card / Mobile Money) is switched on, and in which currency. */
 export function usePaymentConfig() {

@@ -11,7 +11,7 @@ import { CommentReportsAdmin } from '@/components/admin/comment-reports-admin';
 
 import { MonetizationAdmin } from '@/components/admin/monetization-admin';
 import { OrderProblemsAdmin, SettlementsAdmin } from '@/components/admin/settlements-admin';
-import { AccountsAdmin, AdminLog, AdminsAdmin, FeaturesAdmin, PoliciesAdmin, RulesAdmin, VerificationsAdmin } from '@/components/admin/control-admin';
+import { AccountsAdmin, AdminLog, AdminsAdmin, FeaturesAdmin, PaymentMethodsAdmin, PoliciesAdmin, RulesAdmin, VerificationsAdmin } from '@/components/admin/control-admin';
 import { ComplianceAdmin } from '@/components/admin/compliance-admin';
 import { AiLearningAdmin } from '@/components/admin/ai-learning-admin';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -614,7 +614,7 @@ export default function AdminPage() {
     { value: 'moderation', label: 'Moderation', icon: Scale, show: has('moderation'), body: <div className="space-y-6"><CommentReportsAdmin /><AppealsAdmin /></div> },
     { value: 'accounts', label: 'Accounts', icon: UserCog, show: has('users'), body: <div className="space-y-6"><VerificationsAdmin /><AccountsAdmin /></div> },
     { value: 'money', label: 'Money & ads', icon: Wallet, show: has('money') || has('ads'), body: <div className="space-y-6">{has('money') && <WithdrawalsAdmin />}{has('money') && <OrderProblemsAdmin />}{has('money') && <SettlementsAdmin />}{has('money') && <TipsAdmin />}{has('money') && <SharesAdmin />}{has('money') && <CoinsAdmin />}<MonetizationAdmin /></div> },
-    { value: 'features', label: 'Features', icon: SlidersHorizontal, show: has('features'), body: <FeaturesAdmin features={me.features} /> },
+    { value: 'features', label: 'Features', icon: SlidersHorizontal, show: has('features'), body: <div className="space-y-6"><FeaturesAdmin features={me.features} /><PaymentMethodsAdmin /></div> },
     { value: 'rules', label: 'Rules & policies', icon: ScrollText, show: has('policies') || has('content'), body: <div className="space-y-6">{has('content') && <BrandAdmin />}{has('policies') && <><ComplianceAdmin /><RulesAdmin /><PoliciesAdmin /></>}</div> },
     { value: 'admins', label: 'Admins', icon: ShieldCheck, show: me.level === 1, body: <div className="space-y-6"><AdminsAdmin allPerms={me.allPerms} /><AdminLog /></div> },
     { value: 'security', label: 'Security', icon: ShieldAlert, show: has('platform'), body: <SecurityAdmin main={me.level === 1} /> },

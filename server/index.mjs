@@ -430,6 +430,11 @@ function ownProduct(user, id) {
 // paid by hand: the buyer sends the money to the shop's own MTN MoMo, Airtel Money, PayPal or bank account, fills in
 // what the shop needs to find it (paymentDetails), and the shop confirms the money arrived.
 const PAYMENT_METHODS = ['online', 'mtn_momo', 'airtel_money', 'paypal', 'bank_transfer', 'mobile_money', 'cash_on_delivery', 'pickup'];
+// Each way to pay can be switched off by the main admin (Admin → Features → Ways to pay); all are on until then.
+// A switched-off way disappears from checkout and the server refuses new orders with it; orders already placed with
+// it carry on as they were.
+const paymentSwitches = () => ({ ...Object.fromEntries(PAYMENT_METHODS.map((m) => [m, true])), ...(parse(db.prepare("select value from app_config where key = 'payment_methods'").get()?.value) ?? {}) });
+const paymentMethodOn = (method) => paymentSwitches()[method] !== false;
 const PAYMENT_LABELS = {
   online: 'paid online (card / Mobile Money)',
   mtn_momo: 'MTN MoMo to the shop',
@@ -2335,6 +2340,7 @@ route('POST', '/api/orders', ({ user, body }) => {
   const lines = Array.isArray(body.items) ? body.items : [];
   if (!lines.length || lines.length > 50) fail(400, 'invalid_order', 'Your cart is empty.');
   if (!PAYMENT_METHODS.includes(body.paymentMethod)) fail(400, 'invalid_payment', 'Choose a payment method.');
+  if (!paymentMethodOn(body.paymentMethod)) fail(400, 'payment_off', 'This way to pay is not available. Choose another one.');
   if (body.paymentMethod === 'online' && !paymentsEnabled()) fail(400, 'payments_off', 'Online payment is not available yet. Choose another way to pay.');
   const delivery = Object.fromEntries(Object.entries(body.delivery ?? {}).map(([k, v]) => [k, String(v ?? '').trim().slice(0, 300)]));
   if (!delivery.fullName || !delivery.phone || !delivery.city || !delivery.street) fail(400, 'incomplete_delivery', 'Please fill in the delivery address.');
@@ -3055,7 +3061,9 @@ route('POST', '/api/seller/products/bulk', ({ user, body }) => {
 
 route('GET', '/api/payments/config', () => {
   const { currency, rate } = paymentSettings();
-  return { enabled: paymentsEnabled(), currency, rate, methods: currency === 'RWF' ? ['card', 'mobile_money'] : ['card'] };
+  // `enabled` is online payment, which also needs the payment keys; `off` lists the ways the main admin switched off.
+  const off = PAYMENT_METHODS.filter((m) => !paymentMethodOn(m));
+  return { enabled: paymentsEnabled() && paymentMethodOn('online'), currency, rate, methods: currency === 'RWF' ? ['card', 'mobile_money'] : ['card'], off };
 });
 
 function markPaid(payment, providerRef) {
@@ -5315,6 +5323,24 @@ route('PUT', '/api/admin/features', ({ user, body }) => {
   logAdmin(user, 'features', Object.entries(body ?? {}).map(([k, v]) => `${k} ${v ? 'on' : 'off'}`).join(', '));
   broadcast('features');
   return next;
+});
+
+// Ways to pay, on or off: the main admin only, since it decides how money reaches Saligue and the shops. At least one
+// way stays on, or nothing could be bought at all.
+route('GET', '/api/admin/payment-methods', ({ user }) => {
+  requireAdmin(user, 'features');
+  return { switches: paymentSwitches(), canChange: user.admin_level === 1, onlineReady: paymentsEnabled() };
+});
+route('PUT', '/api/admin/payment-methods', ({ user, body }) => {
+  requireAdmin(user, 'features');
+  if (user.admin_level !== 1) fail(403, 'main_admin_only', 'Only the main admin can switch ways to pay on or off.');
+  const next = paymentSwitches();
+  for (const m of PAYMENT_METHODS) if (typeof body?.[m] === 'boolean') next[m] = body[m];
+  if (!PAYMENT_METHODS.some((m) => next[m] !== false)) fail(400, 'last_method', 'Keep at least one way to pay on, or nothing can be bought.');
+  saveConfig('payment_methods', next);
+  logAdmin(user, 'ways to pay', Object.entries(body ?? {}).filter(([m]) => PAYMENT_METHODS.includes(m)).map(([m, v]) => `${m} ${v ? 'on' : 'off'}`).join(', '));
+  broadcast('products');
+  return { switches: next, canChange: true, onlineReady: paymentsEnabled() };
 });
 
 // Policies: the text of each policy page can be edited (headings and paragraphs); empty = Saligue's default text.

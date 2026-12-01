@@ -4,7 +4,7 @@
 // the app is in. It spends this account's own DeepSeek key when it has one (Settings → Your AI key → server/ai-keys.mjs),
 // Saligue's otherwise. The rules stay on the server (/api/ai/write), so the app can never make the AI invent a brand,
 // a measurement or a return policy.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import { friendlyError } from '@/lib/errors';
@@ -33,6 +33,11 @@ export function WriteWithAi({ facts, hasText, onWrite }: { facts: ItemFacts; has
   const { toast } = useToast();
   const lang = useLang();
   const [busy, setBusy] = useState(false);
+  // Shown only when Saligue's own AI key is set on the server: sellers are never asked to bring a key of their own.
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    api<{ deepseek?: { source?: string } }>('/ai/keys').then((r) => setAvailable(!!r.deepseek?.source && r.deepseek.source !== 'none')).catch(() => setAvailable(false));
+  }, []);
 
   const write = async () => {
     if (busy) return;
@@ -57,8 +62,8 @@ export function WriteWithAi({ facts, hasText, onWrite }: { facts: ItemFacts; has
       if (error instanceof ApiError && error.code === 'no_key') {
         toast({
           variant: 'destructive',
-          title: 'No AI key yet',
-          description: 'Add your DeepSeek key in Settings → Your AI key, then write it again.',
+          title: 'AI writing is not available',
+          description: 'Write the description yourself for now.',
         });
       } else {
         toast({ variant: 'destructive', title: 'AI could not write it', description: friendlyError(error) });
@@ -68,6 +73,7 @@ export function WriteWithAi({ facts, hasText, onWrite }: { facts: ItemFacts; has
     }
   };
 
+  if (!available) return null;
   return (
     <Button type="button" variant="secondary" size="sm" onClick={write} disabled={busy} aria-live="polite">
       {busy ? <Loader2 className="animate-spin" /> : <Sparkles />}

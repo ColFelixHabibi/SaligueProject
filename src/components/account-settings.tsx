@@ -8,7 +8,6 @@ import { SignInActivity } from '@/components/sign-in-activity';
 import { TwoFactorCard } from '@/components/two-factor-card';
 
 import { PersonalisationCard } from '@/components/personalisation-card';
-import { AiKeyCard } from '@/components/ai-key-card';
 import { ProfilePhotoField } from '@/components/profile-photo-field';
 import { friendlyError } from '@/lib/errors';
 
@@ -118,7 +117,6 @@ export function AccountSettings() {
   return (
     <div className="grid gap-6">
       <PersonalisationCard />
-      <AiKeyCard />
       <SignInActivity />
       <TwoFactorCard userId={user?.uid} />
       <BlockedCard />

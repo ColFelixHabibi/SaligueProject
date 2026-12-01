@@ -76,7 +76,7 @@ export default function CheckoutPage() {
   const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   // A way to pay by hand shows up only when every shop in the bag has added the details it needs (its MoMo,
   // Airtel, PayPal or bank details), so no shopper is sent to an account that does not exist.
-  const methods = checkoutMethods(shops.map((items) => items[0].shop), !!payConfig?.enabled);
+  const methods = checkoutMethods(shops.map((items) => items[0].shop), !!payConfig?.enabled, payConfig?.off ?? []);
   // Nothing chosen yet means the first way offered: paying online when it is switched on, else MoMo and the rest.
   const chosen = PAYMENT_METHODS.find((m) => m.value === payment) ?? methods[0];
 

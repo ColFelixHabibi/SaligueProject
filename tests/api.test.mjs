@@ -2683,6 +2683,31 @@ describe('a suspended account', () => {
     assert.ok(!(await call('/me/notifications', { token: sub.token })).json.some((n) => n.title.startsWith('Security:')), "every admin's security alerts go");
   });
 
+  test('the main admin switches ways to pay on and off; checkout and orders follow', async () => {
+    const main = await register('Payments Main Admin');
+    await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', main.id);
+    const sub = await register('Payments Sub Admin');
+    await sql(`update users set admin = 1, two_factor = 1, admin_level = 2, admin_perms = '["features"]' where id = ?`, sub.id);
+    const buyer = await register('Payments Buyer');
+    const [product] = (await call('/products?limit=1')).json;
+    const order = () => call('/orders', { token: buyer.token, body: { items: [{ productId: product.id, quantity: 1 }], paymentMethod: 'pickup', delivery: { fullName: 'Buyer', phone: '0780000000', city: 'Kigali', street: 'KN 1 Ave' } } });
+
+    assert.equal((await call('/admin/payment-methods', { token: sub.token })).json.canChange, false, 'other admins only see them');
+    assert.equal((await call('/admin/payment-methods', { method: 'PUT', token: sub.token, body: { pickup: false } })).status, 403);
+    try {
+      assert.equal((await call('/admin/payment-methods', { method: 'PUT', token: main.token, body: { pickup: false } })).status, 200);
+      assert.ok((await call('/payments/config')).json.off.includes('pickup'), 'checkout is told');
+      const refused = await order();
+      assert.equal(refused.status, 400);
+      assert.equal(refused.json.error.code, 'payment_off');
+      const all = Object.fromEntries(['online', 'mtn_momo', 'airtel_money', 'paypal', 'bank_transfer', 'mobile_money', 'cash_on_delivery', 'pickup'].map((m) => [m, false]));
+      assert.equal((await call('/admin/payment-methods', { method: 'PUT', token: main.token, body: all })).json.error?.code, 'last_method', 'one way always stays on');
+    } finally {
+      await call('/admin/payment-methods', { method: 'PUT', token: main.token, body: { pickup: true } });
+    }
+    assert.equal((await order()).status, 200, 'back on');
+  });
+
   test('the main admin can delete a test account at once, with its items; nobody else can', async () => {
     const main = await register('Main Delete Admin');
     await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', main.id);

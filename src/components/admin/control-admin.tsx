@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { PAYMENT_METHODS } from '@/lib/orders';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { api, apiUrl, getToken } from '@/lib/api';
@@ -60,6 +61,44 @@ export function FeaturesAdmin({ features }: { features: Record<string, string> }
             <Label htmlFor={`f-${key}`} className="min-w-0 flex-1 text-sm font-medium">{label}</Label>
             {state[key] !== false && <FeatureCountries label={label} rule={rules[key]} onSave={(r) => saveCountries(key, r)} />}
             <Switch id={`f-${key}`} checked={state[key] !== false} onCheckedChange={(v) => toggle(key, v)} />
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
+
+type PaymentSwitches = { switches: Record<string, boolean>; canChange: boolean; onlineReady: boolean };
+
+/** Ways to pay at checkout, on or off for everyone. Only the main admin changes them; other admins see them. */
+export function PaymentMethodsAdmin() {
+  const act = useAct();
+  const [data, setData] = useState<PaymentSwitches | null>(null);
+  useEffect(() => {
+    void api<PaymentSwitches>('/admin/payment-methods').then(setData).catch(() => {});
+  }, []);
+  const toggle = async (method: string, label: string, on: boolean) => {
+    const next = await act(() => api<PaymentSwitches>('/admin/payment-methods', { method: 'PUT', body: { [method]: on } }), `${label} ${on ? 'on' : 'off'}`);
+    if (next) setData(next);
+  };
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5 text-primary" /> Ways to pay</CardTitle>
+        <CardDescription>
+          A way turned off disappears from checkout at once, and the server refuses new orders with it. Orders already placed carry on.
+          {data && !data.canChange && ' Only the main admin can change these.'}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="divide-y">
+        {!data && <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />}
+        {data && PAYMENT_METHODS.map((m) => (
+          <div key={m.value} className="flex items-center justify-between gap-2 py-2.5">
+            <Label htmlFor={`pay-${m.value}`} className="min-w-0 flex-1 text-sm font-medium">
+              {m.label}
+              {m.value === 'online' && !data.onlineReady && <span className="block text-xs font-normal text-muted-foreground">Needs the payment keys in Platform before it shows at checkout.</span>}
+            </Label>
+            <Switch id={`pay-${m.value}`} disabled={!data.canChange} checked={data.switches[m.value] !== false} onCheckedChange={(v) => toggle(m.value, m.label, v)} />
           </div>
         ))}
       </CardContent>
