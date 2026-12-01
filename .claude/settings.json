@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//etc/saligue.env)",
+      "Read(//etc/saligue.env.*)",
+      "Read(//etc/saligue/**)",
+      "Read(./.env.local)",
+      "Read(./.env)",
+      "Read(//root/.cloudflared/**)",
+      "Read(//root/.ssh/**)",
+      "Read(./data/saligue.db*)",
+      "Read(//var/backups/saligue/**)",
+      "Bash(cat /etc/saligue.env*)",
+      "Bash(cat /etc/saligue/*)",
+      "Bash(cat .env*)",
+      "Bash(cat /root/.cloudflared/*)",
+      "Bash(cat /root/.ssh/*)",
+      "Bash(less /etc/saligue*)",
+      "Bash(head /etc/saligue*)",
+      "Bash(tail /etc/saligue*)",
+      "Bash(printenv*)",
+      "Bash(env)"
+    ]
+  }
+}
