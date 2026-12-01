@@ -35,18 +35,18 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:path="/" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/product" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/indeciana" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/looks" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/live" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/learn" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/challenge" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/profile" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/me" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/tag" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/register" />
-                <data android:scheme="https" android:host="78-47-151-100.sslip.io" android:pathPrefix="/invite" />
+                <data android:scheme="https" android:host="saligue.com" android:path="/" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/product" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/indeciana" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/looks" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/live" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/learn" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/challenge" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/profile" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/me" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/tag" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/register" />
+                <data android:scheme="https" android:host="saligue.com" android:pathPrefix="/invite" />
             </intent-filter>
             <!-- Google sign-in comes back here: Google will not sign in inside the app's WebView, so the app opens
                  /app-signin in the phone's browser, which returns com.indeciana.saligue://signin?code=… (one-time,

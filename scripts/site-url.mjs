@@ -2,7 +2,7 @@
 // /etc/saligue.env (SITE_URL=…) and not a hunt through the code:
 //   1. SALIGUE_SERVER or SITE_URL in the environment (a build run by hand, or CI),
 //   2. SITE_URL in /etc/saligue.env (the live server: the same file the running server reads),
-//   3. the address Saligue started on.
+//   3. Saligue's own domain (HOME_ADDRESS).
 // When that address is a Cloudflare quick tunnel that has since restarted under a new name, the new name (written
 // by the running server, server/tunnel.mjs) is used instead, so the next app build works with today's address.
 // Phones already installed keep the address they were built with, so an old address must keep being served
@@ -11,6 +11,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const FIRST_ADDRESS = 'https://78-47-151-100.sslip.io';
+// Saligue's own domain (from December 2026): what the apps claim for their links, and the address used when no
+// SITE_URL is configured. It reaches this server through a named Cloudflare tunnel (saligue-domain.service).
+export const HOME_ADDRESS = 'https://saligue.com';
 const QUICK = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 
 function configured() {
@@ -25,7 +28,7 @@ function configured() {
       // Not readable by this user: fall through to the first address.
     }
   }
-  return FIRST_ADDRESS;
+  return HOME_ADDRESS;
 }
 
 export function siteUrl() {

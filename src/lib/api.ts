@@ -17,7 +17,7 @@ const onDevice = () => typeof window !== 'undefined' && isNativeApp() && /^(http
 // and when that one stops answering it asks the fixed address (the server's own, the one live video already uses)
 // where Saligue is now (rediscover below).
 const SERVER_KEY = 'saligue-server';
-const FIXED_ORIGIN = (process.env.NEXT_PUBLIC_FIXED_URL || 'https://78-47-151-100.sslip.io').replace(/\/+$/, '');
+const FIXED_ORIGIN = (process.env.NEXT_PUBLIC_FIXED_URL || 'https://saligue.com').replace(/\/+$/, '');
 /** The server's address as this device knows it now (the app's remembered one; '' on the website, which is its own). */
 export const serverOrigin = () => apiOrigin();
 function apiOrigin() {

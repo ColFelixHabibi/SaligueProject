@@ -1382,11 +1382,28 @@ function alertInterested(before, after, deal = null) {
   }
 }
 
+/**
+ * Deletes items for good: the rows (likes, comments, views, sounds and ads go with them by cascade) and, at once, every
+ * photo, cut-out and video file they used, unless another row still points at it. The daily sweep would remove the
+ * files anyway, but a person who deletes an item expects its pictures to be gone now, not tomorrow.
+ * Orders keep their own copy of the name, price and picture, so past sales are untouched.
+ */
+function deleteProducts(ids) {
+  if (!ids.length) return 0;
+  const rows = ids.map((id) => db.prepare('select image, cutout, photos, video, video_poster from products where id = ?').get(id)).filter(Boolean);
+  const files = rows.flatMap((r) => [...JSON.stringify(r).matchAll(/\/media\/[A-Za-z0-9_.-]{1,120}/g)].map((m) => m[0]));
+  transaction(() => {
+    for (const id of ids) db.prepare('delete from products where id = ?').run(id);
+  });
+  releaseMedia(files);
+  broadcast('products');
+  return rows.length;
+}
+
 route('DELETE', '/api/products/([\\w-]+)', ({ user, params }) => {
   if (!user) fail(401, 'not_signed_in', 'Please sign in.');
   ownProduct(user, params[0]);
-  db.prepare('delete from products where id = ?').run(params[0]);
-  broadcast('products');
+  deleteProducts([params[0]]);
   return { ok: true };
 });
 
@@ -3023,18 +3040,13 @@ route('POST', '/api/seller/products/bulk', ({ user, body }) => {
   if (!ids.length) fail(400, 'invalid', 'Select at least one item.');
   const action = String(body.action);
   if (!['active', 'draft', 'archived', 'delete'].includes(action)) fail(400, 'invalid', 'Unknown action.');
-  let changed = 0;
+  const own = ids.filter((id) => db.prepare('select 1 from products where id = ? and seller_id = ?').get(id, user.id));
+  if (action === 'delete') return { changed: deleteProducts(own) };
   transaction(() => {
-    for (const id of ids) {
-      const product = db.prepare('select id from products where id = ? and seller_id = ?').get(id, user.id);
-      if (!product) continue;
-      if (action === 'delete') db.prepare('delete from products where id = ?').run(id);
-      else db.prepare('update products set status = ? where id = ?').run(action, id);
-      changed += 1;
-    }
+    for (const id of own) db.prepare('update products set status = ? where id = ?').run(action, id);
   });
   broadcast('products');
-  return { changed };
+  return { changed: own.length };
 });
 
 // ---------------------------------------------------------------------------
@@ -5572,7 +5584,9 @@ route('GET', '/api/admin/users', ({ user, url }) => {
   // "suspended" lists every account in one of the three steps, most urgent first, instead of a name search.
   const rows = url.searchParams.get('only') === 'suspended'
     ? db.prepare("select * from users where suspended = 1 and email not like 'deleted-%' order by (closure_requested_at is null), (suspend_appeal_at is null), suspended_at desc limit 100").all()
-    : db.prepare("select * from users where is_guest = 0 and (lower(email) like ? or lower(display_name) like ? or lower(coalesce(shop, '')) like ?) order by created_at desc limit 50").all(q, q, q);
+    // Accounts already erased (kept only as "Deleted account" because orders point at them) are not listed: there is
+    // nothing left to suspend, restore or close, and every button on them answered "Account not found".
+    : db.prepare("select * from users where is_guest = 0 and email not like 'deleted-%' and (lower(email) like ? or lower(display_name) like ? or lower(coalesce(shop, '')) like ?) order by created_at desc limit 50").all(q, q, q);
   return rows.map((u) => adminAccountOut(u, user));
 });
 
@@ -5595,6 +5609,8 @@ function adminAccountOut(u, viewer) {
     appeal: u.suspend_appeal ?? null, appealAt: u.suspend_appeal_at ?? null,
     // Two-step sign-in: shown so an admin can see who is protected, and clear it when their inbox stopped working.
     twoFactor: !!u.two_factor,
+    // The main admin can delete an account at once (test accounts, demo shops), skipping the three steps.
+    canDeleteNow: viewer.admin_level === 1 && u.id !== viewer.id && u.admin_level !== 1,
     items: db.prepare('select count(*) as n from products where seller_id = ?').get(u.id).n,
     orders: db.prepare('select count(*) as n from orders where buyer_id = ?').get(u.id).n,
   };
@@ -5703,6 +5719,32 @@ route('POST', '/api/admin/users/([\\w-]+)/closure', ({ user, params, body }) => 
     return { ok: true };
   }
   fail(400, 'invalid', 'Choose request, cancel or confirm.');
+});
+
+// The main admin deletes an account at once, with everything in it (items and their photos and videos, lessons, lives,
+// chats, comments), exactly as a confirmed closure or the owner's own deletion would. Meant for test accounts and demo
+// shops: there is no notice and no second admin, so only the main admin may, and only after typing DELETE. Someone who
+// broke the rules goes through the three steps instead, which give them the chance to be heard. Refused while orders
+// are on their way or Saligue still owes the account money: a buyer waiting for a parcel, or a seller's earnings, must
+// not vanish with it.
+route('POST', '/api/admin/users/([\\w-]+)/delete', ({ user, params, body }) => {
+  requireAdmin(user, 'users');
+  if (user.admin_level !== 1) fail(403, 'main_admin_only', 'Only the main admin can delete an account at once. Use suspend → ask to close instead.');
+  const target = db.prepare('select * from users where id = ?').get(params[0]);
+  if (!target || target.email?.startsWith('deleted-') || target.is_guest) fail(404, 'not_found', 'Account not found.');
+  if (target.id === user.id) fail(400, 'self', 'You can’t delete your own account here.');
+  if (target.admin_level === 1) fail(403, 'forbidden', 'The main admin can’t be deleted.');
+  if (String(body.confirm ?? '').trim().toUpperCase() !== 'DELETE') fail(400, 'not_confirmed', 'Type DELETE to confirm.');
+  const open = db.prepare("select count(*) as n from orders where (buyer_id = ? or seller_id = ?) and status in ('placed', 'confirmed', 'shipped')").get(target.id, target.id).n;
+  if (open) fail(409, 'open_orders', `This account has ${open} order${open === 1 ? '' : 's'} still on the way. Finish or cancel them first.`);
+  syncWallets();
+  if (db.prepare("select 1 from withdrawals where user_id = ? and status = 'requested'").get(target.id)) fail(409, 'open_withdrawal', 'A payment to this account is still being sent. Wait until it arrives.');
+  const balance = balanceOf(target.id);
+  if (balance > 0) fail(409, 'balance', `Saligue still owes this account ${money(balance)}. Pay it out first.`);
+  const items = db.prepare('select count(*) as n from products where seller_id = ?').get(target.id).n;
+  eraseAccount(target, 'Deleted by the main admin');
+  logAdmin(user, 'deleted at once', `${target.email} (${items} item${items === 1 ? '' : 's'})`);
+  return { ok: true, items };
 });
 
 // A suspended person asks for a review from the sign-in screen. They prove the account is theirs the way they sign

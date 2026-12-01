@@ -228,10 +228,15 @@ describe('history, discounts and the 90-day deletion', () => {
     // Not during the notice, and not by the admin who asked (unless the main admin).
     assert.match(closure, /if \(target\.delete_after > now\(\)\) fail\(400, 'notice'/);
     assert.match(closure, /if \(target\.closure_requested_by === user\.id && user\.admin_level !== 1\) fail\(403, 'second_admin'/);
-    // The one routine that empties an account is reached from the owner deleting it and from a confirmed closure only.
+    // The one routine that empties an account is reached from the owner deleting it, from a confirmed closure, and from
+    // the main admin deleting a test account at once (typing DELETE) — never from anything else.
     const erasures = [...server.matchAll(/\beraseAccount\((?!user, note)/g)].length;
-    assert.equal(erasures, 2, 'eraseAccount is called from exactly two places');
+    assert.equal(erasures, 3, 'eraseAccount is called from exactly three places');
     assert.match(closure, /eraseAccount\(target, `Closed by Saligue after review/);
+    const now = routeBody("'/api/admin/users/([\\\\w-]+)/delete'");
+    assert.match(now, /if \(user\.admin_level !== 1\) fail\(403, 'main_admin_only'/);
+    assert.match(now, /!== 'DELETE'\) fail\(400, 'not_confirmed'/);
+    assert.match(now, /eraseAccount\(target, 'Deleted by the main admin'\)/);
     assert.doesNotMatch(server, /function eraseExpiredAccounts/, 'no timer erases accounts');
     // The hourly sweep only lifts suspensions that are over, and tells admins a closure waits for them.
     assert.match(server, /function sweepSuspensions\(\) \{/);

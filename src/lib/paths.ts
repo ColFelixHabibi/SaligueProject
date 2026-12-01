@@ -4,12 +4,12 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /**
- * The website's own address without the scheme ("78-47-151-100.sslip.io"), for showing a person where to go.
+ * The website's own address without the scheme ("saligue.com"), for showing a person where to go.
  * Inside the app the pages come from https://localhost, which is nobody's website, so the address baked in at
  * build time is used — the same fallback src/app/layout.tsx keeps. Written next to a <b> it is never empty.
  */
 export function siteHost() {
-  const baked = (process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://78-47-151-100.sslip.io')
+  const baked = (process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://saligue.com')
     .replace(/^[a-z]+:\/\//i, '')
     .replace(/\/+$/, '');
   if (typeof window === 'undefined') return baked;

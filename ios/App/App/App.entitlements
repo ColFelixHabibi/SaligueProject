@@ -8,7 +8,7 @@
 	     public/.well-known/apple-app-site-association (scripts/apple-association.mjs). -->
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:78-47-151-100.sslip.io</string>
+		<string>applinks:saligue.com</string>
 	</array>
 </dict>
 </plist>

@@ -25,7 +25,7 @@ import { SplashGate } from '@/components/splash';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 // The site's own address, so a shared card's picture is a link WhatsApp and Facebook can fetch instead of a
 // page-relative path they ignore.
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'https://78-47-151-100.sslip.io').replace(/\/+$/, '');
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'https://saligue.com').replace(/\/+$/, '');
 
 // The Android app (Capacitor) writes the system bar sizes onto <html> as soon as the page shows, before React
 // starts, and React then wipes them. This copies them into their own stylesheet the moment they arrive (and

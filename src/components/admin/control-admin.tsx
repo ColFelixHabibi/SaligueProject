@@ -204,6 +204,7 @@ type Account = {
   closureRequestedAt?: string | null; closureRequestedBy?: string | null; deleteAfter?: string | null; canConfirmClosure?: boolean;
   appeal?: string | null; appealAt?: string | null;
   twoFactor?: boolean;
+  canDeleteNow?: boolean;
 };
 
 const SUSPEND_FOR = [{ days: 1, label: '1 day' }, { days: 3, label: '3 days' }, { days: 7, label: '7 days' }, { days: 30, label: '30 days' }, { days: 0, label: 'Until reviewed' }];
@@ -260,6 +261,20 @@ export function AccountsAdmin() {
       action === 'request' ? 'Closure asked for' : action === 'confirm' ? 'Account deleted permanently' : 'Closure cancelled');
     void search();
   };
+  // Main admin only: the account goes at once, with its items — for test accounts and demo shops. Typing DELETE is
+  // the safeguard the three steps give everyone else.
+  const deleteNow = async (a: Account) => {
+    const typed = await ask({
+      title: `Delete ${a.name} now?`,
+      description: `The account is deleted at once with all its data: ${a.items} item${a.items === 1 ? '' : 's'} with their photos and videos, its shop, lessons, lives, chats and comments. Orders and money records stay, without its name or address. This cannot be undone. Type DELETE to confirm.`,
+      confirm: 'Delete now',
+      destructive: true,
+      input: { label: 'Type DELETE', value: '' },
+    });
+    if (typeof typed !== 'string') return;
+    await act(() => api(`/admin/users/${a.id}/delete`, { body: { confirm: typed } }), 'Account deleted');
+    void search();
+  };
   const step = (a: Account) =>
     a.closureRequestedAt
       ? `Step 2 · closure asked by ${a.closureRequestedBy ?? 'Saligue'} · ${a.canConfirmClosure ? 'ready for your check' : `notice ends ${day(a.deleteAfter)}`}`
@@ -297,6 +312,9 @@ export function AccountsAdmin() {
                   {a.closureRequestedAt && <Button size="sm" variant="ghost" onClick={() => closure(a, 'cancel')}>Keep</Button>}
                   {a.canConfirmClosure && <Button size="sm" variant="destructive" onClick={() => closure(a, 'confirm')}><Trash2 className="mr-1 h-4 w-4" /> Delete permanently</Button>}
                 </div>
+              )}
+              {a.canDeleteNow && (
+                <Button size="sm" variant="ghost" className="text-destructive" onClick={() => deleteNow(a)}><Trash2 className="mr-1 h-4 w-4" /> Delete now</Button>
               )}
               {a.twoFactor && (
                 <Button size="sm" variant="ghost" onClick={() => twoStep(a)}><ShieldCheck className="mr-1 h-4 w-4" /> Turn off two-step</Button>

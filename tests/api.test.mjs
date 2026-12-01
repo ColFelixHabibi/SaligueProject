@@ -2627,6 +2627,30 @@ describe('a suspended account', () => {
     assert.equal((await call('/auth/login', { body: { email, password: 'Test12345!' } })).status, 401, 'gone for good');
     assert.equal(await listed(main, person.id), undefined);
   });
+
+  test('the main admin can delete a test account at once, with its items; nobody else can', async () => {
+    const main = await register('Main Delete Admin');
+    await sql('update users set admin = 1, admin_level = 1 where id = ?', main.id);
+    const sub = await register('Sub Delete Admin');
+    await sql(`update users set admin = 1, admin_level = 2, admin_perms = '["users"]' where id = ?`, sub.id);
+    const shop = await register('Test Shop To Delete', 'seller');
+    const [item] = (await call('/products?limit=1')).json;
+    await sql('update products set seller_id = ? where id = ?', shop.id, item.id);
+    const search = async (admin) => (await call(`/admin/users?q=${encodeURIComponent(shop.user.email)}`, { token: admin.token })).json;
+
+    assert.equal((await search(main))[0].canDeleteNow, true);
+    assert.equal((await search(sub))[0].canDeleteNow, false, 'a sub-admin uses the three steps');
+    assert.equal((await call(`/admin/users/${shop.id}/delete`, { token: sub.token, body: { confirm: 'DELETE' } })).status, 403);
+    assert.equal((await call(`/admin/users/${shop.id}/delete`, { token: main.token, body: { confirm: 'yes' } })).status, 400, 'DELETE must be typed');
+    assert.equal((await call(`/admin/users/${main.id}/delete`, { token: main.token, body: { confirm: 'DELETE' } })).status, 400, 'not yourself');
+
+    const done = await call(`/admin/users/${shop.id}/delete`, { token: main.token, body: { confirm: 'delete' } });
+    assert.equal(done.status, 200, JSON.stringify(done.json));
+    assert.equal(done.json.items, 1);
+    assert.equal((await call(`/products/${item.id}`)).status, 404, 'its items go with it');
+    assert.equal((await call('/auth/login', { body: { email: shop.user.email, password: 'Test12345!' } })).status, 401, 'gone for good');
+    assert.deepEqual(await search(main), [], 'not listed, not even as "Deleted account"');
+  });
 });
 
 // Item sounds can be reused: the same sound on many items is one sound (its key), with a page of the items using it

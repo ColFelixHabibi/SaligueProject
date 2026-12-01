@@ -355,6 +355,22 @@ export function serverChecks() {
   return checks.map((c) => ({ ...c, handled: !c.ok && handled.has(c.key) }));
 }
 
+/**
+ * How many addresses fail2ban has banned from SSH (now, and since it started), or null when it cannot be asked.
+ * The website's own blocks (blocked_ips) never include these: SSH guessers never reach the website, so counting only
+ * those made the summary say "0 blocked" beside a thousand SSH guesses that fail2ban was in fact banning.
+ */
+function sshBans() {
+  try {
+    const out = execFileSync('fail2ban-client', ['status', 'sshd'], { encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] });
+    const now = /Currently banned:\s*(\d+)/.exec(out)?.[1];
+    const total = /Total banned:\s*(\d+)/.exec(out)?.[1];
+    return now === undefined ? null : { now: Number(now), total: Number(total ?? now) };
+  } catch {
+    return null;
+  }
+}
+
 /** Once a day: how the last 24 hours went, so quiet days are confirmed too. */
 function dailySummary() {
   const s = securityOverview().last24h;
@@ -368,9 +384,14 @@ function dailySummary() {
     s.flood && `${s.flood} floods`,
   ].filter(Boolean);
   const blockedNow = db.prepare('select count(*) as n from blocked_ips where until is null or until > ?').get(now()).n;
+  const bans = sshBans();
+  const plural = (n) => `${n.toLocaleString('en')} address${n === 1 ? '' : 'es'}`;
+  const blockedText = bans
+    ? `Blocked now: ${plural(bans.now)} on the server (SSH, fail2ban; ${bans.total.toLocaleString('en')} since it started), ${plural(blockedNow)} on the website.`
+    : `${plural(blockedNow)} blocked on the website now.`;
   const weak = serverChecks().filter((c) => !c.ok && !c.handled).map((c) => c.label.toLowerCase());
   const server = weak.length ? ` Server still to fix: ${weak.join('; ')}.` : '';
-  alert('daily', 'summary', 'Security: daily summary', (parts.length ? `Last 24 hours: ${parts.join(', ')}. ${blockedNow} address${blockedNow === 1 ? '' : 'es'} blocked now. All of them failed. Details: Admin → Security.` : 'Last 24 hours: no attacks noticed.') + server, { always: true });
+  alert('daily', 'summary', 'Security: daily summary', (parts.length ? `Last 24 hours: ${parts.join(', ')}. ${blockedText} All of them failed. Details: Admin → Security.` : 'Last 24 hours: no attacks noticed.') + server, { always: true });
 }
 
 export function startSecurityWatch() {

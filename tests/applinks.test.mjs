@@ -15,11 +15,11 @@ import {
   published,
   signingFingerprint,
 } from '../scripts/assetlinks.mjs';
-import { FIRST_ADDRESS } from '../scripts/site-url.mjs';
+import { HOME_ADDRESS } from '../scripts/site-url.mjs';
 
 const manifest = readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8');
 const gradle = readFileSync('android/app/build.gradle', 'utf8');
-const host = new URL(FIRST_ADDRESS).host;
+const host = new URL(HOME_ADDRESS).host;
 // The in-app side of a link (where it lands) and the two places that can fetch the app itself.
 const appLinks = readFileSync('src/components/app-links.tsx', 'utf8');
 const appUpdate = readFileSync('src/components/app-update.tsx', 'utf8');
@@ -98,9 +98,10 @@ test('Android is asked to verify Saligue links, for the address the site is serv
 });
 
 test('the address matches the one the site is built for', () => {
-  // A new address must be added to the manifest, not replaced: phones already installed were built with the old one
-  // (deploy/switch-domain.sh changes the server, this filter is the app's side of the same move).
-  assert.equal(host, '78-47-151-100.sslip.io');
+  // saligue.com replaced 78-47-151-100.sslip.io rather than joining it: Android 11 and older verify every host of a
+  // filter together, and the sslip.io name no longer reaches this server (its web ports are closed; visitors come in
+  // over the Cloudflare tunnel), so keeping it would have turned off App Links for all of them.
+  assert.equal(host, 'saligue.com');
 });
 
 // Only meaningful on the machine that holds the release key; anywhere else (CI, a laptop) there is nothing to compare.

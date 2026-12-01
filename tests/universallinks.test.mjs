@@ -9,9 +9,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { AASA, BUNDLE_ID, ENTITLEMENTS, appAssociation, claimedHosts, teamId } from '../scripts/apple-association.mjs';
-import { FIRST_ADDRESS } from '../scripts/site-url.mjs';
+import { HOME_ADDRESS } from '../scripts/site-url.mjs';
 
-const host = new URL(FIRST_ADDRESS).host;
+const host = new URL(HOME_ADDRESS).host;
 const pbxproj = readFileSync('ios/App/App.xcodeproj/project.pbxproj', 'utf8');
 const gradle = readFileSync('android/app/build.gradle', 'utf8');
 const manifest = readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8');
