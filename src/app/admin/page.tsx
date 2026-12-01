@@ -444,7 +444,7 @@ function AppVersions({ rows }: { rows: NonNullable<Platform['appVersions']> }) {
   );
 }
 
-type AdminInfo = { level: number; perms: string[]; allPerms: Record<string, string>; features: Record<string, string> };
+type AdminInfo = { level: number; perms: string[]; allPerms: Record<string, string>; features: Record<string, string>; needsTwoFactor?: boolean };
 type Overview = {
   stats: { users: number; newUsers: number; products: number; orders: number; newOrders: number; lessons: number; livesNow: number };
   waiting: { key: string; tab: string; count: number }[];
@@ -567,7 +567,7 @@ function OverviewAdmin({ open }: { open: (tab: string) => void }) {
 
 /** The admin dashboard: each tab needs a right; the main admin (type 1) has them all and manages sub-admins. */
 export default function AdminPage() {
-  const { isAuthLoading } = useAuth();
+  const { user, role, isAuthLoading } = useAuth();
   const admin = useUserRoleStore((s) => s.admin);
   const [me, setMe] = useState<AdminInfo | null>(null);
   const [tab, setTab] = useState('overview');
@@ -585,6 +585,21 @@ export default function AdminPage() {
       <div className="mx-auto max-w-md p-10 text-center text-muted-foreground">
         <SlidersHorizontal className="mx-auto mb-3 h-10 w-10" />
         This page is for Saligue admins. <Link href="/me" className="text-primary underline">Back</Link>
+      </div>
+    );
+  }
+  // Admin rights need two-step sign-in (server/index.mjs → can): until it is on, the page says so instead of its tools.
+  if (me.needsTwoFactor) {
+    const settings = role === 'seller' ? '/dashboard/settings' : '/my-account/settings';
+    return (
+      <div className="mx-auto max-w-md space-y-3 p-10 text-center">
+        <ShieldCheck className="mx-auto h-10 w-10 text-primary" />
+        <h1 className="text-lg font-bold">Turn on two-step sign-in first</h1>
+        <p className="text-sm text-muted-foreground">
+          Admin moves money, deletes accounts and changes payment keys, so a password alone is not enough. Turn on
+          two-step sign-in: each sign-in will also ask for a code sent to {user?.email ?? 'your email'}.
+        </p>
+        <Button asChild><Link href={settings}>Open Settings</Link></Button>
       </div>
     );
   }

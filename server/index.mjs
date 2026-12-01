@@ -4322,7 +4322,18 @@ const ADMIN_PERMS = {
   policies: 'Edit policies, monetization and ad rules',
   platform: 'Email, payments, AI keys and the app signing key',
 };
-const can = (user, perm) => !!user?.admin && (user.admin_level === 1 || (user.admin_level === 2 && (parse(user.admin_perms) ?? []).includes(perm)));
+// Admin rights need two-step sign-in: Saligue's admin pages move money, delete accounts and change payment keys, so a
+// guessed or leaked password alone must open none of them. An admin without it is refused every right here, the one
+// check all admin routes go through, until they turn it on in Account → Settings. Only while email works: the code
+// comes by email, and requiring a step that cannot arrive would lock every admin out. The way back if an inbox breaks
+// is on the server: node server/admin.mjs twofactor <email> off.
+const adminNeedsTwoFactor = (user) => !!user?.admin && !user.two_factor && mailConfigured();
+const TWO_FACTOR_FIRST = 'Admin needs two-step sign-in. Turn it on in Account → Settings (a code is sent to your email), then come back.';
+const can = (user, perm) => {
+  if (!user?.admin) return false;
+  if (adminNeedsTwoFactor(user)) fail(403, 'two_factor_required', TWO_FACTOR_FIRST);
+  return user.admin_level === 1 || (user.admin_level === 2 && (parse(user.admin_perms) ?? []).includes(perm));
+};
 const logAdmin = (user, action, detail = '') => {
   db.prepare('insert into admin_log (user_id, action, detail, created_at) values (?, ?, ?, ?)').run(user.id, action, String(detail).slice(0, 300), now());
   // Admins added or changed: the main admins are always told (security.mjs).
@@ -5110,6 +5121,8 @@ route('POST', '/api/admin/tips/payout/([\\w-]+)', ({ user, params }) => {
 
 route('GET', '/api/admin/me', ({ user }) => {
   if (!user?.admin) fail(403, 'forbidden', 'Admins only.');
+  // Answered even without two-step sign-in, so the page can say what to do instead of showing nothing.
+  if (adminNeedsTwoFactor(user)) return { level: user.admin_level, perms: [], allPerms: {}, features: {}, needsTwoFactor: true };
   return { level: user.admin_level, perms: user.admin_level === 1 ? Object.keys(ADMIN_PERMS) : parse(user.admin_perms) ?? [], allPerms: ADMIN_PERMS, features: FEATURES };
 });
 
@@ -5228,11 +5241,13 @@ route('DELETE', '/api/admin/security/block/([\\w.:%-]+)', ({ user, params }) => 
 // Launch numbers (launch.mjs): every admin can see them.
 route('GET', '/api/admin/launch', ({ user }) => {
   if (!user?.admin) fail(403, 'forbidden', 'Admins only.');
+  if (adminNeedsTwoFactor(user)) fail(403, 'two_factor_required', TWO_FACTOR_FIRST);
   return launchNumbers();
 });
 
 route('GET', '/api/admin/overview', ({ user }) => {
   if (!user?.admin) fail(403, 'forbidden', 'Admins only.');
+  if (adminNeedsTwoFactor(user)) fail(403, 'two_factor_required', TWO_FACTOR_FIRST);
   const n = (sql, ...args) => db.prepare(sql).get(...args).n;
   const week = new Date(Date.now() - 7 * 86_400_000).toISOString();
   const waiting = [];
@@ -5776,6 +5791,7 @@ route('POST', '/api/auth/suspension-appeal', async ({ req, body }) => {
 // Admins: only the main admin (type 1) adds sub-admins (type 2) and chooses their rights.
 const requireMain = (user) => {
   if (!(user?.admin && user.admin_level === 1)) fail(403, 'forbidden', 'Only the main admin can manage admins.');
+  if (adminNeedsTwoFactor(user)) fail(403, 'two_factor_required', TWO_FACTOR_FIRST);
 };
 route('GET', '/api/admin/admins', ({ user }) => {
   requireMain(user);

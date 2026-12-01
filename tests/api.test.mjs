@@ -2628,6 +2628,30 @@ describe('a suspended account', () => {
     assert.equal(await listed(main, person.id), undefined);
   });
 
+  test('admin rights need two-step sign-in while email works', async () => {
+    const admin = await register('Two Step Admin');
+    await sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    // No email set up (as in these tests): nobody can receive a code, so nobody is locked out.
+    assert.equal((await call('/admin/overview', { token: admin.token })).status, 200);
+
+    await sql("insert into app_config (key, value) values ('mail', ?) on conflict(key) do update set value = excluded.value", JSON.stringify({ url: 'smtp://127.0.0.1:1' }));
+    try {
+      const refused = await call('/admin/overview', { token: admin.token });
+      assert.equal(refused.status, 403);
+      assert.equal(refused.json.error.code, 'two_factor_required');
+      for (const path of ['/admin/users?q=x', '/admin/admins', '/admin/launch']) {
+        assert.equal((await call(path, { token: admin.token })).json.error?.code, 'two_factor_required', path);
+      }
+      assert.equal((await call('/admin/me', { token: admin.token })).json.needsTwoFactor, true, 'the page is told what to do');
+
+      await sql('update users set two_factor = 1 where id = ?', admin.id);
+      assert.equal((await call('/admin/overview', { token: admin.token })).status, 200, 'open once it is on');
+      assert.equal((await call('/admin/me', { token: admin.token })).json.needsTwoFactor, undefined);
+    } finally {
+      await sql("delete from app_config where key = 'mail'");
+    }
+  });
+
   test('the main admin can delete a test account at once, with its items; nobody else can', async () => {
     const main = await register('Main Delete Admin');
     await sql('update users set admin = 1, admin_level = 1 where id = ?', main.id);
