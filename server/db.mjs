@@ -1012,6 +1012,9 @@ for (const [table, column, type] of [
   ['conversations', 'buyer_archived', 'integer not null default 0'], ['conversations', 'seller_archived', 'integer not null default 0'],
   // A message passed on from another chat says so, the way paper mail shows it was forwarded.
   ['messages', 'forwarded', 'integer not null default 0'],
+  // How a session signed in: 'password', 'two_factor' (password and an emailed code), 'google' or 'guest'. Admin
+  // rights ask for one of the strong ways (index.mjs → adminNeedsTwoFactor). Sessions from before it have none.
+  ['sessions', 'method', 'text'],
 ]) {
   const exists = db.prepare(`select 1 from pragma_table_info('${table}') where name = ?`).get(column);
   if (!exists) db.exec(`alter table ${table} add column ${column} ${type}`);

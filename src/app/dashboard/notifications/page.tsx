@@ -8,10 +8,10 @@ import {
 } from '@/components/ui/card';
 import { ask } from '@/components/confirm-dialog';
 import { cn } from '@/lib/utils';
-import { Bell, BellOff, CheckCheck, MessageSquare, Package, ShoppingCart, Trash2, User } from 'lucide-react';
+import { Bell, BellOff, CheckCheck, MessageSquare, Package, ShieldAlert, ShoppingCart, Trash2, User } from 'lucide-react';
 import React, { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { useNotificationStore, Notification } from '@/hooks/use-notification-store';
+import { useNotificationStore, Notification, isSecurityAlert } from '@/hooks/use-notification-store';
 import { useDashboardSearchStore } from '@/hooks/use-dashboard-search-store';
 import { useToast } from '@/hooks/use-toast';
 import { useT } from '@/lib/i18n';
@@ -38,7 +38,8 @@ const getIconForType = (type: string) => {
 
 
 export default function NotificationsPage() {
-    const { notifications, markAsRead, markAllAsRead, remove, clearAll } = useNotificationStore();
+    const { notifications, markAsRead, markAllAsRead, remove, clearAll, clearSecurity } = useNotificationStore();
+    const securityAlerts = notifications.filter(isSecurityAlert).length;
     const { toast } = useToast();
     const t = useT();
     const router = useRouter();
@@ -60,6 +61,19 @@ export default function NotificationsPage() {
         if (notification.link) {
             router.push(notification.link);
         }
+    };
+
+    // Admins get security alerts every day; they can go in one tap without touching orders or chats.
+    const clearSecurityNow = async () => {
+        const answer = await ask({
+            title: t('Clear security alerts?'),
+            description: `${securityAlerts} ${t('security alerts are removed from this account. Other notifications stay.')}`,
+            confirm: t('Delete'),
+            destructive: true,
+        });
+        if (!answer) return;
+        clearSecurity();
+        toast({ title: t('Security alerts cleared') });
     };
 
     // Clearing asks first: it is one tap away by accident and there is no undo.
@@ -87,9 +101,14 @@ export default function NotificationsPage() {
                         <CheckCheck className="h-4 w-4 sm:mr-2" />
                         <span className="hidden sm:inline">{t('Mark all as read')}</span>
                     </Button>
-                    <Button variant="outline" onClick={() => void clearAllNow()} disabled={!notifications.length} className="h-10 w-10 rounded-full p-0 text-destructive hover:text-destructive sm:w-auto sm:px-4" title={t('Clear all')} aria-label={t('Clear all notifications?').replace('?', '')}>
-                        <Trash2 className="h-4 w-4 sm:mr-2" />
-                        <span className="hidden sm:inline">{t('Clear all')}</span>
+                    {securityAlerts > 0 && (
+                        <Button variant="outline" onClick={() => void clearSecurityNow()} className="h-10 rounded-full px-4" title={t('Clear security alerts')}>
+                            <ShieldAlert className="mr-2 h-4 w-4" /> {t('Clear security alerts')}
+                        </Button>
+                    )}
+                    {/* Said in words on a phone too: an icon alone was missed. */}
+                    <Button variant="outline" onClick={() => void clearAllNow()} disabled={!notifications.length} className="h-10 rounded-full px-4 text-destructive hover:text-destructive" title={t('Clear all')}>
+                        <Trash2 className="mr-2 h-4 w-4" /> {t('Clear all')}
                     </Button>
                 </div>
             </div>

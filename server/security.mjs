@@ -303,6 +303,18 @@ export function clearSecurityCounts(by) {
   saveSecurityState({ ...securityState(), clearedAt: now(), clearedBy: by });
 }
 
+/**
+ * The main admin's "clear everything": the counters start again and the history of attacks is emptied. Kept: the
+ * places each admin and the server's own users already signed in from (admin_login, ssh_login), or every next
+ * sign-in would be reported as "an address not seen before" again; and the addresses blocked right now, which keep
+ * attackers out. Returns how many records went.
+ */
+export function clearSecurityHistory(by) {
+  const removed = db.prepare("delete from security_events where kind not in ('admin_login', 'ssh_login')").run().changes;
+  saveSecurityState({ ...securityState(), clearedAt: now(), clearedBy: by });
+  return removed;
+}
+
 /** Marks one server warning as dealt with (handled = true) or brings it back (false). */
 export function handleServerCheck(key, handled, by) {
   const state = securityState();

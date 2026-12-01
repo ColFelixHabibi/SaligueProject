@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, Ban, Check, CheckCircle2, Eraser, Undo2, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Ban, Check, CheckCircle2, Eraser, Trash2, Undo2, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ask } from '@/components/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -32,7 +33,7 @@ const TILES: [string, string][] = [
 ];
 
 /** Admin → Security: attacks noticed, blocked addresses, and how the server is set up. Alerts also come by push and email. */
-export function SecurityAdmin() {
+export function SecurityAdmin({ main = false }: { main?: boolean }) {
   const { toast } = useToast();
   const [data, setData] = useState<Security | null>(null);
   const [ip, setIp] = useState('');
@@ -47,6 +48,12 @@ export function SecurityAdmin() {
     p.then((d) => { setData(d); toast({ title: done }); }).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
   const block = (target: string) => act(api<Security>('/admin/security/block', { body: { ip: target, hours: 24 * 30, reason: 'Blocked by an admin' } }), `${target} blocked for 30 days`);
   const clear = () => act(api<Security>('/admin/security/clear', { method: 'POST' }), 'Counters cleared');
+  // Main admin only: the history of attacks and every admin's security alerts go; blocked addresses and the places
+  // admins already signed in from stay (server/security.mjs → clearSecurityHistory).
+  const clearAll = async () => {
+    if (!(await ask({ title: 'Clear the whole security history?', description: 'The counters, the list of attacks and every admin’s security alerts in their notifications are deleted. Blocked addresses stay blocked, and the places admins sign in from stay known. This cannot be undone; the admin log keeps a line saying you did it.', confirm: 'Clear everything', destructive: true }))) return;
+    await act(api<Security>('/admin/security/clear-all', { method: 'POST' }), 'Security history cleared');
+  };
   const handle = (key: string, handled: boolean) =>
     act(api<Security>('/admin/security/handled', { body: { key, handled } }), handled ? 'Marked as handled' : 'Warning shown again');
   const unblock = (target: string) => act(api<Security>(`/admin/security/block/${encodeURIComponent(target)}`, { method: 'DELETE' }), `${target} unblocked`);
@@ -85,6 +92,11 @@ export function SecurityAdmin() {
           <Button size="icon" variant="ghost" className="ml-auto h-8 w-8" onClick={() => void clear()} aria-label="Clear counters" title="Clear counters">
             <Eraser className="h-4 w-4" />
           </Button>
+          {main && (
+            <Button size="sm" variant="ghost" className="h-8 text-destructive hover:text-destructive" onClick={() => void clearAll()}>
+              <Trash2 className="mr-1 h-4 w-4" /> Clear everything
+            </Button>
+          )}
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {TILES.map(([key, label]) => {

@@ -26,7 +26,7 @@ import { fcmReady, pushTo, removePushTarget, savePushTarget, webPushKey } from '
 import { fileURLToPath } from 'node:url';
 import { INTERACTION_WEIGHTS, feedFor, train } from './recommend.mjs';
 import { launchNumbers, markActive } from './launch.mjs';
-import { accountLocked, chatSpam, adminChange, adminDenied, adminSignedIn, blockIp, isBlocked, clearSecurityCounts, connectSecurity, handleServerCheck, guestStarted, loginFailed, resetRequested, screenBody, screenRequest, securityOverview, signedUp, startSecurityWatch, unblockIp, webhookForged } from './security.mjs';
+import { accountLocked, chatSpam, adminChange, adminDenied, adminSignedIn, blockIp, isBlocked, clearSecurityCounts, clearSecurityHistory, connectSecurity, handleServerCheck, guestStarted, loginFailed, resetRequested, screenBody, screenRequest, securityOverview, signedUp, startSecurityWatch, unblockIp, webhookForged } from './security.mjs';
 import { sweepWatermarked, watermarked } from './download.mjs';
 import { CHAT_LIMITS, attachmentLabel, chatFileUrl, removeChatFiles, serveChatFile, storeChatFile } from './chat-media.mjs';
 import { decideShare, earnedUnpaid, recordShareRewards, recordShareVisit, shareRules, sharesDue, sharesOf, sharesToReview } from './shares.mjs';
@@ -83,10 +83,10 @@ const sessionHash = (token) => createHash('sha256').update(String(token)).digest
 // way. Past that the oldest go, so signing in again can never grow the table without limit.
 const MAX_SESSIONS = 20;
 
-function createSession(userId) {
+function createSession(userId, method = 'password') {
   const token = randomBytes(32).toString('base64url');
   const at = now();
-  db.prepare('insert into sessions (token, user_id, created_at) values (?, ?, ?)').run(sessionHash(token), userId, at);
+  db.prepare('insert into sessions (token, user_id, created_at, method) values (?, ?, ?, ?)').run(sessionHash(token), userId, at, method);
   tidySessions(userId, at);
   return token;
 }
@@ -159,7 +159,7 @@ function userOf(req, token = tokenOf(req)) {
   if (!token || typeof token !== 'string' || token.length > 200) return null;
   const since = new Date(Date.now() - SESSION_DAYS * 86_400_000).toISOString();
   // Suspended accounts (Admin → Accounts) can't use the app until an admin lifts it.
-  const find = (value) => db.prepare('select u.* from sessions s join users u on u.id = s.user_id where s.token = ? and s.created_at > ? and u.suspended = 0').get(value, since) ?? null;
+  const find = (value) => db.prepare('select u.*, s.method as session_method from sessions s join users u on u.id = s.user_id where s.token = ? and s.created_at > ? and u.suspended = 0').get(value, since) ?? null;
   const found = find(sessionHash(token));
   if (found) {
     markSeen(found);
@@ -553,11 +553,11 @@ const route = (method, pattern, handler) => routes.push({ method, pattern: new R
 route('POST', '/api/auth/guest', ({ user }) => {
   // The app asks for a guest account when it holds no token. One that already has a guest account gets that same
   // account back, with a new session: re-opening the app must not leave an empty account behind every time.
-  if (user?.is_guest) return { token: createSession(user.id), user: publicUser(user), created: false };
+  if (user?.is_guest) return { token: createSession(user.id, 'guest'), user: publicUser(user), created: false };
   const id = randomUUID();
   db.prepare('insert into users (id, is_guest, created_at) values (?, 1, ?)').run(id, now());
   const made = db.prepare('select * from users where id = ?').get(id);
-  return { token: createSession(id), user: publicUser(made), created: true };
+  return { token: createSession(id, 'guest'), user: publicUser(made), created: true };
 });
 
 route('GET', '/api/auth/me', ({ user }) => {
@@ -857,7 +857,7 @@ route('POST', '/api/auth/login/code', ({ user, body }) => {
   // A suspension that came in while the code was in the inbox still holds.
   if (account.suspended) fail(403, 'suspended', suspendRefusal(account));
   if (user?.is_guest && user.id !== account.id) mergeGuestInto(user.id, account.id);
-  return { token: createSession(account.id), user: publicUser(account) };
+  return { token: createSession(account.id, 'two_factor'), user: publicUser(account) };
 });
 
 // Google sign-in. The OAuth client ID comes from GOOGLE_CLIENT_ID or `node server/admin.mjs google <client id>`.
@@ -917,7 +917,7 @@ async function googleSignIn({ req, user, body }) {
     // not be told "signed in" here either.
     if (account.suspended) fail(403, 'suspended', suspendRefusal(account));
     if (user?.is_guest && user.id !== account.id) mergeGuestInto(user.id, account.id);
-    return { token: createSession(account.id), user: publicUser(db.prepare('select * from users where id = ?').get(account.id)) };
+    return { token: createSession(account.id, 'google'), user: publicUser(db.prepare('select * from users where id = ?').get(account.id)) };
   }
   // New account. A guest keeps everything they did: the guest account becomes the real one.
   // The Google button is shown with "By continuing you accept the Terms and Privacy Policy", and a new account
@@ -931,7 +931,7 @@ async function googleSignIn({ req, user, body }) {
   const id = randomUUID();
   db.prepare('insert into users (id, email, display_name, role, terms_accepted_at, terms_version, birth_date, age_checked_at, created_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(id, email, name, role, now(), TERMS_VERSION, birthDate, now(), now());
   welcome(id, name, role);
-  return { token: createSession(id), user: publicUser(db.prepare('select * from users where id = ?').get(id)), isNew: true };
+  return { token: createSession(id, 'google'), user: publicUser(db.prepare('select * from users where id = ?').get(id)), isNew: true };
 }
 route('POST', '/api/auth/google', googleSignIn);
 
@@ -4322,13 +4322,14 @@ const ADMIN_PERMS = {
   policies: 'Edit policies, monetization and ad rules',
   platform: 'Email, payments, AI keys and the app signing key',
 };
-// Admin rights need two-step sign-in: Saligue's admin pages move money, delete accounts and change payment keys, so a
-// guessed or leaked password alone must open none of them. An admin without it is refused every right here, the one
-// check all admin routes go through, until they turn it on in Account → Settings. Only while email works: the code
-// comes by email, and requiring a step that cannot arrive would lock every admin out. The way back if an inbox breaks
-// is on the server: node server/admin.mjs twofactor <email> off.
-const adminNeedsTwoFactor = (user) => !!user?.admin && !user.two_factor && mailConfigured();
-const TWO_FACTOR_FIRST = 'Admin needs two-step sign-in. Turn it on in Account → Settings (a code is sent to your email), then come back.';
+// Admin rights need a strong sign-in: Saligue's admin pages move money, delete accounts and change payment keys, so a
+// guessed or leaked password alone must open none of them. Strong is either two-step sign-in (password and a code
+// emailed to the account) or a session that signed in with Google, which proves the Google account and its own
+// two-step protection. Anything else is refused every right here, the one check all admin routes go through.
+// The way back if Google sign-in breaks and email was never set up is on the server:
+//   node server/admin.mjs mail <smtp url>   then   node server/admin.mjs twofactor <email> on
+const adminNeedsTwoFactor = (user) => !!user?.admin && !user.two_factor && user.session_method !== 'google';
+const TWO_FACTOR_FIRST = 'Admin needs a strong sign-in. Sign out and sign in again with Continue with Google, or turn on two-step sign-in in Account → Settings.';
 const can = (user, perm) => {
   if (!user?.admin) return false;
   if (adminNeedsTwoFactor(user)) fail(403, 'two_factor_required', TWO_FACTOR_FIRST);
@@ -5221,6 +5222,16 @@ route('POST', '/api/admin/security/clear', ({ user }) => {
   clearSecurityCounts(user.email);
   logAdmin(user, 'security counters cleared', '');
   return securityOverview();
+});
+// The main admin only: empties the attack history and every admin's security alerts in their notifications.
+route('POST', '/api/admin/security/clear-all', ({ user }) => {
+  requireAdmin(user, 'platform');
+  if (user.admin_level !== 1) fail(403, 'main_admin_only', 'Only the main admin can clear the whole security history.');
+  const events = clearSecurityHistory(user.email);
+  const alerts = db.prepare("delete from notifications where link like '/admin?tab=security%'").run().changes;
+  broadcast('notifications');
+  logAdmin(user, 'security history cleared', `${events} records, ${alerts} alerts`);
+  return { ...securityOverview(), cleared: { events, alerts } };
 });
 route('POST', '/api/admin/security/handled', ({ user, body }) => {
   requireAdmin(user, 'platform');
@@ -6807,9 +6818,11 @@ route('DELETE', '/api/me/notifications/([\\w-]+)', ({ user, params }) => {
   return { ok: true };
 });
 
-route('DELETE', '/api/me/notifications', ({ user }) => {
+route('DELETE', '/api/me/notifications', ({ user, url }) => {
   if (!user) fail(401, 'not_signed_in', 'Please sign in.');
-  db.prepare('delete from notifications where user_id = ?').run(user.id);
+  // ?only=security clears just the security alerts (each opens Admin → Security), leaving orders and chats.
+  if (url.searchParams.get('only') === 'security') db.prepare("delete from notifications where user_id = ? and link like '/admin?tab=security%'").run(user.id);
+  else db.prepare('delete from notifications where user_id = ?').run(user.id);
   broadcast('notifications');
   return { ok: true };
 });

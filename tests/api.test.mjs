@@ -122,6 +122,13 @@ async function call(path, { method, body, token, headers = {} } = {}) {
   try { json = text ? JSON.parse(text) : null; } catch { /* not JSON */ }
   return { status: r.status, json, headers: r.headers };
 }
+// Admin rights need a strong sign-in (index.mjs → adminNeedsTwoFactor): marks this session as signed in with Google.
+const signedInWithGoogle = async (token) => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { createHash } = await import('node:crypto');
+  const db = new DatabaseSync(join(data, 'saligue.db'));
+  try { db.prepare("update sessions set method = 'google' where token = ?").run(createHash('sha256').update(token).digest('hex')); } finally { db.close(); }
+};
 const register = async (name, role = 'buyer', birthDate = '1996-05-04') => {
   const r = await call('/auth/register', { body: { name, email: `${name.toLowerCase().replace(/\W/g, '')}${Math.random().toString(36).slice(2, 7)}@example.com`, password: 'Test12345!', role, acceptTerms: true, birthDate } });
   assert.equal(r.status, 200, JSON.stringify(r.json));
@@ -1030,7 +1037,7 @@ describe('profiles, lives and the admin log', () => {
     const admin = await register('Rules Admin');
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare("update users set admin = 1, admin_level = 1 where id = ?").run(admin.id);
+    db.prepare("update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?").run(admin.id);
     db.close();
     const saved = await call('/admin/rules', { method: 'PUT', token: admin.token, body: { saleFee: 0.57 / 100, freeDays: 60 } });
     assert.equal(saved.status, 200, JSON.stringify(saved.json));
@@ -1070,7 +1077,7 @@ describe('share & earn', () => {
     const admin = await register('Shares Admin');
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(admin.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(admin.id);
     db.close();
     const queue = (await call('/admin/shares', { token: admin.token })).json;
     const waiting = queue.review.find((r) => r.sharer === 'Style Sharer');
@@ -1108,7 +1115,7 @@ describe('launch numbers', () => {
     const admin = await register('Launch Admin');
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(admin.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(admin.id);
     db.close();
     const visitor = await register('Launch Visitor');
     assert.equal((await call('/admin/launch', { token: visitor.token })).status, 403);
@@ -1276,7 +1283,7 @@ describe('what the AI learns', () => {
     const a = await register(name);
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(a.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(a.id);
     db.close();
     return a;
   };
@@ -1390,7 +1397,7 @@ describe('the AI stylist', () => {
     const a = await register(name);
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(a.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(a.id);
     db.close();
     return a;
   };
@@ -1532,7 +1539,7 @@ describe('security watch', () => {
     const a = await register(name);
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(a.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(a.id);
     db.close();
     return a;
   };
@@ -1621,7 +1628,7 @@ describe('security watch', () => {
   test('Google sign-in is switched on from Platform settings, with the addresses Google Cloud has to be given', async () => {
     const admin = await register('Platform Google Admin');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(admin.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(admin.id);
     db.close();
     const clientId = '908738925071-6c2s274nr6oaj4gief0ph2m7ubuoc25o.apps.googleusercontent.com';
     // A secret, a project number or an empty box is refused here too, not only by `node server/admin.mjs google`.
@@ -1876,7 +1883,7 @@ describe('data protection, and who moves users’ money', () => {
     const a = await register(name);
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(a.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(a.id);
     db.close();
     return a;
   };
@@ -2551,7 +2558,7 @@ describe('a suspended account', () => {
 
   test('is suspended for a set time, refused with the day it opens, and opens again by itself', async () => {
     const admin = await register('Suspend Admin');
-    await sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', admin.id);
     const person = await register('Suspended Shopper');
     const email = person.user.email;
 
@@ -2579,7 +2586,7 @@ describe('a suspended account', () => {
 
   test('a review can be asked for once, by the owner, and an admin restores it', async () => {
     const admin = await register('Review Admin');
-    await sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', admin.id);
     const person = await register('Asks For Review');
     const email = person.user.email;
     await call(`/admin/users/${person.id}/suspend`, { token: admin.token, body: { suspended: true, reason: 'Spam', days: 0 } });
@@ -2600,9 +2607,9 @@ describe('a suspended account', () => {
 
   test('is closed for good only after the notice, and by a second pair of eyes', async () => {
     const main = await register('Main Closure Admin');
-    await sql('update users set admin = 1, admin_level = 1 where id = ?', main.id);
+    await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', main.id);
     const sub = await register('Sub Closure Admin');
-    await sql(`update users set admin = 1, admin_level = 2, admin_perms = '["users"]' where id = ?`, sub.id);
+    await sql(`update users set admin = 1, two_factor = 1, admin_level = 2, admin_perms = '["users"]' where id = ?`, sub.id);
     const person = await register('To Be Closed');
     const email = person.user.email;
 
@@ -2628,35 +2635,59 @@ describe('a suspended account', () => {
     assert.equal(await listed(main, person.id), undefined);
   });
 
-  test('admin rights need two-step sign-in while email works', async () => {
-    const admin = await register('Two Step Admin');
+  test('admin rights need two-step sign-in or a Google sign-in, never a password alone', async () => {
+    const admin = await register('Strong Sign In Admin');
     await sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
-    // No email set up (as in these tests): nobody can receive a code, so nobody is locked out.
-    assert.equal((await call('/admin/overview', { token: admin.token })).status, 200);
-
-    await sql("insert into app_config (key, value) values ('mail', ?) on conflict(key) do update set value = excluded.value", JSON.stringify({ url: 'smtp://127.0.0.1:1' }));
-    try {
-      const refused = await call('/admin/overview', { token: admin.token });
-      assert.equal(refused.status, 403);
-      assert.equal(refused.json.error.code, 'two_factor_required');
-      for (const path of ['/admin/users?q=x', '/admin/admins', '/admin/launch']) {
-        assert.equal((await call(path, { token: admin.token })).json.error?.code, 'two_factor_required', path);
-      }
-      assert.equal((await call('/admin/me', { token: admin.token })).json.needsTwoFactor, true, 'the page is told what to do');
-
-      await sql('update users set two_factor = 1 where id = ?', admin.id);
-      assert.equal((await call('/admin/overview', { token: admin.token })).status, 200, 'open once it is on');
-      assert.equal((await call('/admin/me', { token: admin.token })).json.needsTwoFactor, undefined);
-    } finally {
-      await sql("delete from app_config where key = 'mail'");
+    // A password session, even with no email set up: refused, and the page is told what to do.
+    const refused = await call('/admin/overview', { token: admin.token });
+    assert.equal(refused.status, 403);
+    assert.equal(refused.json.error.code, 'two_factor_required');
+    for (const path of ['/admin/users?q=x', '/admin/admins', '/admin/launch']) {
+      assert.equal((await call(path, { token: admin.token })).json.error?.code, 'two_factor_required', path);
     }
+    assert.equal((await call('/admin/me', { token: admin.token })).json.needsTwoFactor, true);
+    // The same account's two-step settings stay reachable, or there would be no way to turn it on.
+    assert.equal((await call('/me/two-factor', { token: admin.token })).status, 200);
+
+    // A session that signed in with Google is strong enough.
+    const { createHash } = await import('node:crypto');
+    await sql("update sessions set method = 'google' where token = ?", createHash('sha256').update(admin.token).digest('hex'));
+    assert.equal((await call('/admin/overview', { token: admin.token })).status, 200, 'Google sign-in opens admin');
+    assert.equal((await call('/admin/me', { token: admin.token })).json.needsTwoFactor, undefined);
+
+    // So is two-step sign-in, whatever the session.
+    await sql("update sessions set method = 'password' where token = ?", createHash('sha256').update(admin.token).digest('hex'));
+    assert.equal((await call('/admin/overview', { token: admin.token })).status, 403);
+    await sql('update users set two_factor = 1 where id = ?', admin.id);
+    assert.equal((await call('/admin/overview', { token: admin.token })).status, 200, 'two-step sign-in opens admin');
+  });
+
+  test('security alerts can be cleared alone, and the main admin can clear the whole history', async () => {
+    const main = await register('Clearing Main Admin');
+    await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', main.id);
+    const sub = await register('Clearing Sub Admin');
+    await sql(`update users set admin = 1, two_factor = 1, admin_level = 2, admin_perms = '["platform"]' where id = ?`, sub.id);
+    const add = (userId, title, link) => sql('insert into notifications (id, user_id, type, title, body, link, read, created_at) values (?, ?, ?, ?, ?, ?, 0, ?)', `n-${Math.random()}`, userId, 'account', title, 'x', link, new Date().toISOString());
+    await add(main.id, 'Security: daily summary', '/admin?tab=security');
+    await add(main.id, 'Your order shipped', '/my-account/orders');
+    await add(sub.id, 'Security: someone signed in', '/admin?tab=security');
+
+    assert.equal((await call('/me/notifications?only=security', { method: 'DELETE', token: main.token })).status, 200);
+    const left = (await call('/me/notifications', { token: main.token })).json.map((n) => n.title);
+    assert.ok(left.includes('Your order shipped'), 'other notifications stay');
+    assert.ok(!left.some((title) => title.startsWith('Security:')), 'only the security alerts go');
+
+    assert.equal((await call('/admin/security/clear-all', { method: 'POST', token: sub.token })).status, 403, 'main admin only');
+    const cleared = await call('/admin/security/clear-all', { method: 'POST', token: main.token });
+    assert.equal(cleared.status, 200, JSON.stringify(cleared.json));
+    assert.ok(!(await call('/me/notifications', { token: sub.token })).json.some((n) => n.title.startsWith('Security:')), "every admin's security alerts go");
   });
 
   test('the main admin can delete a test account at once, with its items; nobody else can', async () => {
     const main = await register('Main Delete Admin');
-    await sql('update users set admin = 1, admin_level = 1 where id = ?', main.id);
+    await sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', main.id);
     const sub = await register('Sub Delete Admin');
-    await sql(`update users set admin = 1, admin_level = 2, admin_perms = '["users"]' where id = ?`, sub.id);
+    await sql(`update users set admin = 1, two_factor = 1, admin_level = 2, admin_perms = '["users"]' where id = ?`, sub.id);
     const shop = await register('Test Shop To Delete', 'seller');
     const [item] = (await call('/products?limit=1')).json;
     await sql('update products set seller_id = ? where id = ?', shop.id, item.id);
@@ -2719,7 +2750,7 @@ describe('challenges', () => {
       try { return db.prepare(statement).run(...args); } finally { db.close(); }
     };
     const admin = await register('Challenge Admin');
-    sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', admin.id);
     const made = await call('/challenges', { token: admin.token, body: { title: '#KitengeWeek', topic: 'styling', days: 7 } });
     assert.equal(made.status, 200, JSON.stringify(made.json));
     assert.equal(made.json.winners, null, 'no winners while it is open');
@@ -2795,7 +2826,7 @@ describe('Learning ads', () => {
     assert.ok(p.amount + q.amount <= 0.3 + 1e-9);
 
     const admin = await register('Learn Ads Admin');
-    sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', admin.id);
     const month = new Date().toISOString().slice(0, 7);
     const books = (await call(`/admin/payouts?period=${month}`, { token: admin.token })).json;
     assert.equal(books.learn.spent, 0.5);
@@ -2845,7 +2876,7 @@ describe('the Saligue balance', () => {
     assert.equal((await ask(other, { amount: 70, ...momo })).status, 200);
 
     const admin = await register('Payday Admin');
-    sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', admin.id);
     // Before payday there is nothing to send, only what is queued.
     const before = (await call('/admin/withdrawals', { token: admin.token })).json;
     assert.equal(before.waiting.filter((w) => [earner.id, other.id].includes(w.userId)).length, 0);
@@ -2936,7 +2967,7 @@ describe('about texts', () => {
     const admin = await register('Brand Admin');
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(admin.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(admin.id);
     db.close();
     const saved = await call('/admin/brand', { method: 'PUT', token: admin.token, body: { saligue: { about: 'Fashion from Kigali, tried on with AI.' }, indeciana: { kicker: '' } } });
     assert.equal(saved.status, 200, JSON.stringify(saved.json));
@@ -3012,7 +3043,7 @@ describe('sign-in places', () => {
     const admin = await register('Sign-in Admin');
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(join(data, 'saligue.db'));
-    db.prepare('update users set admin = 1, admin_level = 1 where id = ?').run(admin.id);
+    db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(admin.id);
     db.close();
     const seen = (await call('/admin/security/sign-ins?verdict=attacker', { token: admin.token })).json;
     assert.ok(seen.latest.some((r) => r.ip === '203.0.113.10' && r.outcome === 'no_account'));
@@ -3131,6 +3162,7 @@ describe('two-step sign-in by email', () => {
     const admin = await register('Code Admin');
     const made = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'admin', admin.user.email], { cwd: root, env, encoding: 'utf8' });
     assert.equal(made.status, 0, made.stderr);
+    await signedInWithGoogle(admin.token);
 
     // On, the way the person would: a code read from their inbox.
     const asked = await call('/me/two-factor', { token: person.token, body: { on: true } });
@@ -3184,6 +3216,9 @@ describe('INDECIANA own account', () => {
     assert.equal(login.json.user.official, true);
     assert.equal(login.json.user.adminLevel, 1, 'the main admin (type 1)');
     // Type 1 is what opens the parts only the main admin sees.
+    // A password alone does not open admin; the same account signed in with Google does.
+    assert.equal((await call('/admin/admins', { token: login.json.token })).json.error?.code, 'two_factor_required');
+    await signedInWithGoogle(login.json.token);
     assert.equal((await call('/admin/admins', { token: login.json.token })).status, 200);
 
     // The house items are sold by it from now on, so they sit in its Seller Center instead of a shop nobody owns.
@@ -3250,7 +3285,7 @@ describe('app versions', () => {
     const old = await register('Old App Phone');
     const web = await register('Website Visitor');
     const admin = await register('Version Admin');
-    sql('update users set admin = 1, admin_level = 1 where id = ?', admin.id);
+    sql('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?', admin.id);
 
     assert.equal((await call('/app/version?v=77&n=2.66', { token: fresh.token })).status, 200);
     assert.equal((await call('/app/version', { token: old.token, headers: { Origin: 'https://localhost' } })).status, 200);

@@ -26,7 +26,12 @@ interface NotificationState {
   remove: (id: string) => void;
   /** Empties the list. */
   clearAll: () => void;
+  /** Removes only the security alerts (the ones that open Admin → Security). */
+  clearSecurity: () => void;
 }
+
+/** A security alert sent to admins: it opens Admin → Security. */
+export const isSecurityAlert = (n: { link?: string | null }) => !!n.link?.startsWith('/admin?tab=security');
 
 export const useNotificationStore = create<NotificationState>()((set, get) => ({
   notifications: [],
@@ -49,6 +54,11 @@ export const useNotificationStore = create<NotificationState>()((set, get) => ({
     const before = get().notifications;
     set({ notifications: [] });
     api('/me/notifications', { method: 'DELETE' }).catch(() => set({ notifications: before }));
+  },
+  clearSecurity: () => {
+    const before = get().notifications;
+    set({ notifications: before.filter((n) => !isSecurityAlert(n)) });
+    api('/me/notifications?only=security', { method: 'DELETE' }).catch(() => set({ notifications: before }));
   },
 }));
 

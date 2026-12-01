@@ -617,7 +617,7 @@ export default function AdminPage() {
     { value: 'features', label: 'Features', icon: SlidersHorizontal, show: has('features'), body: <FeaturesAdmin features={me.features} /> },
     { value: 'rules', label: 'Rules & policies', icon: ScrollText, show: has('policies') || has('content'), body: <div className="space-y-6">{has('content') && <BrandAdmin />}{has('policies') && <><ComplianceAdmin /><RulesAdmin /><PoliciesAdmin /></>}</div> },
     { value: 'admins', label: 'Admins', icon: ShieldCheck, show: me.level === 1, body: <div className="space-y-6"><AdminsAdmin allPerms={me.allPerms} /><AdminLog /></div> },
-    { value: 'security', label: 'Security', icon: ShieldAlert, show: has('platform'), body: <SecurityAdmin /> },
+    { value: 'security', label: 'Security', icon: ShieldAlert, show: has('platform'), body: <SecurityAdmin main={me.level === 1} /> },
     { value: 'platform', label: 'Platform', icon: Server, show: has('platform'), body: <div className="space-y-6"><PlatformSettings /><AiLearningAdmin /></div> },
   ].filter((t) => t.show);
   const main = me.level === 1;
