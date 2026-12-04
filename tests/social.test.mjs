@@ -284,6 +284,14 @@ describe('history, discounts and the 90-day deletion', () => {
     assert.match(source('src/app/dashboard/products/page.tsx'), /<InlineNumber value=\{p\.discount\?\.was \?\? p\.deal\?\.was \?\? p\.price\}/);
   });
 
+  test('an update downloads the app once: its links are marked as downloads, which the app link handler leaves alone', () => {
+    const update = source('src/components/app-update.tsx');
+    const links = update.match(/<a\s[^>]*href=\{latest\.url\}[^>]*>/g) ?? [];
+    assert.ok(links.length >= 2, 'the full-screen update and the banner');
+    for (const link of links) assert.match(link, /download="Saligue\.apk"/, link);
+    assert.match(source('src/components/native-links.tsx'), /a\.hasAttribute\('download'\)\) return;/);
+  });
+
   test('videos play by themselves everywhere, pause on a tap, and Autoplay can be turned off', () => {
     const saver = source('src/lib/data-saver.ts');
     assert.match(saver, /export function setAutoplay/);

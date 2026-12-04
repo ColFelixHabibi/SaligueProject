@@ -7616,7 +7616,7 @@ const server = http.createServer(async (req, res) => {
       // The APK is not on disk (the version file survived a move): the page just leaves the size out.
     }
     // minVersionCode: an installed app older than this must update before it can be used (scripts/build-app.mjs --required).
-    return send(res, 200, latest ? { versionCode: latest.versionCode, versionName: latest.versionName, minVersionCode: Number(latest.minVersionCode) || 0, url: `${downloadOrigin(req)}/download/saligue.apk`, ...(bytes ? { bytes } : {}) } : null);
+    return send(res, 200, latest ? { versionCode: latest.versionCode, versionName: latest.versionName, minVersionCode: Number(latest.minVersionCode) || 0, url: `${downloadOrigin(req)}/download/saligue.apk?v=${latest.versionCode}`, ...(bytes ? { bytes } : {}) } : null);
   }
   // The Android app, built by `node scripts/build-app.mjs --apk` into data/downloads/.
   if (url.pathname === '/download/saligue.apk') {
@@ -7630,7 +7630,10 @@ const server = http.createServer(async (req, res) => {
     // of an older build to half of a newer one is what Android calls "package appears to be invalid".
     const etag = `"${size.toString(36)}-${Math.floor(stat.mtimeMs).toString(36)}"`;
     const lastModified = stat.mtime.toUTCString();
-    const headers = { 'Content-Type': 'application/vnd.android.package-archive', 'Content-Disposition': 'attachment; filename="Saligue.apk"', 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes', 'Last-Modified': lastModified, ETag: etag };
+    // Never kept by Cloudflare or the phone: Cloudflare stored the file and told browsers to keep it for 4 hours, so a
+    // phone could install the build before last and be offered the same update again. `private` keeps it out of
+    // Cloudflare's store and stops it rewriting the browser's time; the update links also name the build (?v=93).
+    const headers = { 'Content-Type': 'application/vnd.android.package-archive', 'Content-Disposition': 'attachment; filename="Saligue.apk"', 'Cache-Control': 'private, no-cache', 'Cloudflare-CDN-Cache-Control': 'no-store', 'CDN-Cache-Control': 'no-store', 'Accept-Ranges': 'bytes', 'Last-Modified': lastModified, ETag: etag };
     const ifMatch = req.headers['if-match'];
     if (ifMatch && ifMatch !== '*' && !String(ifMatch).split(',').map((t) => t.trim()).includes(etag)) {
       res.writeHead(412, { ETag: etag });

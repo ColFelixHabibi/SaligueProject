@@ -61,7 +61,7 @@ export function AppUpdate() {
         <BrandMark className="h-16 w-16" />
         <h1 className="text-xl font-bold">{t('Update Saligue to continue')}</h1>
         <p className="max-w-xs text-sm text-muted-foreground">{t('This version is too old for the new Saligue. The update keeps your account and everything in it.')}</p>
-        <a href={latest.url} target="_blank" rel="noreferrer" onClick={download} className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground">
+        <a href={latest.url} download="Saligue.apk" target="_blank" rel="noreferrer" onClick={download} className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground">
           <Download className="h-5 w-5" /> {t('Update')} · {latest.versionName}
         </a>
       </div>
@@ -80,9 +80,11 @@ export function AppUpdate() {
       <Download className="h-5 w-5 shrink-0 text-primary" />
       <span className="min-w-0 flex-1 text-sm"><b>Saligue {latest.versionName}</b> {t('is ready')}</span>
       {/* A WebView has no tabs and cannot save the file, so inside the app this link goes to the phone's browser:
-          without that, tapping "Update" on an outdated app did nothing at all. */}
+          without that, tapping "Update" on an outdated app did nothing at all. Marked as a download so the app's
+          general link handler (native-links.tsx) leaves it to `download` alone: both opening it fetched the file twice. */}
       <a
         href={latest.url}
+        download="Saligue.apk"
         target="_blank"
         rel="noreferrer"
         onClick={download}
@@ -131,24 +133,37 @@ export function DownloadApp({ path, fallback, auto = false }: { path: string; fa
   const [href, setHref] = useState(fallback);
   const [started, setStarted] = useState(false);
   useEffect(() => {
-    const url = absoluteUrl(path);
-    setHref(url);
-    if (!auto || isNativeApp() || cannotInstallApk()) return;
-    try {
-      if (sessionStorage.getItem(AUTO_KEY) === url) return;
-      sessionStorage.setItem(AUTO_KEY, url);
-    } catch {
-      // Storage blocked: the download may start again on a reload, which does no harm.
-    }
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Saligue.apk';
-    link.rel = 'noreferrer';
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setStarted(true);
+    let cancelled = false;
+    const base = absoluteUrl(path);
+    setHref(base);
+    // The newest build's own address (?v=93): a copy kept by the phone or by Cloudflare under the plain address
+    // could otherwise be the build before last, which installs and then asks to be updated again.
+    void api<{ versionCode?: number } | null>('/app/version')
+      .then((v) => (v?.versionCode ? `${base}?v=${v.versionCode}` : base))
+      .catch(() => base)
+      .then((url) => {
+        if (cancelled) return;
+        setHref(url);
+        if (!auto || isNativeApp() || cannotInstallApk()) return;
+        try {
+          if (sessionStorage.getItem(AUTO_KEY) === url) return;
+          sessionStorage.setItem(AUTO_KEY, url);
+        } catch {
+          // Storage blocked: the download may start again on a reload, which does no harm.
+        }
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Saligue.apk';
+        link.rel = 'noreferrer';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setStarted(true);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [auto, path]);
   return (
     <div className="space-y-2">
