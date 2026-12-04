@@ -11,7 +11,8 @@ import { Label } from '@/components/ui/label';
 import { yearsAgo } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { useT } from '@/lib/i18n';
-import { googleClientId, googleCodeForApp, loginWithGoogle, startAppGoogleSignIn } from '@/lib/auth-actions';
+import { googleClientId, googleCodeForApp, loginWithGoogle, nativeGoogleToken, startAppGoogleSignIn } from '@/lib/auth-actions';
+import { isAndroidApp } from '@/lib/native';
 
 declare global {
   interface Window {
@@ -54,9 +55,11 @@ function GoogleLogo() {
  *
  * Inside the phone app (state 'app') Google's own button cannot work: Google refuses its sign-in in an embedded
  * WebView with `disallowed_useragent`, and the app's pages come from https://localhost, which Google does not accept
- * as an origin. So there the button opens /app-signin in the phone's own browser, which signs in with Google and
- * sends a one-time code back to the app (src/lib/auth-actions.ts, startAppGoogleSignIn). On that page `forApp` is
- * set: the Google token becomes that code instead of signing in the browser.
+ * as an origin. So in the Android app the button opens Android's own Google account picker inside the app
+ * (nativeGoogleToken), and its token signs in exactly like the website's. Where that cannot work (the iPhone app, a
+ * phone with no Google account, or Google Cloud not yet knowing this Android app), it opens /app-signin in the phone's
+ * own browser, which sends a one-time code back to the app (startAppGoogleSignIn). On that page `forApp` is set: the
+ * Google token becomes that code instead of signing in the browser.
  */
 export function GoogleButton({ role, birthDate, onDone, onSuspended, forApp }: { role?: 'buyer' | 'seller'; birthDate?: string; onDone?: () => void; onSuspended?: (message: string, credential: string) => void; forApp?: { challenge: string; onCode: (code: string) => void } }) {
   const { toast } = useToast();
@@ -102,28 +105,7 @@ export function GoogleButton({ role, birthDate, onDone, onSuspended, forApp }: {
         if (cancelled || !slot.current) return;
         window.google.accounts.id.initialize({
           client_id: clientId,
-          callback: async ({ credential }: { credential: string }) => {
-            try {
-              await finish(credential, latest.current.birthDate || undefined);
-            } catch (error: any) {
-              // A brand-new Google account still has to state its age: ask right here, then retry with the same token.
-              if (error?.code === 'birth_date_required' || error?.code === 'invalid_birth_date') {
-                pending.current = credential;
-                setAskedAge(true);
-                return;
-              }
-              // A suspended account: the sign-in screen says until when and offers a review instead of a toast.
-              if (error?.code === 'suspended' && latest.current.onSuspended) {
-                latest.current.onSuspended(error.message, credential);
-                return;
-              }
-              toast({
-                variant: 'destructive',
-                title: latest.current.t('Google sign-in failed'),
-                description: friendlyError(error),
-              });
-            }
-          },
+          callback: ({ credential }: { credential: string }) => void credentialHandler.current(credential),
         });
         window.google.accounts.id.renderButton(slot.current, {
           theme: 'outline',
@@ -142,6 +124,50 @@ export function GoogleButton({ role, birthDate, onDone, onSuspended, forApp }: {
       cancelled = true;
     };
   }, [toast]);
+
+  /** A Google token, from Google's button on the website or from the Android app's own account picker. */
+  async function signInWith(credential: string) {
+    try {
+      await finish(credential, latest.current.birthDate || undefined);
+    } catch (error: any) {
+      // A brand-new Google account still has to state its age: ask right here, then retry with the same token.
+      if (error?.code === 'birth_date_required' || error?.code === 'invalid_birth_date') {
+        pending.current = credential;
+        setAskedAge(true);
+        return;
+      }
+      // A suspended account: the sign-in screen says until when and offers a review instead of a toast.
+      if (error?.code === 'suspended' && latest.current.onSuspended) {
+        latest.current.onSuspended(error.message, credential);
+        return;
+      }
+      toast({
+        variant: 'destructive',
+        title: latest.current.t('Google sign-in failed'),
+        description: friendlyError(error),
+      });
+    }
+  }
+  const credentialHandler = useRef(signInWith);
+  credentialHandler.current = signInWith;
+
+  /** In the app: Android's account picker inside the app; the phone's browser when that cannot work. */
+  async function appGoogle() {
+    if (isAndroidApp()) {
+      try {
+        const token = await nativeGoogleToken();
+        if (token) await signInWith(token);
+        return;
+      } catch (error: any) {
+        if (error?.code !== 'native_unavailable') {
+          toast({ variant: 'destructive', title: t('Google sign-in failed'), description: friendlyError(error) });
+          return;
+        }
+        console.warn('Native Google sign-in unavailable, using the browser:', error?.message);
+      }
+    }
+    await startAppGoogleSignIn(role);
+  }
 
   /** Retries the Google sign-in with the date of birth typed after the server asked for it. */
   async function confirmAge(event: React.FormEvent) {
@@ -171,7 +197,7 @@ export function GoogleButton({ role, birthDate, onDone, onSuspended, forApp }: {
       {state === 'app' && (
         // In the app: Google signs in in the phone's browser, which then brings you back here signed in.
         <Button type="button" variant="outline" size="lg" className="h-14 w-full rounded-full text-base"
-          onClick={() => startAppGoogleSignIn(role).catch((error) => toast({ variant: 'destructive', title: t('Google sign-in failed'), description: friendlyError(error) }))}>
+          onClick={() => appGoogle().catch((error) => toast({ variant: 'destructive', title: t('Google sign-in failed'), description: friendlyError(error) }))}>
           <span className="mr-3"><GoogleLogo /></span> {t('Continue with Google')}
         </Button>
       )}

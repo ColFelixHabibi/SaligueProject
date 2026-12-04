@@ -153,6 +153,30 @@ export async function startAppGoogleSignIn(role?: 'buyer' | 'seller') {
   openInBrowser(`${serverOrigin() || window.location.origin}/app-signin/?challenge=${challenge}${role ? `&role=${role}` : ''}`);
 }
 
+/**
+ * In the Android app: Google's own account picker, inside the app (Credential Manager, through
+ * @capgo/capacitor-social-login). Returns Google's ID token, which the server checks like the website's
+ * (/api/auth/google), or null when the person closed the picker. Throws with code 'native_unavailable' when the phone
+ * or the app's Google setup cannot do it (no Google account on the phone, or no Android client for this app in Google
+ * Cloud yet), so the button falls back to the browser sign-in above instead of leaving the person stuck.
+ */
+export async function nativeGoogleToken(): Promise<string | null> {
+  const clientId = await googleClientId();
+  if (!clientId) throw Object.assign(new Error('Google sign-in is not switched on yet.'), { code: 'google_not_configured' });
+  try {
+    const { SocialLogin } = await import('@capgo/capacitor-social-login');
+    await SocialLogin.initialize({ google: { webClientId: clientId, mode: 'online' } });
+    const answer = await SocialLogin.login({ provider: 'google', options: { scopes: ['email', 'profile'] } });
+    const token = (answer.result as { idToken?: string | null }).idToken;
+    if (!token) throw new Error('Google gave no ID token.');
+    return token;
+  } catch (error) {
+    const message = String((error as Error)?.message ?? error);
+    if (/cancel/i.test(message)) return null;
+    throw Object.assign(new Error(message), { code: 'native_unavailable' });
+  }
+}
+
 /** In the browser page /app-signin: Google's token and the app's challenge become a one-time code for the app. */
 export const googleCodeForApp = (credential: string, challenge: string, role?: 'buyer' | 'seller', birthDate?: string) =>
   api<{ code: string }>('/auth/google/app', { body: { credential, challenge, role, birthDate } }).then((r) => r.code);

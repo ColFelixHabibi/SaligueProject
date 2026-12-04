@@ -10,6 +10,13 @@ export function isNativeApp(): boolean {
   return w.Capacitor?.isNativePlatform?.() === true;
 }
 
+/** Whether this is the Android app (not the iPhone app, not the website). */
+export function isAndroidApp(): boolean {
+  if (!isNativeApp()) return false;
+  const w = window as Window & { Capacitor?: { getPlatform?: () => string } };
+  return w.Capacitor?.getPlatform?.() === 'android';
+}
+
 /**
  * Opens a link where it can actually work: the phone's own browser, when we are inside the app.
  *
