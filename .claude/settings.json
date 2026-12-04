@@ -24,7 +24,12 @@
       "Read(//etc/livekit*)",
       "Bash(cat /etc/livekit*)",
       "Bash(sed -n * /etc/livekit*)",
-      "Bash(grep * /etc/livekit*)"
+      "Bash(grep * /etc/livekit*)",
+      "Read(//etc/egress.yaml)",
+      "Read(//etc/egress*)",
+      "Bash(cat /etc/egress*)",
+      "Bash(grep * /etc/egress*)",
+      "Bash(sed -n * /etc/egress*)"
     ]
   }
 }
