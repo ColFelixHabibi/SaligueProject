@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Gauge, Gift, Radio, Sparkles, HeartOff } from 'lucide-react';
+import { Gauge, Gift, PlayCircle, Radio, Sparkles, HeartOff } from 'lucide-react';
 import { setLivePref, useLivePref } from '@/lib/live-prefs';
-import { setDataSaver, useDataSaver } from '@/lib/data-saver';
+import { setAutoplay, setDataSaver, useAutoplaySetting, useDataSaver } from '@/lib/data-saver';
 import { setHideLikes, useHideLikes } from '@/lib/hide-likes';
 import { BREAK_CHOICES, setBreakMinutes, useBreakMinutes } from '@/lib/break-reminder';
 import { Moon } from 'lucide-react';
@@ -21,6 +21,7 @@ const KEY = 'saligue-cookie-choice';
 export function PersonalisationCard() {
   const { toast } = useToast();
   const saver = useDataSaver();
+  const autoplay = useAutoplaySetting();
   const hideLikes = useHideLikes();
   const liveInFeed = useLivePref('liveInFeed');
   const giftNudge = useLivePref('giftNudge');
@@ -74,6 +75,10 @@ export function PersonalisationCard() {
           <Button variant="outline" onClick={clear}>Reset my recommendations</Button>
           {/* History is a list of its own (My Saligue → History): clearing the feed's learning leaves it alone. */}
           <Button variant="outline" onClick={clearSeen}>Clear my history</Button>
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t pt-4">
+          <Label htmlFor="autoplay" className="flex items-center gap-2 font-medium"><PlayCircle className="h-4 w-4 text-primary" /> Autoplay videos <span className="font-normal text-muted-foreground">· tap a video to pause</span></Label>
+          <Switch id="autoplay" checked={autoplay && !saver} disabled={saver} onCheckedChange={setAutoplay} />
         </div>
         <div className="flex items-center justify-between gap-4 border-t pt-4">
           <Label htmlFor="data-saver" className="flex items-center gap-2 font-medium"><Gauge className="h-4 w-4 text-primary" /> Data saver <span className="font-normal text-muted-foreground">· videos play when you tap</span></Label>

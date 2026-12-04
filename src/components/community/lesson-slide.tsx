@@ -26,7 +26,7 @@ import { formatLength } from '@/components/video-field';
 import { useSoundStore } from '@/hooks/use-sound';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/components/auth/auth-provider';
-import { useDataSaver } from '@/lib/data-saver';
+import { useAutoplay, useDataSaver } from '@/lib/data-saver';
 import { useHideLikes } from '@/lib/hide-likes';
 import { friendlyError } from '@/lib/errors';
 import { deleteLesson, likeLesson, reportLesson, topicOf, viewLesson, type Lesson } from '@/lib/lessons';
@@ -38,6 +38,12 @@ export function LessonSlide({ lesson }: { lesson: Lesson }) {
   const { toast } = useToast();
   const { user } = useAuth();
   const saver = useDataSaver();
+  // Starts by itself unless Autoplay is off in Settings or Data saver is on (then it waits for a tap).
+  const auto = useAutoplay();
+  // Paused with a tap: it stays paused, with the big ▶, until tapped again.
+  const [held, setHeld] = useState(false);
+  const heldRef = useRef(false);
+  heldRef.current = held;
   const hideLikes = useHideLikes();
   const { soundOn, unlocked, toggle } = useSoundStore();
   const slide = useRef<HTMLElement>(null);
@@ -128,13 +134,13 @@ export function LessonSlide({ lesson }: { lesson: Lesson }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  // Plays while on screen, unless Data saver is on (then it waits for a tap).
+  // Plays while on screen, unless Autoplay is off or Data saver is on, or the person paused it with a tap.
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (visible && !saver) v.play().catch(() => {});
+    if (visible && auto && !heldRef.current) v.play().catch(() => {});
     if (!visible) v.pause();
-  }, [visible, saver]);
+  }, [visible, auto]);
   useEffect(() => {
     if (video.current) video.current.muted = !(soundOn && unlocked);
   }, [soundOn, unlocked]);
@@ -181,12 +187,22 @@ export function LessonSlide({ lesson }: { lesson: Lesson }) {
           onPause={() => { setPlaying(false); original.current?.pause(); }}
           onTimeUpdate={(e) => onTime(e.currentTarget)}
           onLoadedMetadata={(e) => e.currentTarget.videoWidth && setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight)}
-          onClick={(e) => (e.currentTarget.paused ? e.currentTarget.play().catch(() => {}) : e.currentTarget.pause())}
+          onClick={(e) => {
+            const v = e.currentTarget;
+            if (v.paused) { setHeld(false); v.play().catch(() => {}); } else { setHeld(true); v.pause(); }
+          }}
           className={cn('absolute inset-y-0 h-full object-contain', lesson.duetOf ? 'right-0 w-1/2 object-cover' : 'inset-x-0 w-full')}
           aria-label={lesson.title}
         >
           {tracks.map((c) => <track key={c.url} kind="subtitles" src={c.url} srcLang={c.lang} label={c.translated ? 'English (translated)' : c.lang} default={c === chosen} />)}
         </video>
+      )}
+      {lesson.video && !playing && (held || !auto) && (
+        <button type="button" onClick={() => { setHeld(false); video.current?.play().catch(() => {}); }}
+          className="absolute left-1/2 top-1/2 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur"
+          aria-label="Play video" title="Play video">
+          <Play className="h-8 w-8 fill-white" />
+        </button>
       )}
       {lesson.duetOf && (
         <video ref={original} src={lesson.duetOf.video} poster={lesson.duetOf.poster ?? undefined} muted loop playsInline preload={saver ? 'none' : 'metadata'}

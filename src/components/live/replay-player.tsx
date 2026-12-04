@@ -7,6 +7,7 @@ import { RichText } from '@/components/rich-text';
 import { api } from '@/lib/api';
 import type { Burst, Live, LiveComment } from '@/lib/lives';
 import { cn } from '@/lib/utils';
+import { AutoVideo } from '@/components/auto-video';
 
 type Chat = { comments: (LiveComment & { at: number })[]; hearts: { count: number; emoji: string; at: number }[] };
 
@@ -50,8 +51,8 @@ export function ReplayPlayer({ live }: { live: Live }) {
 
   return (
     <div className="relative mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-2xl bg-black shadow-lg">
-      <video ref={video} src={live.replay!.video} poster={live.replay!.poster ?? live.thumbnail ?? undefined} controls playsInline autoPlay
-        onTimeUpdate={onTime} onSeeked={() => { last.current = video.current?.currentTime ?? 0; }} className="h-full w-full object-contain" />
+      <AutoVideo ref={video} src={live.replay!.video} poster={live.replay!.poster ?? live.thumbnail ?? undefined} controls
+        onTimeUpdate={onTime} onSeeked={() => { last.current = video.current?.currentTime ?? 0; }} wrapperClassName="h-full w-full" className="h-full w-full object-contain" />
       <Hearts bursts={bursts} />
       <GiftBanner gift={gift} />
       {showChat && visible.length > 0 && (

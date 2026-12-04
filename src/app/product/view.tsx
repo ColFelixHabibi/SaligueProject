@@ -44,6 +44,7 @@ import { Price } from '@/components/price';
 import { OwnerItemActions } from '@/components/owner-item-actions';
 import { countView } from '@/lib/views';
 import { SwipeGallery, itemMedia } from '@/components/swipe-gallery';
+import { AutoVideo } from '@/components/auto-video';
 
 export default function ProductView({ id }: { id: string | null }) {
   const router = useRouter();
@@ -155,7 +156,7 @@ export default function ProductView({ id }: { id: string | null }) {
             {/* Up to 10: the video, the first photo and the shop's other photos, swiped like a photo post. */}
             <SwipeGallery items={media} index={shown} onIndexChange={setShown} className="aspect-[3/4] w-full bg-muted"
               render={(m, i, active) => m.kind === 'video' ? (
-                active ? <video src={m.src} poster={m.poster} controls autoPlay muted playsInline loop className="h-full w-full bg-black object-contain" />
+                active ? <AutoVideo src={m.src} poster={m.poster} controls loop wrapperClassName="h-full w-full" className="h-full w-full bg-black object-contain" />
                   // eslint-disable-next-line @next/next/no-img-element
                   : <img src={m.poster ?? product.image} alt="" className="h-full w-full bg-black object-contain" />
               ) : i === (product.video ? 1 : 0) ? (

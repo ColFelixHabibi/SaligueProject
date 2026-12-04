@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { BadgeCheck, MapPin, Music2, Play, Repeat2, ShoppingCart, Volume2, VolumeX, X } from 'lucide-react';
 import { MoreSheet } from '@/components/social/more-sheet';
-import { useDataSaver } from '@/lib/data-saver';
+import { useAutoplay, useDataSaver } from '@/lib/data-saver';
 import { Button } from '@/components/ui/button';
 import { ActionRail } from '@/components/social/action-rail';
 import { CommentsPanel } from '@/components/social/comments-panel';
@@ -128,10 +128,15 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
   const media = itemMedia(product);
   // The item's video plays while its slide fills the screen (silent unless sound is on), like TikTok.
   const videoRef = useRef<HTMLVideoElement>(null);
-  // Data saver: videos wait for a tap instead of playing by themselves.
+  // Data saver: videos wait for a tap instead of playing by themselves; so does Autoplay turned off in Settings.
   const saver = useDataSaver();
+  const auto = useAutoplay();
   const t = useT();
   const [playing, setPlaying] = useState(false);
+  // Paused with a tap: it stays paused, with the big ▶, until tapped again (coming back to it does not restart it).
+  const [held, setHeld] = useState(false);
+  const heldRef = useRef(false);
+  heldRef.current = held;
   // Which picture of the item is showing: the video plays only while it is the one in view.
   const page = useRef(0);
   useEffect(() => {
@@ -139,12 +144,12 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
     const v = videoRef.current;
     if (!element || !v) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.6) !saver && page.current === 0 && v.play().catch(() => {});
+      if (entry.intersectionRatio >= 0.6) auto && !heldRef.current && page.current === 0 && v.play().catch(() => {});
       else v.pause();
     }, { threshold: [0, 0.6] });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [product.video, saver]);
+  }, [product.video, auto]);
   // "Show less like this": For You learns it, and the item leaves the feed now.
   const showLess = () => {
     noteInterest(product.id, 'less');
@@ -176,12 +181,15 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
             page.current = i;
             const v = videoRef.current;
             if (!v) return;
-            if (i === 0 && !saver) v.play().catch(() => {});
+            if (i === 0 && auto && !heldRef.current) v.play().catch(() => {});
             else if (i !== 0) v.pause();
           }}
           render={(m) => m.kind === 'video' ? (
             <video ref={videoRef} src={m.src} poster={m.poster} muted loop playsInline preload={saver ? 'none' : 'metadata'} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-              onClick={(e) => (e.currentTarget.paused ? e.currentTarget.play().catch(() => {}) : e.currentTarget.pause())}
+              onClick={(e) => {
+                const v = e.currentTarget;
+                if (v.paused) { setHeld(false); v.play().catch(() => {}); } else { setHeld(true); v.pause(); }
+              }}
               className="absolute inset-0 h-full w-full object-contain pb-24" aria-label={product.name} />
           ) : (
             <Link href={productHref(product)} className="absolute inset-0 flex items-center justify-center p-4 pb-28">
@@ -190,8 +198,8 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
             </Link>
           )} />
 
-        {product.video && !playing && saver && (
-          <button type="button" onClick={() => videoRef.current?.play().catch(() => {})} className="absolute left-1/2 top-[40%] z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur" aria-label="Play video" title="Play video">
+        {product.video && !playing && (held || !auto) && (
+          <button type="button" onClick={() => { setHeld(false); videoRef.current?.play().catch(() => {}); }} className="absolute left-1/2 top-[40%] z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur" aria-label="Play video" title="Play video">
             <Play className="h-8 w-8 fill-white" />
           </button>
         )}

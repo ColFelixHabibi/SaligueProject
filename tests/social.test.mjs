@@ -284,6 +284,23 @@ describe('history, discounts and the 90-day deletion', () => {
     assert.match(source('src/app/dashboard/products/page.tsx'), /<InlineNumber value=\{p\.discount\?\.was \?\? p\.deal\?\.was \?\? p\.price\}/);
   });
 
+  test('videos play by themselves everywhere, pause on a tap, and Autoplay can be turned off', () => {
+    const saver = source('src/lib/data-saver.ts');
+    assert.match(saver, /export function setAutoplay/);
+    assert.match(saver, /return setting && !saver;/, 'Data saver always stops autoplay');
+    // Feed and lessons: started only with autoplay on, and kept paused after a tap.
+    for (const file of ['src/components/social/feed-slide.tsx', 'src/components/community/lesson-slide.tsx']) {
+      const code = source(file);
+      assert.match(code, /useAutoplay\(\)/, file);
+      assert.match(code, /setHeld\(true\); v\.pause\(\)/, file);
+    }
+    // Item pages, chats and replays share one player.
+    for (const file of ['src/app/product/view.tsx', 'src/components/messages/inbox.tsx', 'src/components/live/replay-player.tsx']) {
+      assert.match(source(file), /<AutoVideo /, file);
+    }
+    assert.match(source('src/components/personalisation-card.tsx'), /id="autoplay"/);
+  });
+
   test('status opens from one small button in the feed corner, not a row over the item', () => {
     const feed = source('src/app/page.tsx');
     // Right beside the tabs, the two centred together at the top of the feed.

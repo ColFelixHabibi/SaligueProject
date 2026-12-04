@@ -25,6 +25,7 @@ import type { ChatAttachment, Conversation, Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Price } from '@/components/price';
 import { OnlineDot } from '@/components/online-dot';
+import { AutoVideo } from '@/components/auto-video';
 
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '?';
 
@@ -129,7 +130,7 @@ function Attachment({ a }: { a: ChatAttachment }) {
     return <img src={url} alt="" loading="lazy" width={a.width ?? undefined} height={a.height ?? undefined} className="mb-1 max-h-72 w-full rounded-xl object-cover" />;
   }
   if (a.kind === 'video') {
-    return <video src={url} poster={mediaUrl(a.poster ?? undefined)} controls playsInline preload="metadata" className="mb-1 max-h-72 w-full rounded-xl bg-black" />;
+    return <AutoVideo src={url} poster={mediaUrl(a.poster ?? undefined)} controls wrapperClassName="mb-1" className="max-h-72 w-full rounded-xl bg-black" />;
   }
   // A voice note: the sound itself, with how long it runs beside it.
   return (
