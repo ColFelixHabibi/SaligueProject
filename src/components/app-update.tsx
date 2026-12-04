@@ -50,10 +50,16 @@ export function AppUpdate() {
     return () => document.removeEventListener('visibilitychange', again);
   }, []);
   if (!latest) return null;
+  // The download page (/download/?v=94), not the file itself: the page starts exactly one download (guarded per tab)
+  // and shows how to install it. Handing the bare file to the phone's browser could start it several times.
+  const page = latest.url.replace(/\/download\/saligue\.apk(\?.*)?$/, '/download/$1');
   const download = (e: React.MouseEvent) => {
-    if (!isNativeApp()) return;
     e.preventDefault();
-    openInBrowser(latest.url);
+    // One tap, one page: a second tap within a few seconds (or a double tap) does nothing.
+    if (Date.now() - lastUpdateTap < 5000) return;
+    lastUpdateTap = Date.now();
+    if (isNativeApp()) openInBrowser(page);
+    else window.open(page, '_blank', 'noreferrer');
   };
   if (required) {
     return (
@@ -61,7 +67,7 @@ export function AppUpdate() {
         <BrandMark className="h-16 w-16" />
         <h1 className="text-xl font-bold">{t('Update Saligue to continue')}</h1>
         <p className="max-w-xs text-sm text-muted-foreground">{t('This version is too old for the new Saligue. The update keeps your account and everything in it.')}</p>
-        <a href={latest.url} download="Saligue.apk" target="_blank" rel="noreferrer" onClick={download} className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground">
+        <a href={page} data-native="self" target="_blank" rel="noreferrer" onClick={download} className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground">
           <Download className="h-5 w-5" /> {t('Update')} · {latest.versionName}
         </a>
       </div>
@@ -80,11 +86,11 @@ export function AppUpdate() {
       <Download className="h-5 w-5 shrink-0 text-primary" />
       <span className="min-w-0 flex-1 text-sm"><b>Saligue {latest.versionName}</b> {t('is ready')}</span>
       {/* A WebView has no tabs and cannot save the file, so inside the app this link goes to the phone's browser:
-          without that, tapping "Update" on an outdated app did nothing at all. Marked as a download so the app's
-          general link handler (native-links.tsx) leaves it to `download` alone: both opening it fetched the file twice. */}
+          without that, tapping "Update" on an outdated app did nothing at all. data-native="self" makes the app's
+          general link handler (native-links.tsx) leave it to its own handler: both opening it fetched the file twice. */}
       <a
-        href={latest.url}
-        download="Saligue.apk"
+        href={page}
+        data-native="self"
         target="_blank"
         rel="noreferrer"
         onClick={download}
@@ -108,6 +114,8 @@ export function AppVersion() {
 // A browser starts only one download on its own; without this, going back to the download page would ask for the
 // 35 MB a second time. One tab, one automatic download — the button always works.
 const AUTO_KEY = 'saligue-download-started';
+// When an Update button last opened the download page (see `download` above).
+let lastUpdateTap = 0;
 
 // An iPhone and an iPad cannot install an APK: sending 35 MB of mobile data that cannot become an app is worse
 // than the button they can ignore (the page tells them to use the website). Since iPadOS 13 an iPad reports itself

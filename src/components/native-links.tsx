@@ -13,7 +13,8 @@ export function NativeLinks() {
     const external = (href: string) => /^(tel|mailto|sms|whatsapp|geo|intent):/i.test(href) || (/^https?:/i.test(href) && new URL(href).host !== window.location.host);
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.('a');
-      if (!a || e.defaultPrevented || a.hasAttribute('download')) return;
+      // A download, or a link that opens itself (data-native="self", e.g. Update), is left to its own handler.
+      if (!a || e.defaultPrevented || a.hasAttribute('download') || a.dataset.native === 'self') return;
       const href = a.href;
       if (href && external(href)) {
         e.preventDefault();

@@ -136,7 +136,8 @@ test('a link to the download goes to the phone\'s browser, not to a page the app
 });
 
 test('the in-app download and update both hand the file to the browser', () => {
-  assert.match(appUpdate, /openInBrowser\(latest\.url\)/);
+  // Update opens the download page in the browser, which starts the file once and says how to install it.
+  assert.match(appUpdate, /openInBrowser\(page\)/);
   assert.match(appUpdate, /openInBrowser\(href\)/);
   // The helper must really leave the WebView: a navigation to an address outside the app is what Capacitor opens in
   // the phone's browser (deploy/play-store.md says why, and why allowNavigation has to stay empty).
