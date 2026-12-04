@@ -33,7 +33,6 @@ export function AppealsAdmin() {
     <Card id="appeals">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Scale className="h-5 w-5 text-primary" /> Appeals {appeals.length > 0 && <Badge>{appeals.length}</Badge>}</CardTitle>
-        <CardDescription>Items and lessons hidden after reports, whose owners ask for a review. Your note is sent to them.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {appeals.length === 0 && <p className="text-sm text-muted-foreground">Nothing waiting.</p>}

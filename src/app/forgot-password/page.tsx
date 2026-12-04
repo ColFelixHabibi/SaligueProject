@@ -36,7 +36,6 @@ export default function ForgotPasswordPage() {
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Forgot your password?</CardTitle>
-          <CardDescription>Enter the email of your account and we will send you a link to choose a new password.</CardDescription>
         </CardHeader>
         <CardContent>
           {sent ? (

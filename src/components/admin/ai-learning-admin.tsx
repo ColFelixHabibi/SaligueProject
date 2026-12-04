@@ -76,11 +76,6 @@ export function AiLearningAdmin() {
             <Sparkles className="h-5 w-5 text-primary" /> What the writer learned
             {writing.examples > 0 && <Badge variant="secondary">{writing.examples} example{writing.examples === 1 ? '' : 's'} in use</Badge>}
           </CardTitle>
-          <CardDescription>
-            Every description the AI writes is kept until the seller saves the item, then compared word for word with what
-            they actually published. Nothing trains a model: the descriptions sellers keep become the examples the next
-            draft follows — their own shop&apos;s voice first, the rest of the marketplace after.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           {writing.written === 0 ? (
@@ -111,11 +106,6 @@ export function AiLearningAdmin() {
             <Gauge className="h-5 w-5 text-primary" /> Which AI pleases shoppers
             {looks > 0 && <Badge variant="secondary">{looks.toLocaleString()} answers</Badge>}
           </CardTitle>
-          <CardDescription>
-            A shopper keeps the realistic look they wear or buy, and throws away the one that is wrong. When the free models
-            are clearly kept and the paid one clearly is not, the chain tries the free ones first — otherwise the honest
-            order stands: our own Studio, then the paid model, then the free ones.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           {byCategory.size === 0 ? (
@@ -160,9 +150,6 @@ export function AiLearningAdmin() {
               );
             })
           )}
-          <p className="text-xs text-muted-foreground">
-            A kept-rate only moves the chain once an engine has {ENOUGH} answers: a handful of shoppers is not proof.
-          </p>
         </CardContent>
       </Card>
 
@@ -172,12 +159,6 @@ export function AiLearningAdmin() {
             <Wand2 className="h-5 w-5 text-primary" /> What the stylist was asked
             {styling.asked > 0 && <Badge variant="secondary">{styling.asked.toLocaleString()} question{styling.asked === 1 ? '' : 's'}</Badge>}
           </CardTitle>
-          <CardDescription>
-            A shopper says where they are going and the stylist picks one to four real items. It may only choose ids from a
-            shortlist that server/recommend.mjs has already ordered by what this shopper looks at and wears, so it cannot
-            suggest something Saligue does not sell, and every price comes from the shop&apos;s own data. Opening a piece
-            afterwards is the only honest sign the advice was worth the tokens.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           {styling.asked === 0 ? (
@@ -198,11 +179,6 @@ export function AiLearningAdmin() {
                   <p className="truncate text-xs text-muted-foreground">opened per answer</p>
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Only a question the AI actually answered is counted. A shopper with no key, a shop with nothing in their size,
-                or a model that is busy is served from the catalogue instead — and counted nowhere, so these numbers never
-                flatter the AI.
-              </p>
             </>
           )}
         </CardContent>
@@ -214,10 +190,6 @@ export function AiLearningAdmin() {
             <Brain className="h-5 w-5 text-primary" /> What the AI cost
             <Badge variant="secondary">last {data.days} days</Badge>
           </CardTitle>
-          <CardDescription>
-            Tokens per model and purpose, counted per account (server/ai-learn.mjs). A key that has been cut off, or a
-            prompt that grew without anyone noticing, shows up here first.
-          </CardDescription>
         </CardHeader>
         <CardContent className="text-sm">
           {usage.length === 0 ? (

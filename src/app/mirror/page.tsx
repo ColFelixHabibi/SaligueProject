@@ -415,7 +415,6 @@ function Mirror() {
                     ? `${choicesFor.name} and ${Math.max(0, (results?.length ?? 1) - 1)} like it, on you`
                     : `3. ${results ? `${shown.length} of ${results.length} ${results.length === 1 ? 'choice' : 'choices'}` : 'Your choices'} on you`}
                 </h2>
-                {choicesFor && <p className="text-sm text-muted-foreground">Compare them side by side, then wear the one you like with your outfit.</p>}
                 {person && parseBusy && <p className="text-xs text-muted-foreground">{parseBusy}</p>}
               </div>
               {!personUrl && shown.length > 0 && (

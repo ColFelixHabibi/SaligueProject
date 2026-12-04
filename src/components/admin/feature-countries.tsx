@@ -97,7 +97,6 @@ export function FeatureCountries({ label, rule, onSave }: { label: string; rule?
               </div>
               <p className="text-xs text-muted-foreground">{picked.size} of 195 selected · {mode === 'only' ? 'works only there' : 'works everywhere except there'}</p>
               <Input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={160} placeholder="Reason (optional), e.g. waiting for the payment licence" />
-              <p className="-mt-2 text-xs text-muted-foreground">Shown to people where it’s closed, and kept in the admin log.</p>
             </>
           )}
           <DialogFooter>

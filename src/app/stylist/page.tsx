@@ -219,11 +219,6 @@ export default function StylistPage() {
           </Card>
         )}
 
-        {!busy && !advice && (
-          <p className="px-1 text-sm text-muted-foreground">
-            The stylist chooses only from items Saligue really sells, and keeps to your size and budget. Open a piece to see it on you.
-          </p>
-        )}
       </div>
     </div>
   );

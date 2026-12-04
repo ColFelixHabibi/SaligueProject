@@ -170,7 +170,6 @@ function OrderDetails({ order, onClose }: { order: Order; onClose: () => void })
               <Input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 4))} inputMode="numeric" placeholder="0000" className="h-11 w-28 text-center font-mono text-lg tracking-[0.3em]" />
               <Button type="submit" className="h-11" disabled={saving || code.length !== 4}><Check className="mr-1.5 h-4 w-4" /> Delivered</Button>
             </div>
-            {order.paymentMethod === 'online' && <p className="text-xs text-muted-foreground">No code? The customer can tap “I received it”, or it confirms itself 7 days after shipping (3 days for trusted shops).</p>}
           </form>
         )}
         {order.problem && (

@@ -161,7 +161,6 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><MapPin className="h-5 w-5 text-primary" /> Delivery address</CardTitle>
-              <CardDescription>Where should the shop bring your order?</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-2">
               {FIELDS.map((f) => (
@@ -229,19 +228,10 @@ export default function CheckoutPage() {
                 {chosen.form && (
                   <div className="space-y-3 rounded-lg bg-muted/60 p-4">
                     <p className="text-sm font-medium">Your payment details</p>
-                    <p className="text-xs text-muted-foreground">
-                      The shop uses these to find your money, so it can confirm your order. Add the transaction ID now, or on the order once you have paid.
-                    </p>
                     <PaymentDetailsForm form={chosen.form} value={payDetails} onChange={setPayDetails} idPrefix="checkout-pay" />
                   </div>
                 )}
               </RadioGroup>
-              {!methods.some((m) => m.value === 'paypal' || m.value === 'bank_transfer') && (
-                <p className="mt-3 text-xs text-muted-foreground">
-                  MTN MoMo, Airtel Money, PayPal and bank transfer (Ecobank and other banks, local or international)
-                  appear here once the shop adds those details to its settings.
-                </p>
-              )}
             </CardContent>
           </Card>
         </div>

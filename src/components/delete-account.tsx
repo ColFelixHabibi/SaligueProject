@@ -46,7 +46,6 @@ export function DeleteAccount({ seller }: { seller?: boolean }) {
     <Card className="border-destructive/40">
       <CardHeader>
         <CardTitle className="text-destructive">{t('Delete my account')}</CardTitle>
-        <CardDescription>{t('Removes your account and what you made on Saligue. Finish open orders first.')}</CardDescription>
       </CardHeader>
       <CardContent>
         <Button variant="outline" className="border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={remove} disabled={busy}>
@@ -81,7 +80,6 @@ export function DownloadData() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><FileDown className="h-5 w-5 text-primary" /> {t('Download my data')}</CardTitle>
-        <CardDescription>{t('One file with your account, orders, comments, messages, likes, follows, looks and history. Yours to keep.')}</CardDescription>
       </CardHeader>
       <CardContent>
         <Button variant="outline" onClick={download} disabled={busy}>{busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileDown className="mr-2 h-4 w-4" />} {t('Download my data')}</Button>

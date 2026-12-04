@@ -27,9 +27,6 @@ export default function WishlistPage() {
       <div className="text-center mb-12">
         <Heart className="mx-auto h-16 w-16 mb-4 text-accent" />
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight font-headline text-primary">My Saligue</h1>
-        <p className="mt-4 text-lg md:text-xl text-muted-foreground">
-          Your collection of favorite fashion items.
-        </p>
       </div>
 
       {filteredItems.length > 0 ? (

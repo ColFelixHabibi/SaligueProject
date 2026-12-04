@@ -82,11 +82,6 @@ export function ComplianceAdmin() {
             <ShieldCheck className="h-5 w-5 text-primary" /> Data protection
             {who && !who.registered && <Badge variant="destructive">not registered yet</Badge>}
           </CardTitle>
-          <CardDescription>
-            The controller named on every policy page, and the registration number once the data protection authority has
-            issued it. The record of processing and the try-on assessment published on <b>/data-protection</b> are generated
-            from the server, so what a regulator reads always matches what the code does.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           {!who ? (
@@ -114,9 +109,6 @@ export function ComplianceAdmin() {
                     placeholder="Issued by the authority"
                     onChange={(e) => set('registrationNumber', e.target.value)}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Leave empty until it is issued: the public page then says registration is in progress instead of claiming a number.
-                  </p>
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="controller-registered">Registered on</Label>
@@ -243,9 +235,6 @@ export function ComplianceAdmin() {
               <Button size="sm" disabled={saving} onClick={() => save({ payouts: rules }, 'Payout rules saved')}>
                 Save payout rules
               </Button>
-              <p className="text-xs text-muted-foreground">
-                Every change is written to the admin log, and the public <b>/data-protection</b> page is updated at once.
-              </p>
             </>
           )}
         </CardContent>

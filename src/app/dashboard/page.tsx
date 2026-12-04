@@ -141,7 +141,6 @@ export default function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>Best sellers</CardTitle>
-            <CardDescription>Your items with the most sales and views ({days === 365 ? '12 months' : `${days} days`}).</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {best.length === 0 ? (

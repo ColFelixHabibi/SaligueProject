@@ -49,9 +49,6 @@ function CameraSources({ cameras, facing, deviceId, onPick }: { cameras: CameraD
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">
-        <Camera className="mr-1 inline h-3.5 w-3.5" />Digital camera: plug it in by USB (webcam mode) or through an HDMI capture card. It appears here.
-      </p>
     </div>
   );
 }
@@ -264,7 +261,6 @@ function Setup() {
         <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={starting || !title.trim()}>
           {starting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Radio className="mr-2 h-5 w-5" />} Go live now
         </Button>
-        <p className="text-center text-xs text-muted-foreground">Your browser asks to use the camera and microphone — tap Allow. Your clients (people who follow you), past customers and everyone who asked to be reminded get a notification that you are live.</p>
       </form>
       <PlanLive />
       <ComingUp seller={authUid ?? undefined} />
@@ -453,7 +449,6 @@ function Studio({ id }: { id: string }) {
             <Button key={n} type="button" size="sm" role="radio" aria-checked={(live.guestSeats ?? 3) === n} className="min-w-10 rounded-full" variant={(live.guestSeats ?? 3) === n ? 'default' : 'outline'} onClick={() => act(() => updateLive(id, { guestSeats: n }))}>{n}</Button>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">Seats for guests. With more than three on camera, everyone shares a grid. Fewer seats never removes anyone already on.</p>
       </div>
       <div className="space-y-2">
         <p className="text-sm font-semibold">Picture</p>
@@ -479,14 +474,12 @@ function Studio({ id }: { id: string }) {
               </Button>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground">Digital cameras connect by USB (webcam mode) or an HDMI capture card. On many phones one back camera is wide-angle: pick it to show more.</p>
         </div>
       )}
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold">Mirror my picture</span>
         <Button type="button" size="sm" variant={mirror ? 'default' : 'outline'} onClick={flipMirror}><FlipHorizontal2 className="mr-1.5 h-4 w-4" /> {mirror ? 'On' : 'Off'}</Button>
       </div>
-      <p className="-mt-4 text-xs text-muted-foreground">Only for you. Viewers always see the real picture, so writing reads the right way.</p>
       {mics.length > 1 && (
         <div className="space-y-2">
           <p className="text-sm font-semibold">Microphone</p>
@@ -507,7 +500,6 @@ function Studio({ id }: { id: string }) {
           <Input type="number" min={0} inputMode="numeric" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="e.g. 1000" className="min-w-0" />
           <Button type="submit" variant="outline">Save</Button>
         </div>
-        <p className="text-xs text-muted-foreground">A bar shows everyone how close you are. Empty = no goal.</p>
       </form>
       <form className="space-y-2" onSubmit={(e) => {
         e.preventDefault();
@@ -517,7 +509,6 @@ function Studio({ id }: { id: string }) {
         <p className="flex items-center gap-1.5 text-sm font-semibold"><ShieldOff className="h-4 w-4 text-primary" /> Hide comments with these words</p>
         <Textarea value={wordsDraft} onChange={(e) => setWordsDraft(e.target.value)} placeholder="Words separated by commas" className="min-h-16" />
         <Button type="submit" variant="outline" className="w-full">Save filter</Button>
-        <p className="text-xs text-muted-foreground">The writer still sees their comment; nobody else does.</p>
       </form>
       <div className="space-y-2">
         <p className="text-sm font-semibold">Zoom</p>
@@ -532,7 +523,6 @@ function Studio({ id }: { id: string }) {
               }} />
           </div>
         ) : null}
-        {liveZoom?.digital && <p className="text-xs text-muted-foreground">This camera has no zoom of its own, so Saligue zooms into the centre of the picture. Viewers see exactly this. For a wider view, use Whole picture or a wide-angle camera.</p>}
       </div>
     </div>
   );
@@ -697,7 +687,6 @@ function ProductsPanel({ id, featured, mine, pinnedId, drops, onDrop, dropping, 
   return (
     <div className={cn(!bare && 'rounded-2xl border bg-card p-5')}>
       {!bare && <h2 className="mb-1 font-bold">Items in your live</h2>}
-      <p className="mb-3 text-xs text-muted-foreground">Tap <b>Show now</b> to pin an item on every viewer’s screen with a Buy button. <b>Drop it</b> holds one up to claim: the first shoppers take a place and have ten minutes to pay.</p>
       <div className="space-y-2">
         {mine.map((p) => {
           const inLive = featuredIds.includes(p.id);
@@ -758,7 +747,6 @@ function GuestsPanel({ id, requests, onCamera, bare }: { id: string; requests: {
   return (
     <div className={cn(!bare && 'rounded-2xl border bg-card p-5')}>
       {!bare && <h2 className="mb-1 font-bold">Guests on camera</h2>}
-      <p className="mb-3 text-xs text-muted-foreground">Viewers can ask to join you on camera (up to 3 at once).</p>
       {onCamera.map((g) => (
         <div key={g.uid} className="mb-2 flex items-center justify-between rounded-xl bg-primary/5 p-2 text-sm">
           <span className="flex items-center gap-2 font-medium"><UserCheck className="h-4 w-4 text-primary" /> {g.name}</span>

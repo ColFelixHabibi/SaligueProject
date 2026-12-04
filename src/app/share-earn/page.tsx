@@ -68,7 +68,6 @@ export default function ShareEarnPage() {
           })}
         </CardContent>
       </Card>
-      <p className="text-center text-xs text-muted-foreground">{t('Rules:')} <Link href="/monetization-policy" className="underline">{t('Monetization Policy')}</Link></p>
     </div>
   );
 }

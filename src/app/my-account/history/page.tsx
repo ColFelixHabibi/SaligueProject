@@ -72,7 +72,6 @@ export default function MyHistory() {
       <div className="rounded-2xl border-2 border-dashed bg-background py-16 text-center">
         <HistoryIcon className="mx-auto mb-3 h-10 w-10 text-primary" />
         <p className="font-semibold">Nothing here yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">Items you open or scroll past in the feed come here, so you can find them again.</p>
         <Button className="mt-4" asChild><Link href="/search">Explore items</Link></Button>
       </div>
     );

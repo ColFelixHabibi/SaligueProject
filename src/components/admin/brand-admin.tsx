@@ -46,7 +46,6 @@ export function BrandAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><PenLine className="h-5 w-5 text-primary" /> About Saligue and INDECIANA</CardTitle>
-        <CardDescription>What people read on the About Saligue page and on INDECIANA&apos;s page. Saligue is made by INDECIANA. Leave a field empty to go back to the default.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6 md:grid-cols-2">
         <div className="space-y-3">

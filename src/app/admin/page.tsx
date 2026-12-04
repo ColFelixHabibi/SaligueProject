@@ -143,7 +143,6 @@ function PlatformSettings() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-muted-foreground">Connect the services Saligue needs. Keys are kept on your server and never shown again.</p>
         {/* One account per person: Accounts is the only count of people, never split into shoppers and shops. */}
         <div className="mt-4 grid grid-cols-3 gap-2">
           {[['Accounts', data.stats.users], ['Items on sale', data.stats.products], ['Orders', data.stats.orders]].map(([k, v]) => (
@@ -201,11 +200,6 @@ function PlatformSettings() {
             <CardTitle className="flex items-center gap-2"><LogIn className="h-5 w-5 text-primary" /> Google sign-in</CardTitle>
             <Status on={google.on} label={['On · Google accounts', 'Off · email only']} />
           </div>
-          <CardDescription>
-            “Continue with Google” on the sign-in and register screens. Google draws its button only on the addresses listed
-            below: anywhere else its own page answers <b className="text-foreground">Error 400: origin_mismatch</b> before
-            Saligue is asked anything.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Steps items={[
@@ -226,9 +220,6 @@ function PlatformSettings() {
             {here && !google.origins.includes(here) && (
               <p className="text-xs text-amber-600">You opened this page on <b>{here}</b>, which is not in the list: Google refuses sign-in from there. Add that address as well.</p>
             )}
-            {google.origins.some((origin) => /\.trycloudflare\.com$/.test(origin)) && (
-              <p className="text-xs text-muted-foreground">A Cloudflare quick tunnel gets a new name when it restarts, and a new name is another address to add. A real domain (<code>deploy/switch-domain.sh</code>) is entered once.</p>
-            )}
           </div>
           {google.clientId && <p className="text-sm">Client ID: <b className="break-all">{google.clientId}</b>{google.fromEnv ? ' · set in /etc/saligue.env' : ''}</p>}
           <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => {
@@ -248,7 +239,6 @@ function PlatformSettings() {
             <CardTitle className="flex items-center gap-2"><CreditCard className="h-5 w-5 text-primary" /> Online payments</CardTitle>
             <Status on={data.payments.enabled} label={[`On · ${data.payments.currency}`, 'Off']} />
           </div>
-          <CardDescription>Card and MTN / Airtel Mobile Money through Flutterwave. Until it is on, shoppers pay the shop by Mobile Money, on delivery or at pickup.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Steps items={[
@@ -319,7 +309,6 @@ function PlatformSettings() {
             <CardTitle className="flex items-center gap-2"><Shirt className="h-5 w-5 text-primary" /> Unlimited try-on</CardTitle>
             <Status on={data.tryon.unlimited} label={['Unlimited', 'Free AI · daily limit']} />
           </div>
-          <CardDescription>FASHN on fal.ai: no daily limit, allowed for selling, paid per picture. Looks already made are reused, so the same photo and item are never paid twice.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Steps items={[
@@ -345,7 +334,6 @@ function PlatformSettings() {
             <CardTitle className="flex items-center gap-2"><Shirt className="h-5 w-5 text-primary" /> More free try-ons (Hugging Face)</CardTitle>
             <Status on={!!data.hf?.key} label={['Token added', 'Anonymous · small daily limit']} />
           </div>
-          <CardDescription>Until Saligue’s own AI server is running, try-on uses free AI models with a daily limit shared by everyone. A Hugging Face token raises it; a PRO account (about $9/month) raises it much more.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Steps items={[
@@ -403,7 +391,6 @@ function PlatformSettings() {
             <CardTitle className="flex items-center gap-2"><Radio className="h-5 w-5 text-primary" /> Live and app</CardTitle>
             <Status on={data.live.enabled} label={['Live is on', 'Live is off']} />
           </div>
-          <CardDescription>Live video runs on your own server. The Android app is ready to install.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap gap-2">
@@ -439,7 +426,6 @@ function AppVersions({ rows }: { rows: NonNullable<Platform['appVersions']> }) {
           ))}
         </div>
       )}
-      <p className="text-xs text-muted-foreground">One line per account that opened the app. Green is the newest version; amber still has to update.</p>
     </div>
   );
 }

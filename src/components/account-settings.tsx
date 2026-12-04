@@ -129,9 +129,6 @@ export function AccountSettings() {
         <form onSubmit={handleSaveChanges}>
           <CardHeader>
             <CardTitle>{shop ? 'Store Name' : 'Profile Information'}</CardTitle>
-            <CardDescription>
-              {shop ? 'Used to identify your store in the marketplace. This will be your public-facing name.' : 'Update your public-facing name.'}
-            </CardDescription>
           </CardHeader>
           <CardContent>
               <div className="space-y-2">
@@ -162,7 +159,6 @@ export function AccountSettings() {
         <form onSubmit={handlePasswordChange}>
           <CardHeader>
             <CardTitle>Change Password</CardTitle>
-            <CardDescription>Set or update the password for this account.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -205,9 +201,6 @@ export function AccountSettings() {
       <Card>
         <CardHeader>
             <CardTitle>Email</CardTitle>
-            <CardDescription>
-                Your login email. This cannot be changed.
-            </CardDescription>
         </CardHeader>
         <CardContent>
             <div className="space-y-2">

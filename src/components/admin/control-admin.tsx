@@ -52,7 +52,6 @@ export function FeaturesAdmin({ features }: { features: Record<string, string> }
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><SlidersHorizontal className="h-5 w-5 text-primary" /> Features</CardTitle>
-        <CardDescription>Turned-off features disappear from the website and the app at once, and the server refuses them. Nothing is deleted: turn them back on any time. 🌍 limits a feature to some countries (e.g. monetization where it’s useful, or a feature closed where the law asks).</CardDescription>
       </CardHeader>
       <CardContent className="divide-y">
         {!state && <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />}
@@ -86,8 +85,7 @@ export function PaymentMethodsAdmin() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5 text-primary" /> Ways to pay</CardTitle>
         <CardDescription>
-          A way turned off disappears from checkout at once, and the server refuses new orders with it. Orders already placed carry on.
-          {data && !data.canChange && ' Only the main admin can change these.'}
+          {data && !data.canChange && 'Only the main admin can change these.'}
         </CardDescription>
       </CardHeader>
       <CardContent className="divide-y">
@@ -138,7 +136,6 @@ export function RulesAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5 text-primary" /> Money rules</CardTitle>
-        <CardDescription>Used by Saligue immediately. If you change a number, also update the policy text below so it says the same.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <p className="text-sm font-semibold">Creator monetization: who can join</p>
@@ -203,7 +200,6 @@ export function PoliciesAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><ScrollText className="h-5 w-5 text-primary" /> Policies</CardTitle>
-        <CardDescription>Changes are published on the policy page as soon as you save. Separate paragraphs with an empty line.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2">
@@ -322,9 +318,6 @@ export function AccountsAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><UserCog className="h-5 w-5 text-primary" /> Accounts</CardTitle>
-        <CardDescription>
-          Three steps, never one: <b>1.</b> suspend for a set time (it ends by itself) · <b>2.</b> ask to close — they get 14 days to ask for a review · <b>3.</b> a second admin confirms — the account is deleted with all its data.
-        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex gap-2">
@@ -406,7 +399,6 @@ export function AdminsAdmin({ allPerms }: { allPerms: Record<string, string> }) 
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-primary" /> Admins</CardTitle>
-        <CardDescription>Main admins can do everything and manage admins; Saligue always keeps at least one. Sub-admins see only the tabs of the rights you give them.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {admins.map((a) => (
@@ -526,7 +518,6 @@ export function VerificationsAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-sky-500" /> Verification requests {rows.length + renewals.length > 0 && <Badge>{rows.length + renewals.length}</Badge>}</CardTitle>
-        <CardDescription>Check that the name, number and face match. Documents are deleted from the server as soon as you decide.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {rows.length === 0 && renewals.length === 0 && <p className="text-sm text-muted-foreground">Nothing waiting.</p>}

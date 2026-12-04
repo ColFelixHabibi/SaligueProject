@@ -225,7 +225,6 @@ export default function AdsPage() {
         </div>
       )}
 
-      <p className="text-xs text-muted-foreground">Ads are reviewed before they run. <Link href="/ads-policy" className="text-primary underline">Ads Policy</Link></p>
 
       <Sheet open={creating} onOpenChange={setCreating}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-md">
@@ -303,7 +302,6 @@ export default function AdsPage() {
                   {manual.creditUsed ? <p className="text-sm text-muted-foreground">{formatPrice(manual.creditUsed)} paid from your ad balance.</p> : null}
                   <p>Send <b>{formatPrice(manual.amount)}{local(manual.amount)}</b> to <b className="select-all">{manual.momoNumber}</b> ({manual.momoName})</p>
                   <p>Reference: <b className="select-all rounded bg-muted px-2 py-1">{manual.reference}</b></p>
-                  <p className="text-sm text-muted-foreground">Your ad starts after Saligue confirms the payment and reviews it.</p>
                 </>
               ) : (
                 <p className="text-muted-foreground">Payments for ads open soon. Your ad is saved.</p>
@@ -317,7 +315,6 @@ export default function AdsPage() {
       <Sheet open={showBalance} onOpenChange={setShowBalance}>
         <SheetContent side="bottom" className="max-h-[80vh] overflow-y-auto rounded-t-3xl px-4 min-[360px]:px-6">
           <SheetHeader><SheetTitle>Ad balance · {formatPrice(balance?.balance ?? 0)}</SheetTitle></SheetHeader>
-          <p className="mt-2 text-sm text-muted-foreground">Money your ads didn’t use comes back here and pays for your next ad automatically.</p>
           <div className="mt-4 divide-y text-sm">
             {!balance?.history.length && <p className="py-3 text-muted-foreground">Nothing yet.</p>}
             {balance?.history.map((h, i) => (

@@ -26,7 +26,6 @@ export function CommentReportsAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Flag className="h-5 w-5 text-primary" /> Reported comments</CardTitle>
-        <CardDescription>Hidden automatically after 3 reports. Keep shows it again; remove deletes it and its replies.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {rows?.length === 0 && <p className="text-sm text-muted-foreground">Nothing reported.</p>}

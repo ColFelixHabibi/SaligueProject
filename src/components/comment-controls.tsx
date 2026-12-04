@@ -46,7 +46,6 @@ export function CommentControls() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><MessageCircle className="h-5 w-5 text-primary" /> {t('Comments on my posts')}</CardTitle>
-        <CardDescription>{t('Your items and lessons. You can always remove comments yourself.')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Who can comment')}>
@@ -60,7 +59,6 @@ export function CommentControls() {
         <div className="space-y-1.5">
           <p className="flex items-center gap-1.5 text-sm font-medium"><EyeOff className="h-4 w-4 text-primary" /> {t('Hidden words')}</p>
           <Textarea rows={2} value={words} onChange={(e) => setWords(e.target.value)} placeholder={t('Words separated by commas')} />
-          <p className="text-xs text-muted-foreground">{t('A comment with one of these words is hidden from everyone except the person who wrote it.')}</p>
         </div>
         <Button onClick={save} disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} {t('Save')}</Button>
       </CardContent>

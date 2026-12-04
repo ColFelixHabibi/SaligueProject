@@ -206,7 +206,6 @@ export default function EditProductView({ id }: { id: string | null }) {
         <Card>
           <CardHeader>
             <CardTitle className="text-3xl font-bold tracking-tight">Edit Your Item</CardTitle>
-            <CardDescription>Update the details below for your product.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">

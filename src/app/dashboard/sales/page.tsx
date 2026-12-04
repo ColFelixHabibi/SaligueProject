@@ -102,7 +102,6 @@ export default function SalesPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg"><Smartphone className="h-5 w-5 text-primary" /> Where you receive money</CardTitle>
-          <CardDescription>Your Mobile Money number for online sales and tips.</CardDescription>
         </CardHeader>
         <CardContent>
           <form className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]" onSubmit={async (e) => {

@@ -67,7 +67,6 @@ export function SecurityAdmin({ main = false }: { main?: boolean }) {
       <Card className={cn(weak.length && 'border-red-300 dark:border-red-800')}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">{weak.length ? <ShieldAlert className="h-5 w-5 text-red-600" /> : <ShieldCheck className="h-5 w-5 text-emerald-600" />} The server</CardTitle>
-          <CardDescription>The doors attackers try first. Saligue can’t change these by itself: they need someone signed in to the server.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           {data.server.length === 0 && <p className="text-muted-foreground">Could not read the server’s settings.</p>}
@@ -111,7 +110,6 @@ export function SecurityAdmin({ main = false }: { main?: boolean }) {
             );
           })}
         </div>
-        <p className="text-xs text-muted-foreground">You get a push and an email for anything serious: an admin or server sign-in from a new place, admin changes, fake payments, attacks that got blocked. Every morning at 9:00 (Kigali) comes a summary.</p>
       </section>
 
       <SignInsAdmin onBlock={block} />
@@ -119,7 +117,6 @@ export function SecurityAdmin({ main = false }: { main?: boolean }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base"><Ban className="h-5 w-5 text-primary" /> Blocked addresses {data.blocked.length > 0 && <Badge>{data.blocked.length}</Badge>}</CardTitle>
-          <CardDescription>Clear attackers are blocked automatically for a while. Phone networks put many people behind one address, so blocks are short unless you choose.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (ip.trim()) void block(ip.trim()).then(() => setIp('')); }}>
@@ -152,7 +149,6 @@ export function SecurityAdmin({ main = false }: { main?: boolean }) {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">What happened {filter && <button type="button" className="ml-2 text-xs font-normal text-primary underline" onClick={() => setFilter(null)}>show all</button>}</CardTitle>
-          <CardDescription>The latest 200 events{data.clearedAt ? ' since the counters were cleared' : ''}, newest first. Kept 90 days.</CardDescription>
         </CardHeader>
         <CardContent className="divide-y text-sm">
           {events.length === 0 && <p className="text-muted-foreground">Nothing yet.</p>}

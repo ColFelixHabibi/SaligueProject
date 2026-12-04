@@ -100,7 +100,6 @@ export function OrderProblemsAdmin() {
     <Card className="border-amber-300">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-amber-600" /> Order problems</CardTitle>
-        <CardDescription>The shop’s payment for these orders is held. Talk with both sides, then release it or refund the buyer.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {rows.map((p) => (

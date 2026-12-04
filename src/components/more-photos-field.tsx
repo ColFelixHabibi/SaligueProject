@@ -95,7 +95,6 @@ export function MorePhotosField({ photos, onChange, hasVideo, busy }: {
         <Label className="text-lg font-medium">More photos <span className="text-sm font-normal text-muted-foreground">(optional, up to {room})</span></Label>
         <span className="text-xs font-semibold text-muted-foreground">{busy ?? `${photos.length + 1 + (hasVideo ? 1 : 0)} / ${ITEM_MEDIA_MAX}`}</span>
       </div>
-      <p className="text-sm text-muted-foreground">Other sides, details, the label, someone wearing it. Shoppers swipe through them; the first photo stays the cover.</p>
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
         {photos.map((p, i) => (
           <div key={p.slice(-40) + i} className="group relative aspect-[3/4] overflow-hidden rounded-lg border bg-muted">

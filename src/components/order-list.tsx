@@ -244,9 +244,6 @@ function OrderCard({ order, as }: { order: Order; as: 'buyer' | 'seller' }) {
                 {order.paymentStatus === 'paid' ? 'Mark as not paid' : 'Mark as paid'}
               </Button>
             </div>
-            {order.paymentMethod === 'online' && order.status !== 'delivered' && order.status !== 'cancelled' && (
-              <p className="text-xs text-muted-foreground">Paid online: the buyer confirms delivery, or it confirms itself 7 days after you mark it shipped. Then Saligue pays you.</p>
-            )}
             {order.problem && <ProblemNote problem={order.problem} />}
           </>
         )}

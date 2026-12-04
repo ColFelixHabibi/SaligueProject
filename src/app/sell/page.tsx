@@ -266,7 +266,6 @@ export default function SellPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-3xl font-bold tracking-tight">List Your Item</CardTitle>
-            <CardDescription>Fill out the details below to put your fashion item up for sale.</CardDescription>
           </CardHeader>
           <CardContent>
             <SellSteps step={step} />
@@ -275,7 +274,6 @@ export default function SellPage() {
                 <Store className="mx-auto h-10 w-10 text-primary" />
                 <div>
                   <p className="text-lg font-semibold">Selling needs an account</p>
-                  <p className="text-sm text-muted-foreground">So buyers know who they buy from, every item on Saligue belongs to a registered account. It&apos;s free, and the same account you shop with.</p>
                 </div>
                 <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
                   <Button size="lg" onClick={() => { setRole('seller'); setRegisterOpen(true); }}>Create an account</Button>
@@ -406,7 +404,6 @@ export default function SellPage() {
                       <Boxes className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                       <Input id="stock" type="number" min="0" step="1" placeholder="e.g., 5 (leave empty if you don't count)" className="pl-10 h-12 text-base" value={formValues.stock} onChange={handleInputChange}/>
                   </div>
-                  <p className="text-xs text-muted-foreground">Saligue stops selling it when it runs out, and shows “Only 2 left” to shoppers.</p>
               </div>
 
               <div className="space-y-2">

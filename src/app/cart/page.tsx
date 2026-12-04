@@ -22,9 +22,6 @@ export default function CartPage() {
       <div className="text-center mb-12">
         <ShoppingCart className="mx-auto h-16 w-16 mb-4 text-primary" />
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Your Cart</h1>
-        <p className="mt-4 text-lg md:text-xl text-muted-foreground">
-          Review your items and proceed to checkout.
-        </p>
       </div>
 
       {cartItems.length > 0 ? (

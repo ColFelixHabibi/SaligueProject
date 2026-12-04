@@ -27,7 +27,6 @@ function Funnel({ steps }: { steps: Step[] }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-base">Where buyers drop off</CardTitle>
-        <CardDescription>People who reached each step in the last 30 days. The bar is the share of everyone who saw an item.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {steps.map((s, i) => {
@@ -87,7 +86,6 @@ export function LaunchAdmin() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Ready for the next step? {met}/{data.ready.length}</CardTitle>
-          <CardDescription>Switch on shops and checkout (then live, try-on, courses) in Features when most of these hold for 4 to 6 weeks. If people don’t come back, fix the core first: shopping won’t help an app people don’t return to.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-1.5 text-sm">
           {data.ready.map((r) => (

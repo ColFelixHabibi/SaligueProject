@@ -32,7 +32,6 @@ export function TipsAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Coins className="h-5 w-5 text-primary" /> Tips {!!data?.waiting.length && <Badge>{data.waiting.length}</Badge>}</CardTitle>
-        <CardDescription>Confirm Mobile Money tips by their reference, then send each receiver their share and mark it paid.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         {data?.payout && !data.payout.open && (
@@ -75,7 +74,6 @@ export function CoinsAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Coins className="h-5 w-5 text-amber-500" /> Coins waiting for payment {orders.length > 0 && <Badge>{orders.length}</Badge>}</CardTitle>
-        <CardDescription>Shoppers buying coins by Mobile Money. Confirm once the money with that reference has arrived.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
         {orders.length === 0 && <p className="text-muted-foreground">Nothing waiting.</p>}
@@ -115,7 +113,6 @@ export function SharesAdmin() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Coins className="h-5 w-5 text-primary" /> Share & earn {count > 0 && <Badge>{count}</Badge>}</CardTitle>
-        <CardDescription>Rewards for delivered sales that came from people’s shared links (Saligue pays them, not the shop). Sales not paid online are checked first: no money reached Saligue, so make sure the sale looks real (new accounts, a shop with few sales, the same people again and again). Then send what is due by Mobile Money and mark it paid.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
         {data && !data.payout.open && (

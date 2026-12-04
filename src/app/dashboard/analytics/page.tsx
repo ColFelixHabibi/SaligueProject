@@ -81,7 +81,6 @@ export default function AnalyticsPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Item performance</CardTitle>
-              <CardDescription>Views and sales per item ({days === 365 ? '12 months' : `${days} days`}).</CardDescription>
             </div>
             <Button size="icon" variant="outline" disabled={!rows.length} onClick={() => downloadCsv('saligue-item-performance.csv', [
               ['Item', 'Views', 'Sold', 'Revenue', 'Conversion %'],

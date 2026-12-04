@@ -75,7 +75,6 @@ export function Reviews({ productId }: { productId: string }) {
     <Card className="mt-12">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-2xl"><Star className="h-6 w-6 fill-amber-400 text-amber-400" /> Customer reviews</CardTitle>
-        <CardDescription>Only shoppers who received this item can review it.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 md:grid-cols-[260px_1fr]">
         <div className="space-y-3">

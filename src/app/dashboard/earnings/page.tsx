@@ -111,7 +111,6 @@ export default function EarningsPage() {
         <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Requirements</CardTitle>
-            <CardDescription>All of them, then apply.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {data.checks.map((c) => (
@@ -133,7 +132,6 @@ export default function EarningsPage() {
         <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{approved ? 'Payout details' : data.status === 'applied' ? 'Application sent' : 'Apply for monetization'}</CardTitle>
-            <CardDescription>Payouts are sent by Mobile Money in the first days of each month.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={apply} className="grid gap-3 sm:grid-cols-2">
@@ -161,7 +159,6 @@ export default function EarningsPage() {
         </Card>
       )}
 
-      <p className="text-xs text-muted-foreground">How earnings work and the rules: <Link href="/monetization-policy" className="text-primary underline">Monetization Policy</Link></p>
     </div>
   );
 }

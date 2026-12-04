@@ -62,7 +62,6 @@ export function MonetizationAdmin() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Megaphone className="h-5 w-5 text-primary" /> Ads to review {toReview.length > 0 && <Badge>{toReview.length}</Badge>}</CardTitle>
-          <CardDescription>Confirm Mobile Money payments (check the reference), then approve or refuse each ad against the Ads Policy.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {toReview.length === 0 && <p className="text-sm text-muted-foreground">Nothing waiting.</p>}
@@ -94,7 +93,6 @@ export function MonetizationAdmin() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><BadgeCheck className="h-5 w-5 text-primary" /> Monetization applications {applications.length > 0 && <Badge>{applications.length}</Badge>}</CardTitle>
-          <CardDescription>Shops that meet every requirement and asked to earn from Saligue.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {creators.length === 0 && <p className="text-sm text-muted-foreground">No applications yet.</p>}
@@ -116,7 +114,6 @@ export function MonetizationAdmin() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Coins className="h-5 w-5 text-primary" /> Monthly payouts</CardTitle>
-          <CardDescription>After a month ends, close it to calculate each creator’s share, send it by Mobile Money, then mark it paid.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap items-end gap-2">
@@ -140,7 +137,6 @@ export function MonetizationAdmin() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Pay back an ad balance</CardTitle>
-          <CardDescription>When a shop asks for its unused ad money by Mobile Money: send it, then record it here so their balance goes down.</CardDescription>
         </CardHeader>
         <CardContent>
           <form className="grid gap-3 sm:grid-cols-3" onSubmit={(e) => {
@@ -158,7 +154,6 @@ export function MonetizationAdmin() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Mobile Money for ad payments</CardTitle>
-          <CardDescription>Where sellers send ad payments while online payment is off. Prices and the creators’ share are under Rules &amp; policies.</CardDescription>
         </CardHeader>
         <CardContent>
           {!momo ? <p className="text-sm text-muted-foreground">Loading…</p> : (

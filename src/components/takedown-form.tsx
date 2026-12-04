@@ -133,10 +133,6 @@ export function TakedownForm() {
           <CardTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" /> Send a notice
           </CardTitle>
-          <CardDescription>
-            One item per notice. You do not need an account — the person whose photo or brand was used often
-            has none.
-          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

@@ -39,7 +39,6 @@ export function SignInsAdmin({ onBlock }: { onBlock: (ip: string) => void }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base"><Globe2 className="h-5 w-5 text-primary" /> Who tried to sign in (7 days)</CardTitle>
-        <CardDescription>Each sign-in and wrong password, by the country of its address, told apart from the account&apos;s own history.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <div className="flex flex-wrap gap-1.5">

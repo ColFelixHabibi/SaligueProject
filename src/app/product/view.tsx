@@ -295,7 +295,6 @@ export default function ProductView({ id }: { id: string | null }) {
         <Card className="mt-12">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-2xl"><Wand2 className="h-6 w-6 text-primary" /> Complete my look</CardTitle>
-            <CardDescription>Picked by AI from items in stock to go with this one.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">

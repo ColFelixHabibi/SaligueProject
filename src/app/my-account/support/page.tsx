@@ -76,9 +76,6 @@ export default function SupportPage() {
         <form onSubmit={handleSubmit}>
           <CardHeader>
             <CardTitle>Contact Support</CardTitle>
-            <CardDescription>
-              Have an issue or a question? Fill out the form below and our team will get back to you.
-            </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

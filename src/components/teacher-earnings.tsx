@@ -30,9 +30,6 @@ export function TeacherEarnings() {
     <Card className="rounded-2xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base"><GraduationCap className="h-5 w-5 text-amber-600" /> {t('Learning ads')}</CardTitle>
-        <CardDescription>
-          {Math.round(data.share * 100)}% {t('of Learning ads is shared among teachers each month, by how popular their lessons are.')}
-        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <div className="grid grid-cols-2 gap-3 text-center">

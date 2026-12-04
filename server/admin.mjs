@@ -3,7 +3,8 @@
 //   node server/admin.mjs unofficial <email>    remove the official mark
 //   node server/admin.mjs admin <email>         make an account a main admin (type 1: everything, manages sub-admins)
 //   node server/admin.mjs noadmin <email>       take every admin right from an account (never the last main admin)
-//   node server/admin.mjs indeciana [password]  INDECIANA's own account: indeciana@gmail.com, the official shop (not an admin; password: 8+ chars; kept if left out)
+//   node server/admin.mjs purge <email>         remove a test or demo account completely, orders included (never an admin)
+//   node server/admin.mjs indeciana [password]  INDECIANA's own account: indeciana@gmail.com, the official shop, main admin (password: 8+ chars; kept if left out)
 //   node server/admin.mjs password <email> <new password>   set an account's password (signs it out everywhere)
 //   node server/admin.mjs twofactor <email> off|on          two-step sign-in (a code emailed to the account): "off" for
 //                                               an account whose code can no longer arrive, which would otherwise shut it
@@ -97,6 +98,30 @@ if (command === 'official' || command === 'unofficial') {
   const done = db.prepare('update users set admin = 1, admin_level = 1 where email = ?').run(String(email ?? '').toLowerCase());
   console.log(done.changes ? `${email} can now open Platform settings (Me → Platform settings).` : `No account with the email ${email}.`);
   if (!done.changes) process.exit(1);
+} else if (command === 'purge') {
+  // Removes a test or demo account completely, for a clean start: the account, its items, lessons and lives, its
+  // orders on both sides, its money records, and every row that points at it. Unlike deleting an account in the app,
+  // nothing is kept for the other side, so it is for accounts that never traded for real. Admins are refused.
+  const target = db.prepare('select id, email, admin_level from users where email = ?').get(String(email ?? '').toLowerCase());
+  if (!target) { console.error(`No account with the email ${email}.`); process.exit(1); }
+  if (target.admin_level) { console.error(`${target.email} is an admin: take admin away first (noadmin <email>).`); process.exit(1); }
+  const counts = {};
+  transaction(() => {
+    counts.orders = db.prepare('delete from orders where buyer_id = ? or seller_id = ?').run(target.id, target.id).changes;
+    counts.items = db.prepare('delete from products where seller_id = ?').run(target.id).changes;
+    db.prepare('delete from lessons where user_id = ?').run(target.id);
+    db.prepare('delete from lives where seller_id = ?').run(target.id);
+    for (const { name } of db.prepare("select name from sqlite_master where type = 'table' and name not like 'sqlite_%'").all()) {
+      if (name === 'users') continue;
+      for (const fk of db.prepare(`pragma foreign_key_list("${name}")`).all()) {
+        if (fk.table === 'users') db.prepare(`delete from "${name}" where "${fk.from}" = ?`).run(target.id);
+      }
+    }
+    db.prepare('delete from security_events where user_id = ?').run(target.id);
+    db.prepare('delete from sign_ins where user_id = ?').run(target.id);
+    db.prepare('delete from users where id = ?').run(target.id);
+  });
+  console.log(`${target.email} removed (${counts.items} items, ${counts.orders} orders). Restart saligue so the app forgets them at once.`);
 } else if (command === 'noadmin') {
   // Takes every admin right from an account. Saligue always keeps one main admin, so the last one cannot be removed.
   const target = db.prepare('select id, email, admin_level from users where email = ?').get(String(email ?? '').toLowerCase());
@@ -111,8 +136,7 @@ if (command === 'official' || command === 'unofficial') {
   console.log(`Admins now: ${left.map((a) => `${a.email} (${a.admin_level === 1 ? 'main' : 'sub'})`).join(', ') || 'none'}`);
 } else if (command === 'indeciana') {
   // INDECIANA's own account: the house shop's real login (email and password), a seller so it has a shop and a
-  // Seller Center, and official so its items are the house ones. It is not an admin: admin is Felix's alone, given
-  // with `admin <email>` (since December 2026), so running this again never hands the house account admin rights.
+  // Seller Center, official so its items are the house ones, and type 1 main admin beside Felix (everything).
   // Safe to run again: it repairs whatever is missing and takes the house items back.
   const HOUSE_EMAIL = 'indeciana@gmail.com';
   // The password is given on the command line (or SALIGUE_HOUSE_PASSWORD), never written in this file: the repository
@@ -130,13 +154,13 @@ if (command === 'official' || command === 'unofficial') {
   let items = 0;
   transaction(() => {
     if (existing) {
-      db.prepare(`update users set display_name = 'INDECIANA', role = 'seller', official = 1,
+      db.prepare(`update users set display_name = 'INDECIANA', role = 'seller', official = 1, admin = 1, admin_level = 1, admin_perms = '[]',
         password_hash = ?, suspended = 0, suspend_reason = null, suspended_at = null, delete_after = null,
         shop = coalesce(nullif(shop, ''), ?), username = coalesce(username, ?) where id = ?`)
         .run(hash, json(HOUSE_SHOP), makeUsername('indeciana', id), id);
     } else {
-      db.prepare(`insert into users (id, email, display_name, username, role, official, password_hash, shop, created_at)
-        values (?, ?, 'INDECIANA', ?, 'seller', 1, ?, ?, ?)`)
+      db.prepare(`insert into users (id, email, display_name, username, role, official, admin, admin_level, admin_perms, password_hash, shop, created_at)
+        values (?, ?, 'INDECIANA', ?, 'seller', 1, 1, 1, '[]', ?, ?, ?)`)
         .run(id, HOUSE_EMAIL, makeUsername('indeciana', id), hash, json(HOUSE_SHOP), new Date().toISOString());
     }
     // The house items (everything marked as INDECIANA's) are sold by this account from now on, so they open on its

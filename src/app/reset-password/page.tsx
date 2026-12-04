@@ -76,7 +76,6 @@ export default function ResetPasswordPage() {
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Choose a new password</CardTitle>
-          <CardDescription>Your Saligue account will use this password from now on.</CardDescription>
         </CardHeader>
         <CardContent>
           <Suspense fallback={<Skeleton className="h-40 w-full" />}>

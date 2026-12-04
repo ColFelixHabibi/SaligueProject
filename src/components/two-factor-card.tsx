@@ -95,7 +95,6 @@ export function TwoFactorCard({ userId }: { userId?: string }) {
               <KeyRound className="mr-2 h-4 w-4" /> {on ? t('Turn off two-step sign-in') : t('Turn on two-step sign-in')}
             </Button>
             {error && <p className="text-xs text-destructive">{error}</p>}
-            <p className="text-xs text-muted-foreground">{t('The code goes to your email, so there is no app to install. Your password alone stops being enough.')}</p>
           </>
         )}
       </CardContent>

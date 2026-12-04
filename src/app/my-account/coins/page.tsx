@@ -98,7 +98,6 @@ export default function MyCoins() {
                 <>
                   <p>Send <b>{formatPrice(manual.amount)}</b> by Mobile Money to <b className="select-all">{manual.momoNumber}</b> ({manual.momoName})</p>
                   <p>Reference: <b className="select-all rounded bg-muted px-2 py-1">{manual.reference}</b></p>
-                  <p className="text-sm text-muted-foreground">Your coins arrive as soon as Saligue confirms the payment.</p>
                 </>
               ) : <p className="text-muted-foreground">Buying coins opens soon.</p>}
               <Button className="w-full" onClick={() => setManual(null)}>OK</Button>

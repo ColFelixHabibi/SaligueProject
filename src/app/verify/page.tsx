@@ -130,7 +130,6 @@ export default function VerifyPage() {
           <p className="flex items-center gap-2 font-semibold"><CreditCard className="h-5 w-5 text-primary" /> Pay to send your request</p>
           <p>Send <b>{formatPrice(manual?.amount ?? req!.amount)}</b> by Mobile Money to <b>{manual?.momoNumber ?? s.momoNumber ?? 'Saligue'}</b> ({manual?.momoName ?? s.momoName}) with this reference:</p>
           <p className="select-all rounded-xl bg-muted p-3 text-center text-xl font-extrabold tracking-widest">{manual?.reference ?? req!.reference}</p>
-          <p className="text-muted-foreground">Saligue confirms the payment, then checks your documents.</p>
         </div>
       ) : null}
 

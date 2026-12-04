@@ -43,11 +43,7 @@ export function SignInActivity() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><MapPin className="h-5 w-5 text-primary" /> {t('Sign-in activity')}</CardTitle>
-        <CardDescription>
-          {strangers
-            ? t('Someone else tried to sign in. They did not get in — choose a strong password you use nowhere else.')
-            : t('Where your account was signed in from. Anything you do not recognise is marked.')}
-        </CardDescription>
+        {strangers && <CardDescription>{t('Someone else tried to sign in. They did not get in — choose a strong password you use nowhere else.')}</CardDescription>}
       </CardHeader>
       <CardContent className="space-y-2">
         {rows?.length === 0 && <p className="text-sm text-muted-foreground">{t('No sign-ins recorded yet.')}</p>}

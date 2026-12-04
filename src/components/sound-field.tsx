@@ -91,7 +91,6 @@ export function SoundField({ value, onChange }: { value: ChosenSound | null; onC
   return (
     <div className="space-y-3">
       <Label className="text-lg font-medium">{t('Sound (optional)')}</Label>
-      <p className="text-sm text-muted-foreground">{t('Add music, the sound of a video, or a sound others use. It plays when people see your item in the feed.')}</p>
       {!value ? (
         <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-3">
           <Button type="button" variant="outline" onClick={() => setPicking(true)}>

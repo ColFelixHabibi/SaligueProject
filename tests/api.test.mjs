@@ -3229,7 +3229,28 @@ describe('two-step sign-in by email', () => {
 // INDECIANA's own account (node server/admin.mjs indeciana): the house shop's real login, not an account nobody can
 // sign in to. This runs last: it takes the house items back, which is the point of it.
 describe('INDECIANA own account', () => {
-  test('has an email, a password and its shop, and is not an admin', async () => {
+  test('purge removes a demo account completely, orders included, and never an admin', async () => {
+    const shop = await register('Purged Demo Shop', 'seller');
+    const buyer = await register('Purged Demo Buyer');
+    const [item] = (await call('/products?limit=1')).json;
+    const { DatabaseSync } = await import('node:sqlite');
+    const db = new DatabaseSync(join(data, 'saligue.db'));
+    try { db.prepare('update products set seller_id = ? where id = ?').run(shop.id, item.id); } finally { db.close(); }
+    const order = await call('/orders', { token: buyer.token, body: { items: [{ productId: item.id, quantity: 1 }], paymentMethod: 'pickup', delivery: { fullName: 'B', phone: '0780000000', city: 'Kigali', street: 'KN 1' } } });
+    assert.equal(order.status, 200, JSON.stringify(order.json));
+
+    const run = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'purge', shop.user.email], { cwd: root, env, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /removed \(1 items, 1 orders\)/);
+    assert.equal((await call('/auth/login', { body: { email: shop.user.email, password: 'Test12345!' } })).status, 401);
+    assert.deepEqual((await call('/orders', { token: buyer.token })).json, [], "the buyer's side of the order goes too");
+
+    const admin = await register('Unpurgeable Admin');
+    spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'admin', admin.user.email], { cwd: root, env, encoding: 'utf8' });
+    assert.notEqual(spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'purge', admin.user.email], { cwd: root, env, encoding: 'utf8' }).status, 0);
+  });
+
+  test('has an email, a password and the main admin role', async () => {
     const run = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'indeciana', 'House-test-pass1'], { cwd: root, env, encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
     assert.match(run.stdout, /indeciana@gmail\.com is INDECIANA's own account/);
@@ -3239,15 +3260,13 @@ describe('INDECIANA own account', () => {
     assert.equal(login.json.user.email, 'indeciana@gmail.com');
     assert.equal(login.json.user.role, 'seller', 'a shop of its own');
     assert.equal(login.json.user.official, true);
-    // Admin is Felix's alone: the house account is the official shop, with no admin rights, even signed in with Google.
-    assert.ok(!login.json.user.adminLevel, 'not an admin');
+    assert.equal(login.json.user.adminLevel, 1, 'a main admin (type 1), beside Felix');
+    // A password alone does not open admin; the same account signed in with Google does.
+    assert.equal((await call('/admin/admins', { token: login.json.token })).json.error?.code, 'two_factor_required');
     await signedInWithGoogle(login.json.token);
-    assert.equal((await call('/admin/admins', { token: login.json.token })).status, 403);
+    assert.equal((await call('/admin/admins', { token: login.json.token })).status, 200);
 
     // `noadmin` takes admin rights away, but never from the last main admin.
-    const solo = await register('Only Main Admin');
-    const made = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'admin', solo.user.email], { cwd: root, env, encoding: 'utf8' });
-    assert.equal(made.status, 0, made.stderr);
     const other = await register('Second Main Admin');
     spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'admin', other.user.email], { cwd: root, env, encoding: 'utf8' });
     const removed = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'noadmin', other.user.email], { cwd: root, env, encoding: 'utf8' });

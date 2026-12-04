@@ -521,7 +521,6 @@ export function StoryBar({ className, compact = false }: { className?: string; c
                     </button>
                   ))}
                 </div>
-                <p className="text-xs text-muted-foreground">{t('People watching can tap it and go straight to the item.')}</p>
               </div>
             )}
 
