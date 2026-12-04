@@ -30,7 +30,7 @@ import { db, json, makeUsername, transaction } from './db.mjs';
 import { learn } from './learn.mjs';
 import { sendEmail, verifyMailAccount } from './mail.mjs';
 // The site's public address, read the way the builds read it (SITE_URL, /etc/saligue.env, then today's tunnel name).
-import { FIRST_ADDRESS, siteUrl, toOrigins } from '../scripts/site-url.mjs';
+import { HOME_ADDRESS, siteUrl, toOrigins } from '../scripts/site-url.mjs';
 
 const [command, email] = process.argv.slice(2);
 
@@ -45,7 +45,7 @@ function hashPassword(password) {
  * installed apps fall back to, and the port `npm run dev` serves on. These are the entries Google Cloud needs.
  */
 function signInOrigins() {
-  return toOrigins([siteUrl(), FIRST_ADDRESS, 'http://localhost:9002']);
+  return toOrigins([siteUrl(), HOME_ADDRESS, 'https://www.saligue.com', 'http://localhost:9002']);
 }
 
 if (command === 'official' || command === 'unofficial') {

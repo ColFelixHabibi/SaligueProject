@@ -293,7 +293,7 @@ function PlatformSettings() {
             e.preventDefault();
             void act('ai', () => api('/admin/platform/aiserver', { method: 'PUT', body: aiServer, timeoutMs: SLOW }), 'Own AI server connected').then((ok) => ok && setAiServer({ url: '', key: '' }));
           }}>
-            <div className="space-y-1.5"><Label htmlFor="ai-url">Address</Label><Input id="ai-url" required value={aiServer.url} onChange={(e) => setAiServer({ ...aiServer, url: e.target.value })} placeholder="https://1-2-3-4.sslip.io" /></div>
+            <div className="space-y-1.5"><Label htmlFor="ai-url">Address</Label><Input id="ai-url" required value={aiServer.url} onChange={(e) => setAiServer({ ...aiServer, url: e.target.value })} placeholder="https://ai.saligue.com" /></div>
             <div className="space-y-1.5"><Label htmlFor="ai-key">Secret key</Label><Input id="ai-key" type="password" required value={aiServer.key} onChange={(e) => setAiServer({ ...aiServer, key: e.target.value })} autoComplete="off" /></div>
             <div className="flex flex-wrap gap-2 sm:col-span-2">
               <Button type="submit" disabled={busy === 'ai'}>{busy === 'ai' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Check and connect</Button>

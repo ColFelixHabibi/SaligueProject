@@ -19,7 +19,12 @@
       "Bash(head /etc/saligue*)",
       "Bash(tail /etc/saligue*)",
       "Bash(printenv*)",
-      "Bash(env)"
+      "Bash(env)",
+      "Read(//etc/livekit.yaml)",
+      "Read(//etc/livekit*)",
+      "Bash(cat /etc/livekit*)",
+      "Bash(sed -n * /etc/livekit*)",
+      "Bash(grep * /etc/livekit*)"
     ]
   }
 }

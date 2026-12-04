@@ -8,7 +8,7 @@ import { basename, dirname, extname, join, normalize, resolve, sep } from 'node:
 import { db, json, makeUsername, now, parse, transaction } from './db.mjs';
 import { mailConfigured, mailFrom, sendEmail, sendEmailNow, siteUrl, smtpUrlFor, verifyMailAccount } from './mail.mjs';
 // The fixed address the installed apps fall back to, and the one place addresses become origins (Google sign-in).
-import { FIRST_ADDRESS, toOrigins } from '../scripts/site-url.mjs';
+import { HOME_ADDRESS, toOrigins } from '../scripts/site-url.mjs';
 import { sendMobileMoney, transferStatus, transfersReady, findByReference, paymentSettings, paymentsEnabled, startCheckout, toCharge, verifyTransaction, webhookIsGenuine } from './payments.mjs';
 import { REALISTIC_CATEGORIES, REALISTIC_QUALITIES, checkOwnAi, clearResting, falKey, hfToken, ownAi, tellStudio, tryOn, unlimitedTryOn, whenPaidTryOnDown } from './tryon.mjs';
 import { moveImagesToFiles, releaseMedia, serveMedia, storeImage, sweepMedia } from './media.mjs';
@@ -872,7 +872,7 @@ const googleClientId = () =>
 // Every address the site is opened on, as origins. Google compares the address a page was loaded from with the OAuth
 // client's "Authorized JavaScript origins" and refuses the button anywhere it is missing (400: origin_mismatch), so the
 // admin's Platform settings show this list — the other half is only in Google Cloud, and nothing here can do it.
-const googleOrigins = () => toOrigins([siteUrl(), FIRST_ADDRESS, 'http://localhost:9002']);
+const googleOrigins = () => toOrigins([siteUrl(), HOME_ADDRESS, 'https://www.saligue.com', 'http://localhost:9002']);
 
 route('GET', '/api/auth/google', () => ({ clientId: googleClientId() }));
 

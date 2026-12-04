@@ -1647,7 +1647,7 @@ describe('security watch', () => {
     const google = (await call('/admin/platform', { token: admin.token })).json.google;
     assert.equal(google.on, true);
     assert.equal(google.clientId, clientId);
-    for (const origin of [base, 'https://78-47-151-100.sslip.io', 'http://localhost:9002']) assert.ok(google.origins.includes(origin), origin);
+    for (const origin of [base, 'https://saligue.com', 'https://www.saligue.com', 'http://localhost:9002']) assert.ok(google.origins.includes(origin), origin);
     for (const origin of google.origins) assert.equal(new URL(origin).origin, origin, `an origin, not an address: ${origin}`);
     // Only an admin with the Platform right touches it.
     const stranger = await register('Platform Google Stranger');
