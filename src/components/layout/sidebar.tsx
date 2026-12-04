@@ -21,8 +21,10 @@ import { Logo } from './header';
 import { navFor, isActive } from './nav';
 
 // One row of the side menu: icon always, label from large screens up (icon-only on tablets, like TikTok).
-// Rows tighten on short screens so the whole menu, the INDECIANA button and the links under it fit without scrolling.
+// Menu rows share the screen's height (each up to 64 px), so the places spread down evenly instead of leaving a gap;
+// on short screens they shrink back to their content so everything still fits.
 const row = 'flex items-center gap-4 rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-muted [@media(max-height:860px)]:py-2';
+const navRow = `${row} min-h-11 flex-1 max-h-16`;
 
 /** TikTok-style side menu for tablets and computers. Phones use the top bar and bottom bar instead. */
 export default function Sidebar() {
@@ -53,18 +55,18 @@ export default function Sidebar() {
         <span className="hidden lg:block"><Logo /></span>
       </div>
 
-      <nav className="mt-6 flex flex-col gap-1 px-2 lg:px-3 [@media(max-height:860px)]:mt-3 [@media(max-height:860px)]:gap-0">
+      <nav className="mt-6 flex min-h-0 flex-1 flex-col gap-1 px-2 lg:px-3 [@media(max-height:860px)]:mt-3 [@media(max-height:860px)]:gap-0">
         {navFor(role, !!user).map(({ href, label, icon: Icon }) => {
           const active = isActive(href, pathname);
           return (
-            <Link key={href} href={href} title={label} aria-current={active ? 'page' : undefined} className={cn(row, active ? 'text-primary' : 'text-foreground')}>
+            <Link key={href} href={href} title={label} aria-current={active ? 'page' : undefined} className={cn(navRow, active ? 'text-primary' : 'text-foreground')}>
               <Icon className={cn('h-7 w-7 shrink-0', active && 'stroke-[2.5]')} />
               <span className="hidden lg:inline">{t(label)}</span>
             </Link>
           );
         })}
 
-        {on('live') && <Link href="/live" title="Live" className={cn(row, pathname.includes('/live') ? 'text-primary' : 'text-foreground')}>
+        {on('live') && <Link href="/live" title="Live" className={cn(navRow, pathname.includes('/live') ? 'text-primary' : 'text-foreground')}>
           <span className="relative shrink-0">
             <Radio className="h-7 w-7" />
             {liveCount > 0 && <span className="absolute -right-2 -top-1.5 rounded bg-primary px-1 text-[9px] font-extrabold text-primary-foreground">LIVE</span>}
@@ -73,7 +75,7 @@ export default function Sidebar() {
         </Link>}
 
         {user && on('messages') && (
-        <Link href="/messages" title="Messages" className={cn(row, inMessages ? 'text-primary' : 'text-foreground')}>
+        <Link href="/messages" title="Messages" className={cn(navRow, inMessages ? 'text-primary' : 'text-foreground')}>
           <span className="relative shrink-0">
             <MessageCircle className={cn('h-7 w-7', inMessages && 'stroke-[2.5]')} />
             {unreadMessages > 0 && (
@@ -87,7 +89,7 @@ export default function Sidebar() {
         )}
 
         {(
-        <Link href="/cart" title="Cart" className={cn(row, inCart ? 'text-primary' : 'text-foreground')}>
+        <Link href="/cart" title="Cart" className={cn(navRow, inCart ? 'text-primary' : 'text-foreground')}>
           <span className="relative shrink-0">
             <ShoppingBag className="h-7 w-7" />
             {cartCount > 0 && (

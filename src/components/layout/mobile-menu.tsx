@@ -16,7 +16,8 @@ import { useUnreadMessages } from '@/lib/messages';
 import { cn } from '@/lib/utils';
 import { isActive, navFor } from './nav';
 
-const row = 'flex items-center gap-4 rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-muted';
+// Rows share the panel's height (each up to 64 px), so the places spread down evenly.
+const row = 'flex min-h-11 max-h-16 flex-1 items-center gap-4 rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-muted';
 
 /**
  * The side menu on phones: the same places as the computer's sidebar (sidebar.tsx), the INDECIANA button, the policy
@@ -53,7 +54,7 @@ export function MobileMenu({ onLogin }: { onLogin: () => void }) {
           </span>
         </Link>
 
-        <nav className="flex flex-col gap-1">
+        <nav className="flex min-h-0 flex-1 flex-col gap-1">
           {navFor(role, !!user).map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} onClick={close} className={cn(row, here(href) ? 'text-primary' : 'text-foreground')}>
               <Icon className="h-6 w-6 shrink-0" /> {t(label)}
