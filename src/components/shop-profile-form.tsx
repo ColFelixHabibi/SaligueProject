@@ -76,7 +76,7 @@ export function ShopProfileForm() {
       await updateAccount({ shop: cleaned });
       useUserRoleStore.setState({ shop: cleaned });
       const count = useProductStore.getState().products.filter((p) => p.shop?.name === cleaned.name).length;
-      toast({ title: 'Shop saved', description: `Your address is shown on ${count} item${count === 1 ? '' : 's'}.` });
+      toast({ title: 'Shop saved', description: `Your address is shown on ${count} outfit${count === 1 ? '' : 's'}.` });
     } catch (error: any) {
       console.error('Failed to save shop:', error);
       toast({ variant: 'destructive', title: 'Could not save', description: friendlyError(error) });

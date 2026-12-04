@@ -43,7 +43,7 @@ export default function ReviewsPage() {
     try {
       await api(`/admin/reports/${item.id}`, { body: { decision } });
       toast({
-        title: decision === 'remove' ? 'Item removed' : 'Item kept',
+        title: decision === 'remove' ? 'Outfit removed' : 'Outfit kept',
         description: decision === 'remove' ? 'Photos that look like it will now be refused.' : 'Photos that look like it will now be allowed.',
       });
       load();
@@ -66,7 +66,7 @@ export default function ReviewsPage() {
       {!items ? (
         <Skeleton className="h-40 w-full" />
       ) : items.length === 0 ? (
-        <Card><CardContent className="py-10 text-center text-muted-foreground">No reported items. Saligue is clean.</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-muted-foreground">No reported outfits. Saligue is clean.</CardContent></Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((item) => (

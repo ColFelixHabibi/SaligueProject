@@ -167,7 +167,7 @@ function TagView({ tag }: { tag: string }) {
             </section>
           )}
           {count === 0 && nearby.length === 0 && (
-            <p className="py-12 text-center text-muted-foreground">{t('Nothing with this tag yet. Add it to an item or lesson description.')}</p>
+            <p className="py-12 text-center text-muted-foreground">{t('Nothing with this tag yet. Add it to an outfit or lesson description.')}</p>
           )}
         </>
       )}

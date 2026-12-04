@@ -10,10 +10,10 @@ const POLICIES = [
   { href: '/data-protection', title: 'Data Protection', text: 'Who is responsible, what is processed, the AI try-on assessment, and who sends money.', icon: ShieldCheck },
   { href: '/cookies', title: 'Cookie Policy', text: 'What is stored on your device and why.', icon: Cookie },
   { href: '/monetization-policy', title: 'Monetization Policy', text: 'How creators earn: Share & earn, tips, ad income, payouts.', icon: Coins },
-  { href: '/ads-policy', title: 'Ads Policy', text: 'Sponsored items: prices, review and rules.', icon: Megaphone },
+  { href: '/ads-policy', title: 'Ads Policy', text: 'Sponsored outfits: prices, review and rules.', icon: Megaphone },
   { href: '/how-feed-works', title: 'How For You works', text: 'How the feed picks what you see, and how to steer it.', icon: Sparkles },
   { href: '/verification-policy', title: 'Verification Policy', text: 'The optional blue check ($2.53 per month) and how documents are protected.', icon: BadgeCheck },
-  { href: '/takedown', title: 'Notice and Takedown', text: 'An item uses your photo, brand or work? Tell us and we will act.', icon: Flag },
+  { href: '/takedown', title: 'Notice and Takedown', text: 'An outfit uses your photo, brand or work? Tell us and we will act.', icon: Flag },
 ];
 
 /** Every Saligue policy in one place, open to everyone (no account needed). */

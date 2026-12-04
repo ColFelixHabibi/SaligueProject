@@ -126,17 +126,17 @@ export function launchNumbers() {
         metric('dau', 'People today', dau, { target: 'Growing' }),
         metric('mau', 'People in the last 30 days', mau, { target: 'Growing' }),
         metric('completion', 'Videos watched to the end', ratio(completes, watched + completes), { unit: '%', good: 0.3, warn: 0.15, sample: watched + completes, target: 'A good share', note: 'Of feed videos people stopped on or swiped past this week.' }),
-        metric('intent', 'Items saved or added to the bag this week', saves7 + carts7, { target: 'People want to buy before checkout opens' }),
+        metric('intent', 'Outfits saved or added to the bag this week', saves7 + carts7, { target: 'People want to buy before checkout opens' }),
       ],
     },
     {
       title: 'Shops and checkout (step 2)',
       metrics: [
-        metric('conversion', 'Item views that became an order', ratio(ordered30, views30), { unit: '%', good: 0.01, warn: 0.005, sample: views30, target: '1–3%', note: 'Last 30 days.' }),
+        metric('conversion', 'Outfit views that became an order', ratio(ordered30, views30), { unit: '%', good: 0.01, warn: 0.005, sample: views30, target: '1–3%', note: 'Last 30 days.' }),
         metric('onTime', 'Orders delivered within 7 days', ratio(onTime, delivered30.length), { unit: '%', good: 0.9, warn: 0.75, sample: delivered30.length, target: '90% or more' }),
         metric('cancelled', 'Orders cancelled', ratio(cancelled30, orders30), { unit: '%', good: 0.1, warn: 0.2, higher: false, sample: orders30, target: '10% or less' }),
         metric('problems', 'Orders with a reported problem', ratio(problems30, orders30), { unit: '%', good: 0.03, warn: 0.08, higher: false, sample: orders30, target: '3% or less' }),
-        metric('reports', 'Item reports per 1,000 items', ratio(reports30 * 1000, items), { good: 5, warn: 15, higher: false, sample: items, target: 'Low, and resolved fast' }),
+        metric('reports', 'Outfit reports per 1,000 outfits', ratio(reports30 * 1000, items), { good: 5, warn: 15, higher: false, sample: items, target: 'Low, and resolved fast' }),
         metric('earned', 'Average a creator earned (30 days)', avgEarned, { unit: '$', sample: earners.size, target: 'Visibly more than elsewhere', note: 'Delivered sales after fees, tips, share rewards and ad income, per person who earned anything.' }),
       ],
     },
@@ -147,7 +147,7 @@ export function launchNumbers() {
     { label: 'People come back on day 7 (30%+)', met: by.d7.status === 'good' },
     { label: 'Creators keep posting after 4 weeks (40%+)', met: by.creatorRetention.status === 'good' },
     { label: 'Daily ÷ monthly users at 20%+', met: by.stickiness.status === 'good' },
-    { label: 'People save items or add them to the bag', met: saves7 + carts7 >= MIN_SAMPLE },
+    { label: 'People save outfits or add them to the bag', met: saves7 + carts7 >= MIN_SAMPLE },
   ];
   return { trackingSince: one('select min(day) as d from active_days')?.d ?? null, groups, ready, funnel: funnel(since30) };
 }
@@ -161,7 +161,7 @@ export function launchNumbers() {
 function funnel(since) {
   const people = (sql) => n(sql, since);
   const steps = [
-    { key: 'saw', label: 'Saw an item', value: people("select count(distinct user_id) as n from interactions where created_at > ? and kind in ('view', 'dwell', 'complete')") },
+    { key: 'saw', label: 'Saw an outfit', value: people("select count(distinct user_id) as n from interactions where created_at > ? and kind in ('view', 'dwell', 'complete')") },
     { key: 'tried', label: 'Tried it on', value: people("select count(distinct user_id) as n from interactions where created_at > ? and kind = 'wear'") },
     { key: 'bag', label: 'Added to the bag', value: people('select count(distinct user_id) as n from cart_history where added_at > ?') },
     { key: 'ordered', label: 'Ordered', value: people("select count(distinct buyer_id) as n from orders where created_at > ? and status != 'cancelled'") },

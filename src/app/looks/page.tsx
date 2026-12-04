@@ -47,7 +47,7 @@ function MyLooks() {
         <Button type="submit" size="icon" className="h-11 w-11 shrink-0" disabled={!name.trim()} aria-label={t('Create look')}><Plus className="h-5 w-5" /></Button>
       </form>
       {looks === null ? <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" /> : looks.length === 0 ? (
-        <p className="py-10 text-center text-sm text-muted-foreground">{t('Save items and lessons into looks: tap')} <Layers className="inline h-4 w-4" /></p>
+        <p className="py-10 text-center text-sm text-muted-foreground">{t('Save outfits and lessons into looks: tap')} <Layers className="inline h-4 w-4" /></p>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {looks.map((l) => (
@@ -151,7 +151,7 @@ function OneLook({ id }: { id: string }) {
           </div>
         </div>
       )}
-      {look.count === 0 && <p className="py-10 text-center text-sm text-muted-foreground">{t('Nothing here yet. Tap')} <Layers className="inline h-4 w-4" /> {t('on an item or lesson.')}</p>}
+      {look.count === 0 && <p className="py-10 text-center text-sm text-muted-foreground">{t('Nothing here yet. Tap')} <Layers className="inline h-4 w-4" /> {t('on an outfit or lesson.')}</p>}
     </div>
   );
 }

@@ -65,7 +65,7 @@ export function LocateSellerDialog({ product, image, onClose }: { product: Produ
                 <ShoppingCart className="mr-2 h-4 w-4" /> Add to cart
               </Button>
               <Button variant="outline" asChild>
-                <Link href={productHref(product)}>View item</Link>
+                <Link href={productHref(product)}>View outfit</Link>
               </Button>
             </div>
 

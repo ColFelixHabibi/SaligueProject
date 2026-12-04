@@ -112,7 +112,7 @@ function OrderDetails({ order, onClose }: { order: Order; onClose: () => void })
         </section>
 
         <section className="space-y-2 rounded-xl border p-4">
-          <h3 className="font-semibold">Items</h3>
+          <h3 className="font-semibold">Outfits</h3>
           {order.items.map((i) => (
             <div key={i.productId} className="flex items-center gap-3 text-sm">
               {i.image && (
@@ -196,7 +196,7 @@ function OrderDetails({ order, onClose }: { order: Order; onClose: () => void })
         )}
         {order.status !== 'cancelled' && order.status !== 'delivered' && (
           <Button variant="ghost" className="w-full text-destructive hover:text-destructive" disabled={saving}
-            onClick={async () => (await ask({ title: 'Cancel this order?', description: 'The items go back in stock and the customer is told.', confirm: 'Cancel order', destructive: true })) && change({ status: 'cancelled' }, 'Order cancelled').then(onClose)}>
+            onClick={async () => (await ask({ title: 'Cancel this order?', description: 'The outfits go back in stock and the customer is told.', confirm: 'Cancel order', destructive: true })) && change({ status: 'cancelled' }, 'Order cancelled').then(onClose)}>
             <XCircle className="mr-2 h-4 w-4" /> Cancel order
           </Button>
         )}
@@ -238,7 +238,7 @@ function OrdersManager() {
 
   const exportCsv = () =>
     downloadCsv('saligue-orders.csv', [
-      ['Order', 'Date', 'Customer', 'Phone', 'City', 'Items', 'Total', 'Payment method', 'Payment', 'Status'],
+      ['Order', 'Date', 'Customer', 'Phone', 'City', 'Outfits', 'Total', 'Payment method', 'Payment', 'Status'],
       ...shown.map((o) => [shortOrderId(o.id), o.createdAt?.slice(0, 16).replace('T', ' '), o.delivery.fullName, o.delivery.phone, o.delivery.city,
         o.items.map((i) => `${i.quantity} x ${i.name}`).join('; '), o.total, PAYMENT_METHODS.find((m) => m.value === o.paymentMethod)?.label, o.paymentStatus, statusLabel(o.status)]),
     ]);
@@ -267,7 +267,7 @@ function OrdersManager() {
           </button>
           <div className="relative ml-auto w-full sm:w-64">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Order #, customer, phone, item" className="h-9 pl-8" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Order #, customer, phone, outfit" className="h-9 pl-8" />
           </div>
         </div>
         <CardContent className="overflow-x-auto p-0">
@@ -279,7 +279,7 @@ function OrdersManager() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Order</TableHead><TableHead>Customer</TableHead><TableHead className="hidden md:table-cell">Items</TableHead>
+                  <TableHead>Order</TableHead><TableHead>Customer</TableHead><TableHead className="hidden md:table-cell">Outfits</TableHead>
                   <TableHead>Total</TableHead><TableHead className="hidden sm:table-cell">Payment</TableHead><TableHead>Status</TableHead><TableHead className="w-28"><span className="sr-only">Action</span></TableHead>
                 </TableRow>
               </TableHeader>

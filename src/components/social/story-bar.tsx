@@ -115,7 +115,7 @@ export function StoryBar({ className, compact = false }: { className?: string; c
   const [background, setBackground] = useState(BACKGROUNDS[0]);
   const [productId, setProductId] = useState<string | null>(null);
   // How the words look, and music to play with a photo or words: a sound already on Saligue, or a clip of the
-  // person's own song (its first 30 seconds, cut on the phone like an item's sound).
+  // person's own song (its first 30 seconds, cut on the phone like an outfit's sound).
   const [font, setFont] = useState<StoryFont>('classic');
   const [music, setMusic] = useState<{ key?: string; data?: string; name: string } | null>(null);
   const [pickingSound, setPickingSound] = useState(false);
@@ -498,7 +498,7 @@ export function StoryBar({ className, compact = false }: { className?: string; c
                 status cannot do. Only shops with something on sale see this, so a shopper's composer is unchanged. */}
             {myItems.length > 0 && (
               <div className="space-y-2">
-                <Label>{t('An item with this status (optional)')}</Label>
+                <Label>{t('An outfit with this status (optional)')}</Label>
                 <div className="max-h-44 space-y-1 overflow-y-auto rounded-lg border p-1">
                   {myItems.map((p) => (
                     <button

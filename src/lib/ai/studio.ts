@@ -307,7 +307,7 @@ export function realisticTryOn(personUrl: string, garmentUrl: string, category: 
           reportLook(engine, category, false, 'changed_more_than_the_item');
         }
       }
-      throw new Error('The AI changed more than this item, so the look was not shown. Tap Try again.');
+      throw new Error('The AI changed more than this outfit, so the look was not shown. Tap Try again.');
     };
     look = lane.then(run, run);
     lane = look.catch(() => {});

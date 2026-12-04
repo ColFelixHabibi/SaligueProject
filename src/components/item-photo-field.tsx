@@ -67,7 +67,7 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
     try {
       const prepared = await prepareItemPhoto(file, setBusy);
       // Saligue is fashion-only: the server's AI looks at the photo before the seller fills in the rest.
-      setBusy('Checking it is a fashion item…');
+      setBusy('Checking it is a fashion outfit…');
       const check = await api<{ fashion: boolean; looksLike: string | null; suggestion: FashionSuggestion | null }>('/ai/fashion-check', {
         body: { image: prepared.image },
         // The photo travels in the body and the server's vision model may still be loading, so this waits longer.
@@ -85,7 +85,7 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
       setOriginal(null);
       if (check.suggestion) onSuggestion?.(check.suggestion);
     } catch (error: any) {
-      console.error('Preparing item photo failed:', error);
+      console.error('Preparing outfit photo failed:', error);
       toast({ variant: 'destructive', title: 'Image Error', description: friendlyError(error) });
     } finally {
       setBusy(null);
@@ -116,7 +116,7 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
           <div className="flex flex-col items-center text-center">
             <Upload className="mb-2 h-12 w-12" />
             <span>Add a photo</span>
-            <span className="text-sm">The item, or someone wearing it</span>
+            <span className="text-sm">The outfit, or someone wearing it</span>
           </div>
         )}
       </label>
@@ -134,7 +134,7 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
       )}
       {onPhotoTypeChange && (
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="What the photo shows">
-          {([['item', 'Item only'], ['worn', 'Worn by someone']] as const).map(([value, label]) => (
+          {([['item', 'Outfit only'], ['worn', 'Worn by someone']] as const).map(([value, label]) => (
             <button key={value} type="button" role="radio" aria-checked={photoType === value} onClick={() => onPhotoTypeChange(value)}
               className={cn('h-11 rounded-full border text-sm font-semibold', photoType === value ? 'border-primary bg-primary/10 text-primary' : 'text-muted-foreground')}>
               {label}
@@ -185,7 +185,7 @@ export function CategoryField({ value, onChange, type, onTypeChange, hint }: Cat
         <Label htmlFor="item-type" className="text-lg font-medium">Type *</Label>
         <Select value={type} onValueChange={(next) => next !== type && onTypeChange(next)} disabled={!types.length}>
           <SelectTrigger id="item-type" className="h-12 text-base">
-            <SelectValue placeholder={types.length ? 'Exact type of item' : 'Choose a category first'} />
+            <SelectValue placeholder={types.length ? 'Exact type of outfit' : 'Choose a category first'} />
           </SelectTrigger>
           <SelectContent>
             {types.map((t) => (

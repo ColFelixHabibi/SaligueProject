@@ -70,7 +70,7 @@ export async function downloadItem(productId: string, name: string, kind: 'image
   if (!response) throw new ApiError(0, 'unavailable', 'No connection to Saligue. Check your network and try again.');
   if (!response.ok) {
     const data = await response.json().catch(() => null);
-    throw new ApiError(response.status, data?.error?.code ?? 'server_error', data?.error?.message ?? 'This item can’t be downloaded right now.');
+    throw new ApiError(response.status, data?.error?.code ?? 'server_error', data?.error?.message ?? 'This outfit can’t be downloaded right now.');
   }
   const blob = URL.createObjectURL(await response.blob());
   try {

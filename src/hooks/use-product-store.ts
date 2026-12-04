@@ -72,7 +72,7 @@ async function reload() {
  *  already on screen ("Check your connection" over a feed that was working). */
 function failed(error: unknown) {
   const loaded = useProductStore.getState().products.length > 0;
-  const message = (error as Error)?.message || 'The items could not be loaded.';
+  const message = (error as Error)?.message || 'The outfits could not be loaded.';
   useProductStore.setState({ isInitialized: true, error: loaded ? null : message });
 }
 

@@ -54,7 +54,7 @@ html.s-open.s-out::before,html.s-open.s-out::after,html.s-open.s-out body::befor
 const SPLASH = `(function(){var r=document.documentElement;function hide(){if(!r.classList.contains('s-open')||r.classList.contains('s-out'))return;r.classList.add('s-out');setTimeout(function(){r.classList.remove('s-open','s-out')},500)}window.__hideSplash=hide;try{if(sessionStorage.getItem('saligue-opened'))return}catch(e){}r.classList.add('s-open');window.__splashAt=Date.now();setTimeout(hide,6000)})();`;
 // Bumped when the logo changes, so browsers fetch the new tab icon (see `icons` below).
 const ICON_VERSION = '2';
-const DESCRIPTION = 'Drip? AI’s got you. See yourself wearing any item, then contact the owner.';
+const DESCRIPTION = 'Drip? AI’s got you. See yourself wearing any outfit, then contact the owner.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

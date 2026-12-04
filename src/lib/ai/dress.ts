@@ -202,7 +202,7 @@ function placementsFor(category: Category, lm: Point[], item: HTMLCanvasElement)
     }
     default:
       // Watches, belts, jewellery and other small accessories are shown beside the person.
-      return 'This item is shown next to you.';
+      return 'This outfit is shown next to you.';
   }
 }
 

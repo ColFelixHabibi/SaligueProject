@@ -244,10 +244,10 @@ export function eligibility(userId) {
   const req = requirements();
   const checks = [
     { key: 'followers', label: 'Clients', value: followers, target: req.followers },
-    { key: 'views', label: 'Item views (last 90 days)', value: views90, target: req.views90 },
+    { key: 'views', label: 'Outfit views (last 90 days)', value: views90, target: req.views90 },
     { key: 'age', label: 'Days since joining', value: accountDays, target: req.accountDays },
     { key: 'profile', label: 'Profile photo and shop address', value: user.avatar && parse(user.shop)?.name ? 1 : 0, target: 1 },
-    { key: 'strikes', label: 'No items removed for breaking rules (90 days)', value: strikes ? 0 : 1, target: 1 },
+    { key: 'strikes', label: 'No outfits removed for breaking rules (90 days)', value: strikes ? 0 : 1, target: 1 },
   ].map((c) => ({ ...c, met: c.value >= c.target }));
   return { checks, eligible: checks.every((c) => c.met) };
 }

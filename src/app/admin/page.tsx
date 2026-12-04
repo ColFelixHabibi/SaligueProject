@@ -145,7 +145,7 @@ function PlatformSettings() {
       <div>
         {/* One account per person: Accounts is the only count of people, never split into shoppers and shops. */}
         <div className="mt-4 grid grid-cols-3 gap-2">
-          {[['Accounts', data.stats.users], ['Items on sale', data.stats.products], ['Orders', data.stats.orders]].map(([k, v]) => (
+          {[['Accounts', data.stats.users], ['Outfits on sale', data.stats.products], ['Orders', data.stats.orders]].map(([k, v]) => (
             <div key={k as string} className="rounded-xl border bg-card p-3"><p className="text-2xl font-bold">{v}</p><p className="text-xs text-muted-foreground">{k}</p></div>
           ))}
         </div>
@@ -509,7 +509,7 @@ function OverviewAdmin({ open }: { open: (tab: string) => void }) {
   const s = data.stats;
   const tiles: [LucideIcon, string, number, string?][] = [
     [Users, 'Accounts', s.users, s.newUsers ? `+${s.newUsers} this week` : undefined],
-    [Package, 'Items on sale', s.products],
+    [Package, 'Outfits on sale', s.products],
     [ShoppingBag, 'Orders', s.orders, s.newOrders ? `+${s.newOrders} this week` : undefined],
     [GraduationCap, 'Lessons', s.lessons],
     [Radio, 'Live now', s.livesNow],

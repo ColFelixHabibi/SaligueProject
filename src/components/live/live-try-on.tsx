@@ -81,7 +81,7 @@ export function LiveTryOn({ product, price, onClose, onBuy }: { product: Product
                 <div className="flex justify-center"><PhotoInputs onFile={(f) => void usePhoto(f)} /></div>
               </div>
             ) : !drawable || ready === false ? (
-              <p className="rounded-xl bg-muted p-3 text-sm">{t('This item is tried on in the Fitting Room.')} <Link href={`/mirror?item=${product.id}`} className="font-semibold text-primary underline">{t('Open it')}</Link></p>
+              <p className="rounded-xl bg-muted p-3 text-sm">{t('This outfit is tried on in the Fitting Room.')} <Link href={`/mirror?item=${product.id}`} className="font-semibold text-primary underline">{t('Open it')}</Link></p>
             ) : busy || ready === null ? (
               <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-2xl bg-muted text-sm text-muted-foreground">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" /> {t('Saligue AI is dressing you…')}

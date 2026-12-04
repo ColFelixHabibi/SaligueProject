@@ -52,7 +52,7 @@ export default function MySaligue() {
           <Link href="/my-account/orders" className="text-sm font-semibold text-primary">All</Link>
         </CardHeader>
         <CardContent className="divide-y">
-          {orders && orders.length === 0 && <p className="py-2 text-sm text-muted-foreground">No orders yet. <Link href="/search" className="text-primary underline">Explore items</Link></p>}
+          {orders && orders.length === 0 && <p className="py-2 text-sm text-muted-foreground">No orders yet. <Link href="/search" className="text-primary underline">Explore outfits</Link></p>}
           {(orders ?? []).slice(0, 4).map((o) => (
             <Link key={o.id} href="/my-account/orders" className="flex items-center gap-3 py-2.5 text-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,7 +75,7 @@ export default function MySaligue() {
       )}
 
       <div className="grid gap-2 sm:grid-cols-3">
-        {([[Wand2, 'Fitting Room', 'See yourself in any item', '/mirror'], [GraduationCap, 'Teach a lesson', 'Share what you know', '/learn/new'], role === 'seller' ? ([Store, 'Seller Center', 'Your shop: items, orders, earnings', '/dashboard'] as const) : ([Store, 'Start selling', 'Open your own shop', '/sell'] as const)] as const).map(([Icon, label, hint, href]) => (
+        {([[Wand2, 'Fitting Room', 'See yourself in any outfit', '/mirror'], [GraduationCap, 'Teach a lesson', 'Share what you know', '/learn/new'], role === 'seller' ? ([Store, 'Seller Center', 'Your shop: outfits, orders, earnings', '/dashboard'] as const) : ([Store, 'Start selling', 'Open your own shop', '/sell'] as const)] as const).map(([Icon, label, hint, href]) => (
           <Link key={label} href={href} className="flex items-center gap-3 rounded-2xl border bg-card p-3 transition hover:border-primary">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
             <span className="min-w-0"><span className="block text-sm font-semibold">{label}</span><span className="block truncate text-xs text-muted-foreground">{hint}</span></span>

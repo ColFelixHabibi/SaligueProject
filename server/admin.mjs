@@ -121,7 +121,7 @@ if (command === 'official' || command === 'unofficial') {
     db.prepare('delete from sign_ins where user_id = ?').run(target.id);
     db.prepare('delete from users where id = ?').run(target.id);
   });
-  console.log(`${target.email} removed (${counts.items} items, ${counts.orders} orders). Restart saligue so the app forgets them at once.`);
+  console.log(`${target.email} removed (${counts.items} outfits, ${counts.orders} orders). Restart saligue so the app forgets them at once.`);
 } else if (command === 'noadmin') {
   // Takes every admin right from an account. Saligue always keeps one main admin, so the last one cannot be removed.
   const target = db.prepare('select id, email, admin_level from users where email = ?').get(String(email ?? '').toLowerCase());
@@ -171,7 +171,7 @@ if (command === 'official' || command === 'unofficial') {
     if (password) db.prepare('delete from sessions where user_id = ?').run(id);
   });
   const said = given ? 'the password you gave' : password ? `password ${password} — change it after signing in` : 'its password unchanged';
-  console.log(`${HOUSE_EMAIL} is INDECIANA's own account (${said}, main admin type 1) and ${items} house item(s) belong to it.`);
+  console.log(`${HOUSE_EMAIL} is INDECIANA's own account (${said}, main admin type 1) and ${items} house outfit(s) belong to it.`);
 } else if (command === 'users') {
   console.table(db.prepare('select email, display_name as name, role, official, created_at from users where is_guest = 0 order by created_at').all());
 } else if (command === 'support') {
@@ -210,7 +210,7 @@ if (command === 'official' || command === 'unofficial') {
   // Here the second argument is a product id.
   const product = db.prepare('select id, name, embedding from products where id = ?').get(String(email ?? ''));
   if (!product) {
-    console.error('No item with this id.');
+    console.error('No outfit with this id.');
     process.exit(1);
   }
   if (product.embedding) learn(JSON.parse(product.embedding), 'not_fashion', product.id);
@@ -222,7 +222,7 @@ if (command === 'official' || command === 'unofficial') {
   if (shown?.embedding) learn(JSON.parse(shown.embedding), 'fashion', String(email));
   db.prepare('update products set hidden = 0 where id = ?').run(String(email ?? ''));
   db.prepare('delete from reports where product_id = ?').run(String(email ?? ''));
-  console.log('The item is visible again and its reports are cleared.');
+  console.log('The outfit is visible again and its reports are cleared.');
 } else if (command === 'google') {
   // Here the second argument is the Google OAuth client ID, not an email.
   const clientId = String(email ?? '').trim();

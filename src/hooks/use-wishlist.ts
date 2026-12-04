@@ -36,7 +36,7 @@ export function subscribeToWishlist(_uid: string) {
   api<string[]>('/me/wishlist')
     .then((ids) => active && useWishlistStore.setState({ ids, isInitialized: true }))
     .catch((error) => {
-      console.error('Failed to load saved items:', error);
+      console.error('Failed to load saved outfits:', error);
       if (active) useWishlistStore.setState({ isInitialized: true });
     });
   return () => {

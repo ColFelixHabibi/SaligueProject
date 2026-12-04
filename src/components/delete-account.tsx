@@ -23,7 +23,7 @@ export function DeleteAccount({ seller }: { seller?: boolean }) {
     const typed = await ask({
       title: t('Delete your account?'),
       description: t(seller
-        ? 'Your shop, items, lessons, replays, comments, likes and follows are removed, and you can’t log in again. Past orders stay in your customers’ records. This can’t be undone.'
+        ? 'Your shop, outfits, lessons, replays, comments, likes and follows are removed, and you can’t log in again. Past orders stay in your customers’ records. This can’t be undone.'
         : 'Your profile, comments, likes, follows, looks and history are removed, and you can’t log in again. Past orders stay for the shops’ records, without your name. This can’t be undone.'),
       input: { label: t('Type DELETE to confirm') },
       confirm: 'Delete',

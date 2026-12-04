@@ -217,7 +217,7 @@ function Watch() {
   const claim = async (dropId: string) => {
     if (!id) return;
     if (!authUid) {
-      toast({ title: 'Create an account to claim', description: 'Then the shop can keep the item for you.' });
+      toast({ title: 'Create an account to claim', description: 'Then the shop can keep the outfit for you.' });
       return;
     }
     setClaiming(dropId);
@@ -238,7 +238,7 @@ function Watch() {
   const payFor = async (drop: LiveDrop) => {
     const product = products.find((p) => p.id === drop.productId);
     if (!product) {
-      toast({ variant: 'destructive', title: 'Not available', description: 'This item is no longer on sale.' });
+      toast({ variant: 'destructive', title: 'Not available', description: 'This outfit is no longer on sale.' });
       return;
     }
     try {
@@ -368,7 +368,7 @@ function Watch() {
             {/* Actions on the right, like TikTok and Instagram lives. */}
             <div className="relative flex shrink-0 flex-col items-center gap-2 pb-1">
               {featured.length > 0 && (
-                <button type="button" onClick={() => setBagOpen((v) => !v)} aria-pressed={bagOpen} className={cn(rail, 'relative', bagOpen && 'bg-primary')} aria-label={`Items in this live (${featured.length})`} title={`Items in this live (${featured.length})`}>
+                <button type="button" onClick={() => setBagOpen((v) => !v)} aria-pressed={bagOpen} className={cn(rail, 'relative', bagOpen && 'bg-primary')} aria-label={`Outfits in this live (${featured.length})`} title={`Outfits in this live (${featured.length})`}>
                   <ShoppingBag className="h-5 w-5" />
                   <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-foreground">{featured.length}</span>
                 </button>

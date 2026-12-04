@@ -134,7 +134,7 @@ export default function ProductView({ id }: { id: string | null }) {
       });
     } catch (error) {
       console.error('Failed to add to cart:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Could not add this item to your cart.' });
+      toast({ variant: 'destructive', title: 'Error', description: 'Could not add this outfit to your cart.' });
     }
   };
 

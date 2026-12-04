@@ -154,7 +154,7 @@ export function DressedCard({ product, person, landmarks, parsing, personUrl, ph
           </div>
         )}
         {!canBeRealistic && isClothes && (
-          <span className="absolute inset-x-2 top-1/3 rounded-xl bg-background/95 p-3 text-center text-xs shadow">Realistic try-on is not available right now, so this item isn’t drawn on you.</span>
+          <span className="absolute inset-x-2 top-1/3 rounded-xl bg-background/95 p-3 text-center text-xs shadow">Realistic try-on is not available right now, so this outfit isn’t drawn on you.</span>
         )}
         {note && dressedUrl && !realisticUrl && !waitingForAi && (
           <p className="absolute left-2 right-20 bottom-2 rounded bg-background/90 px-2 py-1 text-xs text-muted-foreground">{note}</p>
@@ -208,7 +208,7 @@ export function DressedCard({ product, person, landmarks, parsing, personUrl, ph
             </Button>
           ) : (
             <Button variant="secondary" size="sm" className="flex-1" asChild>
-              <Link href={productHref(product)}>View item</Link>
+              <Link href={productHref(product)}>View outfit</Link>
             </Button>
           )}
           {shownUrl && (

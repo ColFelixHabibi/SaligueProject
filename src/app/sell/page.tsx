@@ -40,7 +40,7 @@ const STEPS: { key: Step; label: string }[] = [
   { key: 'account', label: 'Account' },
   { key: 'shop', label: 'Shop address' },
   { key: 'photo', label: 'Profile photo' },
-  { key: 'list', label: 'List your item' },
+  { key: 'list', label: 'List your outfit' },
 ];
 
 function SellSteps({ step }: { step: Step }) {
@@ -181,7 +181,7 @@ export default function SellPage() {
         }
 
         if (!category || !type) {
-            toast({ variant: 'destructive', title: 'Category and type required', description: 'Choose the category and the exact type of fashion item.' });
+            toast({ variant: 'destructive', title: 'Category and type required', description: 'Choose the category and the exact type of fashion outfit.' });
             return;
         }
         
@@ -225,7 +225,7 @@ export default function SellPage() {
                 try {
                     await uploadItemVideo(productId, video, setUploading);
                 } catch (error) {
-                    toast({ variant: 'destructive', title: 'Item listed, video not added', description: `${friendlyError(error)} Add it again from Edit.` });
+                    toast({ variant: 'destructive', title: 'Outfit listed, video not added', description: `${friendlyError(error)} Add it again from Edit.` });
                 } finally {
                     setUploading(null);
                 }
@@ -236,7 +236,7 @@ export default function SellPage() {
                 try {
                     await saveMorePhotos(productId, morePhotos, [], (done, total) => setSendingPhotos(`Sending ${done} / ${total}`));
                 } catch (error) {
-                    toast({ variant: 'destructive', title: 'Item listed, some photos not added', description: `${friendlyError(error)} Add them again from Edit.` });
+                    toast({ variant: 'destructive', title: 'Outfit listed, some photos not added', description: `${friendlyError(error)} Add them again from Edit.` });
                 } finally {
                     setSendingPhotos(null);
                 }
@@ -244,7 +244,7 @@ export default function SellPage() {
 
             toast({
                 title: 'Product Listed!',
-                description: 'Your item is now available on the marketplace.',
+                description: 'Your outfit is now available on the marketplace.',
             });
             
             resetForm();
@@ -265,7 +265,7 @@ export default function SellPage() {
       <div className="container mx-auto max-w-3xl py-8 px-4 md:py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="text-3xl font-bold tracking-tight">List Your Item</CardTitle>
+            <CardTitle className="text-3xl font-bold tracking-tight">List Your Outfit</CardTitle>
           </CardHeader>
           <CardContent>
             <SellSteps step={step} />
@@ -286,7 +286,7 @@ export default function SellPage() {
                 <Store className="mx-auto h-10 w-10 text-primary" />
                 <div>
                   <p className="text-lg font-semibold">Your account is a buyer account</p>
-                  <p className="text-sm text-muted-foreground">Switch to selling to list items. You can still shop as before.</p>
+                  <p className="text-sm text-muted-foreground">Switch to selling to list outfits. You can still shop as before.</p>
                 </div>
                 <Button size="lg" onClick={switchToSelling} disabled={switching}>{switching ? 'Switching…' : 'Switch to selling'}</Button>
               </div>
@@ -310,7 +310,7 @@ export default function SellPage() {
 
               <VideoField file={video} uploading={uploading} onChange={(f) => {
                 if (f && morePhotos.length > morePhotosRoom(true)) {
-                  toast({ variant: 'destructive', title: 'No room for a video', description: 'An item has up to 10 photos and videos. Remove a photo to add a video.' });
+                  toast({ variant: 'destructive', title: 'No room for a video', description: 'An outfit has up to 10 photos and videos. Remove a photo to add a video.' });
                   return;
                 }
                 setVideo(f);
@@ -346,7 +346,7 @@ export default function SellPage() {
                           onWrite={(text) => setFormValues((prev) => ({ ...prev, description: text }))}
                       />
                   </div>
-                  <Textarea id="description" placeholder="Describe your item, its condition, material, etc." className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
+                  <Textarea id="description" placeholder="Describe your outfit, its condition, material, etc." className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
                   <MentionSuggestions value={formValues.description} onChange={(description) => setFormValues((prev) => ({ ...prev, description }))} />
               </div>
 

@@ -73,9 +73,9 @@ export default function DashboardPage() {
         <Card className="border-primary/40 bg-primary/5">
           <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div>
-              <p className="text-lg font-bold">List your first item</p>
+              <p className="text-lg font-bold">List your first outfit</p>
             </div>
-            <Button size="icon" asChild><Link href="/sell" aria-label="Add item" title="Add item"><PackagePlus className="h-5 w-5" /></Link></Button>
+            <Button size="icon" asChild><Link href="/sell" aria-label="Add outfit" title="Add outfit"><PackagePlus className="h-5 w-5" /></Link></Button>
           </CardContent>
         </Card>
       )}

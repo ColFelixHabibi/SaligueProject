@@ -1,7 +1,7 @@
 import type { Product } from './types';
 
 /**
- * Where tapping a product goes. INDECIANA's own items always open INDECIANA's store page;
+ * Where tapping a product goes. INDECIANA's own outfits always open INDECIANA's store page;
  * everything else opens the regular product page.
  */
 export function productHref(product: Pick<Product, 'id' | 'official'>) {

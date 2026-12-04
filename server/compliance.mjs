@@ -175,18 +175,18 @@ export function processingRecord() {
       where: 'users, sessions (db.mjs)',
     },
     {
-      what: 'Shops and items',
+      what: 'Shops and outfits',
       why: 'To show what is for sale and let buyers find it',
-      data: 'Shop name, shop phone, item photos, prices, sizes, colours, description',
+      data: 'Shop name, shop phone, outfit photos, prices, sizes, colours, description',
       basis: 'Contract',
-      kept: 'Until the item or the shop is deleted',
-      who: 'Public — an item page is visible to anyone with the link',
+      kept: 'Until the outfit or the shop is deleted',
+      who: 'Public — an outfit page is visible to anyone with the link',
       where: 'products, users.shop',
     },
     {
       what: 'Orders and delivery',
       why: 'To take the order, deliver it and prove who received it',
-      data: 'Name, phone, delivery address, the items, the handover code, order status',
+      data: 'Name, phone, delivery address, the outfits, the handover code, order status',
       basis: 'Contract',
       kept: 'With the order until the account is deleted',
       who: 'The shop (its own order only) and the payment provider for online payment',
@@ -203,8 +203,8 @@ export function processingRecord() {
     },
     {
       what: 'Trying clothes on a shopper’s own photo',
-      why: 'To show how an item would look on the shopper before they buy',
-      data: 'The photo the shopper chooses, 33 body points and a clothing map worked out on the phone, the item’s cut-out, the look produced',
+      why: 'To show how an outfit would look on the shopper before they buy',
+      data: 'The photo the shopper chooses, 33 body points and a clothing map worked out on the phone, the outfit’s cut-out, the look produced',
       basis: 'Explicit consent, asked once per device, and required by the server on every request',
       kept: 'The photo never leaves the phone for the on-device look. A look made by the realistic engine is cached on Saligue’s server for 24 hours, then deleted',
       who: 'The AI engine only when the realistic engine is used; no look is ever published, sold or used to train anything',
@@ -239,11 +239,11 @@ export function processingRecord() {
     },
     {
       what: 'Moderation and notices',
-      why: 'To hide items that break the rules and to answer rights-holders',
+      why: 'To hide outfits that break the rules and to answer rights-holders',
       data: 'Reports, the decision taken, the notice and the claimant’s contact',
       basis: 'Legitimate interest, and legal obligations for illegal content',
       kept: 'With the account, so a decision can be explained later',
-      who: 'Admins; the person reported is told an item was hidden, not who reported it',
+      who: 'Admins; the person reported is told an outfit was hidden, not who reported it',
       where: 'reports, takedowns, admin_log',
     },
   ];
@@ -256,13 +256,13 @@ export function processingRecord() {
  */
 export function dpia() {
   return {
-    title: 'Wearing an item on your own photo (AI try-on)',
+    title: 'Wearing an outfit on your own photo (AI try-on)',
     version: 2,
     reviewedAt: controller().lastReview,
     owner: controller().dpoName || 'INDECIANA',
     scope: 'Every look made from a shopper’s photo: the on-device look in the Fitting Room, and the realistic look from an AI engine (Saligue AI Studio, fal.ai FASHN, or the free Leffa demo).',
     necessity:
-      'The purpose is one thing: the shopper sees how an item would look on their own body before paying, which is the question that stops most online clothes sales. Size charts answer it badly and shop photos answer it for someone else’s body. Nothing else is done with the photo: it is not published, not shown to the shop, not used to train a model, and not used for advertising. The default path never sends it off the phone at all.',
+      'The purpose is one thing: the shopper sees how an outfit would look on their own body before paying, which is the question that stops most online clothes sales. Size charts answer it badly and shop photos answer it for someone else’s body. Nothing else is done with the photo: it is not published, not shown to the shop, not used to train a model, and not used for advertising. The default path never sends it off the phone at all.',
     risks: [
       {
         risk: 'Somebody tries clothes on another person’s body, or on a child',
@@ -288,7 +288,7 @@ export function dpia() {
         residual: 'Low.',
       },
       {
-        risk: 'The engine draws something that is not the item — a look that sells clothes by deception',
+        risk: 'The engine draws something that is not the outfit — a look that sells clothes by deception',
         level: 'Medium',
         measures: [
           'The picture is re-examined before it is shown: if the garment is not really drawn, or other clothes changed by more than 4% of the body, the look is refused and retried once (src/lib/ai/composite.ts keepOnlyChanged)',
@@ -311,10 +311,10 @@ export function dpia() {
         level: 'Medium',
         measures: [
           'An uploaded photo is only used in that person’s own session; it is never posted, never shown to a shop and never attached to a listing',
-          'Reports hide an item at three weighted reports from two different people; notices hide it at once (reportsOn, POST /api/takedowns)',
+          'Reports hide an outfit at three weighted reports from two different people; notices hide it at once (reportsOn, POST /api/takedowns)',
           'A shop or account doing it can be suspended, which signs it out everywhere',
         ],
-        residual: 'Medium — the harm is fast, and hiding an item after the fact cannot undo it.',
+        residual: 'Medium — the harm is fast, and hiding an outfit after the fact cannot undo it.',
       },
       {
         risk: 'The model re-identifies the shopper from the data it keeps',

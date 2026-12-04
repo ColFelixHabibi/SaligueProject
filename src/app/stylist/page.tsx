@@ -208,7 +208,7 @@ export default function StylistPage() {
                   <p className="text-xs text-muted-foreground">
                     {advice.source === 'plain'
                       ? 'Chosen from Saligue’s catalogue, best match first.'
-                      : 'Every item is real, in stock, and priced by its own shop.'}
+                      : 'Every outfit is real, in stock, and priced by its own shop.'}
                   </p>
                   <Link href={`/mirror?items=${picks.map((p) => p.id).join(',')}`} className="ml-auto flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                     <Wand2 className="h-4 w-4" /> Try them on

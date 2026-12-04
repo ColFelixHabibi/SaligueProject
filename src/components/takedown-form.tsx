@@ -59,7 +59,7 @@ export function TakedownForm() {
       toast({
         variant: 'destructive',
         title: 'Missing details',
-        description: 'Please give your name, an email we can answer to, the link to the item, and a sentence or two about what is yours.',
+        description: 'Please give your name, an email we can answer to, the link to the outfit, and a sentence or two about what is yours.',
       });
       return;
     }
@@ -102,14 +102,14 @@ export function TakedownForm() {
         <CardContent className="space-y-3 text-sm leading-relaxed">
           {sent.hidden ? (
             <p>
-              <span className="font-semibold">{sent.item ?? 'The item'}</span> is hidden from shoppers while we
+              <span className="font-semibold">{sent.item ?? 'The outfit'}</span> is hidden from shoppers while we
               check your notice, and the shop has been told why. We read it within a few working days and write
               to you either way.
             </p>
           ) : (
             <p>
               We read every notice within a few working days. Nothing is hidden until we have, because this
-              notice did not name one of our items or was not confirmed as accurate and in good faith.
+              notice did not name one of our outfits or was not confirmed as accurate and in good faith.
             </p>
           )}
           <p className="text-muted-foreground">
@@ -160,12 +160,12 @@ export function TakedownForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="claimant-target">Link to the item, or its number</Label>
+            <Label htmlFor="claimant-target">Link to the outfit, or its number</Label>
             <Input
               id="claimant-target"
               value={target}
               onChange={(e) => setTarget(e.target.value)}
-              placeholder="https://<your site>/product?id=… or the item number"
+              placeholder="https://<your site>/product?id=… or the outfit number"
             />
           </div>
 
@@ -192,7 +192,7 @@ export function TakedownForm() {
               className="min-h-32"
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              placeholder="For example: the main photo on this item is a photo I took in my shop in June. It is the third picture. The shop has never had my agreement to use it."
+              placeholder="For example: the main photo on this outfit is a photo I took in my shop in June. It is the third picture. The shop has never had my agreement to use it."
             />
             <p className="text-xs text-muted-foreground">
               The more exact you are — which photo, which part of the design — the faster we can decide.
@@ -207,7 +207,7 @@ export function TakedownForm() {
                 className="mt-0.5"
               />
               <span>
-                I make this notice in good faith, believing the item breaks my rights — not to remove a
+                I make this notice in good faith, believing the outfit breaks my rights — not to remove a
                 competitor’s honest listing.
               </span>
             </label>
@@ -223,7 +223,7 @@ export function TakedownForm() {
               </span>
             </label>
             <p className="text-xs text-muted-foreground">
-              With both boxes ticked and one of our items named, the item is hidden at once while we check.
+              With both boxes ticked and one of our outfits named, the outfit is hidden at once while we check.
               Without them it is still read, but nothing is hidden first.
             </p>
           </div>

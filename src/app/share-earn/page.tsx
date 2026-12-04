@@ -38,9 +38,9 @@ export default function ShareEarnPage() {
       <div className="rounded-3xl bg-gradient-to-br from-primary to-secondary p-5 text-primary-foreground shadow-lg">
         <p className="flex items-center gap-2 text-sm font-semibold opacity-90"><Share2 className="h-5 w-5" /> {t('Share & earn')}</p>
         <p className="mt-1 text-2xl font-extrabold leading-tight">{t('Earn')} {pct} {t('of every sale from your links')}</p>
-        <p className="mt-1 text-sm opacity-90">{t('No followers needed. Share any item or look; when a friend buys it within')} {data.days} {t('days and it is delivered, Saligue pays you. The shop pays nothing extra.')}</p>
+        <p className="mt-1 text-sm opacity-90">{t('No followers needed. Share any outfit or look; when a friend buys it within')} {data.days} {t('days and it is delivered, Saligue pays you. The shop pays nothing extra.')}</p>
       </div>
-      <p className="text-xs text-muted-foreground">{t('Up to')} {formatPrice(data.cap)} {t('per item. Sales paid in cash or straight to the shop are checked by Saligue before they count.')}</p>
+      <p className="text-xs text-muted-foreground">{t('Up to')} {formatPrice(data.cap)} {t('per outfit. Sales paid in cash or straight to the shop are checked by Saligue before they count.')}</p>
       {!data.on && <p className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{t('Share & earn is paused for now. What you already earned is still paid.')}</p>}
       {/* What the links earn goes into the Wallet, where all money is withdrawn — no second number here. */}
       <div className="grid grid-cols-2 gap-2 text-center">
@@ -55,7 +55,7 @@ export default function ShareEarnPage() {
       <Card className="rounded-2xl">
         <CardHeader><CardTitle className="flex items-center gap-2 text-base"><ShoppingBag className="h-4 w-4" /> {t('Sales from your links')}</CardTitle></CardHeader>
         <CardContent className="divide-y">
-          {data.rewards.length === 0 && <p className="text-sm text-muted-foreground">{t('Nothing yet. Tap Share on an item or a look you love and send it to friends.')}</p>}
+          {data.rewards.length === 0 && <p className="text-sm text-muted-foreground">{t('Nothing yet. Tap Share on an outfit or a look you love and send it to friends.')}</p>}
           {data.rewards.map((r) => {
             const s = STATE[r.state];
             return (

@@ -30,7 +30,7 @@ export function PeopleResults({ query }: { query: string }) {
   if (tag) {
     return (
       <Link href={`/tag?t=${encodeURIComponent(tag)}`} className="flex w-fit items-center gap-2 rounded-full border bg-card px-3 py-2 text-sm font-semibold hover:bg-muted">
-        <Hash className="h-4 w-4 text-primary" /> {tag} · {t('items and lessons')}
+        <Hash className="h-4 w-4 text-primary" /> {tag} · {t('outfits and lessons')}
       </Link>
     );
   }

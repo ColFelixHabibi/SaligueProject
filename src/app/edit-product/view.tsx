@@ -185,7 +185,7 @@ export default function EditProductView({ id }: { id: string | null }) {
 
             toast({
                 title: 'Product Updated!',
-                description: 'Your item has been successfully updated.',
+                description: 'Your outfit has been successfully updated.',
             });
             
             router.push('/dashboard/products');
@@ -205,7 +205,7 @@ export default function EditProductView({ id }: { id: string | null }) {
       <div className="container mx-auto max-w-3xl py-8 px-4 md:py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="text-3xl font-bold tracking-tight">Edit Your Item</CardTitle>
+            <CardTitle className="text-3xl font-bold tracking-tight">Edit Your Outfit</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -216,7 +216,7 @@ export default function EditProductView({ id }: { id: string | null }) {
 
               <VideoField file={video} uploading={uploading} existing={product?.video ?? null} onChange={(f) => {
                 if (f && !product?.video && (morePhotos?.length ?? 0) > morePhotosRoom(true)) {
-                  toast({ variant: 'destructive', title: 'No room for a video', description: 'An item has up to 10 photos and videos. Remove a photo to add a video.' });
+                  toast({ variant: 'destructive', title: 'No room for a video', description: 'An outfit has up to 10 photos and videos. Remove a photo to add a video.' });
                   return;
                 }
                 setVideo(f);
@@ -254,7 +254,7 @@ export default function EditProductView({ id }: { id: string | null }) {
                           onWrite={(text) => setFormValues((prev) => ({ ...prev, description: text }))}
                       />
                   </div>
-                  <Textarea id="description" placeholder="Describe your item, its condition, material, etc." className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
+                  <Textarea id="description" placeholder="Describe your outfit, its condition, material, etc." className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
                   <MentionSuggestions value={formValues.description} onChange={(description) => setFormValues((prev) => ({ ...prev, description }))} />
               </div>
 

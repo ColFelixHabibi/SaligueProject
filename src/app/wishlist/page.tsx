@@ -38,10 +38,10 @@ export default function WishlistPage() {
       ) : (
         <div className="text-center py-16 border-2 border-dashed rounded-lg">
             <h2 className="text-2xl font-semibold text-muted-foreground">
-              {searchQuery ? 'No items match your search' : 'Your wishlist is empty'}
+              {searchQuery ? 'No outfits match your search' : 'Your wishlist is empty'}
             </h2>
             <p className="mt-2 text-muted-foreground">
-              {searchQuery ? 'Try a different search term.' : 'Start exploring and add items you love!'}
+              {searchQuery ? 'Try a different search term.' : 'Start exploring and add outfits you love!'}
             </p>
         </div>
       )}

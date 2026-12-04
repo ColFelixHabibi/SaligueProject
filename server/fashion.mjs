@@ -99,7 +99,7 @@ export async function checkPhoto(image, excludeId = null) {
   const memory = recall(embedding, excludeId);
   if (memory.refused >= 0.92) {
     isFashion = false;
-    looksLike = 'an item removed from Saligue before';
+    looksLike = 'an outfit removed from Saligue before';
   } else if (!isFashion && memory.allowed >= 0.9) {
     isFashion = true;
   }

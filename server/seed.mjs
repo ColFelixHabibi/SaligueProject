@@ -268,9 +268,9 @@ if (process.argv.includes('--sounds')) {
   // Adds a tune to every demo item that has none, without re-creating the items.
   const rows = db.prepare(`select id, name from products where sound is null and seller_email like '%${DEMO_DOMAIN}'`).all();
   transaction(() => rows.forEach((r) => saveSound(r.id, soundFor(r.name))));
-  console.log(`Added sounds to ${rows.length} demo items.`);
+  console.log(`Added sounds to ${rows.length} demo outfits.`);
 } else if (process.argv.includes('--remove')) {
-  console.log(`Removed ${remove()} demo shops and their items.`);
+  console.log(`Removed ${remove()} demo shops and their outfits.`);
 } else {
   remove();
   let count = 0;
@@ -290,7 +290,7 @@ if (process.argv.includes('--sounds')) {
             description, size, color, brand, condition, contact, shop, official, like_count, sound, created_at)
           values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, 'New', ?, ?, ?, ?, ?, ?)`).run(
           id, item.name, item.price, storeImage(item.image), storeImage(item.image), item.category, DEMO_TYPES[item.name], shop.name, sellerId, email,
-          `${item.name} by ${item.brand}. Demo item for trying Saligue.`, item.size ?? null, item.color, item.brand,
+          `${item.name} by ${item.brand}. Demo outfit for trying Saligue.`, item.size ?? null, item.color, item.brand,
           shop.shop.whatsapp, json(shop.shop), shop.official ? 1 : 0, Math.floor(Math.random() * 40),
           sound ? json({ name: sound[0], duration: sound[1].duration }) : null, created
         );
@@ -301,5 +301,5 @@ if (process.argv.includes('--sounds')) {
       });
     }
   });
-  console.log(`Added ${count} demo items from ${SHOPS.length} shops. Remove them with: node server/seed.mjs --remove`);
+  console.log(`Added ${count} demo outfits from ${SHOPS.length} shops. Remove them with: node server/seed.mjs --remove`);
 }

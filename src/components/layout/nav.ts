@@ -11,7 +11,7 @@ export const SHOPPER_NAV = [
 ] as const;
 
 // The same five for everyone: Me is the one door to the account and every Center in it (My Saligue, Seller Center,
-// Admin Center), so the menu never offers two doors to the same place. Sell is always "add an item".
+// Admin Center), so the menu never offers two doors to the same place. Sell is always "add an outfit".
 export const SELLER_NAV = SHOPPER_NAV;
 
 // Visitors who haven't logged in: browsing and trying on only. Selling, messages and the account come after logging in.

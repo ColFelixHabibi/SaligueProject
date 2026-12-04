@@ -14,8 +14,8 @@ export default function MySaved() {
       <div className="rounded-2xl border-2 border-dashed bg-background py-16 text-center">
         <Bookmark className="mx-auto mb-3 h-10 w-10 text-primary" />
         <p className="font-semibold">Nothing saved yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">Tap the bookmark on any item to keep it here.</p>
-        <Button className="mt-4" asChild><Link href="/search">Explore items</Link></Button>
+        <p className="mt-1 text-sm text-muted-foreground">Tap the bookmark on any outfit to keep it here.</p>
+        <Button className="mt-4" asChild><Link href="/search">Explore outfits</Link></Button>
       </div>
     );
   }

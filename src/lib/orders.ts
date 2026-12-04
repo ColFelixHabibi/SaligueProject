@@ -21,7 +21,7 @@ export const PAYMENT_METHODS: { value: PaymentMethod; label: string; description
   { value: 'bank_transfer', label: 'Bank transfer', description: "Transfer to the shop's bank account (Ecobank or any bank, local or international), then add the reference.", form: 'bank' },
   // Shops that have not added a MoMo or Airtel number keep the plain Mobile Money they had before.
   { value: 'mobile_money', label: 'Mobile Money to the shop', description: "Send the money to the shop's own number after ordering, with the order number as the reason.", form: 'money' },
-  { value: 'cash_on_delivery', label: 'Cash on delivery', description: 'Pay when the item reaches you.' },
+  { value: 'cash_on_delivery', label: 'Cash on delivery', description: 'Pay when the outfit reaches you.' },
   { value: 'pickup', label: 'Pick up at the shop', description: 'Collect and pay at the shop address.' },
 ];
 

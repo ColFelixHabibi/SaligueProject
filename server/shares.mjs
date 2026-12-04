@@ -74,7 +74,7 @@ export function sharesOf(userId) {
     sales: rows.filter((r) => r.state !== 'void').length,
     rewards: rows.slice(0, 100).map((r) => {
       const item = (parse(r.items) ?? []).find((i) => i.productId === r.product_id);
-      return { id: r.id, productId: r.product_id, name: item?.name ?? 'Item', image: item?.image ?? null, sale: r.sale, amount: r.amount, state: r.payout_id ? 'paid' : r.state, createdAt: r.created_at };
+      return { id: r.id, productId: r.product_id, name: item?.name ?? 'Outfit', image: item?.image ?? null, sale: r.sale, amount: r.amount, state: r.payout_id ? 'paid' : r.state, createdAt: r.created_at };
     }),
   };
 }
@@ -83,7 +83,7 @@ export function sharesOf(userId) {
 export function sharesToReview() {
   return db.prepare(`select r.*, o.buyer_id, o.seller_id, o.payment_method, o.received_by, o.created_at as ordered_at, o.items from share_rewards r join orders o on o.id = r.order_id
     where r.payout_id is null and ${STATE} = 'review' order by r.created_at limit 100`).all()
-    .map((r) => ({ id: r.id, orderId: r.order_id, sharerId: r.sharer_id, buyerId: r.buyer_id, sellerId: r.seller_id, item: (parse(r.items) ?? []).find((i) => i.productId === r.product_id)?.name ?? 'Item', sale: r.sale, amount: r.amount, paymentMethod: r.payment_method, receivedBy: r.received_by, orderedAt: r.ordered_at }));
+    .map((r) => ({ id: r.id, orderId: r.order_id, sharerId: r.sharer_id, buyerId: r.buyer_id, sellerId: r.seller_id, item: (parse(r.items) ?? []).find((i) => i.productId === r.product_id)?.name ?? 'Outfit', sale: r.sale, amount: r.amount, paymentMethod: r.payment_method, receivedBy: r.received_by, orderedAt: r.ordered_at }));
 }
 
 /** An admin approves or rejects a reward that is waiting for review. Returns false if it isn't waiting. */

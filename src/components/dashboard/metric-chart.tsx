@@ -13,8 +13,8 @@ export type Metric = 'revenue' | 'orders' | 'views' | 'conversion';
 export const METRICS: { key: Metric; label: string; color: string; text: string; help: string; format: (n: number) => string }[] = [
   { key: 'revenue', label: 'Total sales', color: 'hsl(var(--primary))', text: 'text-primary-foreground', help: 'Money from orders that were not cancelled.', format: (n) => `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}` },
   { key: 'orders', label: 'Orders', color: 'hsl(var(--foreground))', text: 'text-background', help: 'Orders placed with your shop (cancelled ones excluded).', format: (n) => n.toLocaleString() },
-  { key: 'views', label: 'Item views', color: 'hsl(var(--secondary))', text: 'text-secondary-foreground', help: 'How many times shoppers opened your items (once per shopper per day).', format: (n) => n.toLocaleString() },
-  { key: 'conversion', label: 'Conversion', color: 'hsl(331 60% 30%)', text: 'text-white', help: 'Orders per 100 item views.', format: (n) => `${n.toFixed(1)}%` },
+  { key: 'views', label: 'Outfit views', color: 'hsl(var(--secondary))', text: 'text-secondary-foreground', help: 'How many times shoppers opened your outfits (once per shopper per day).', format: (n) => n.toLocaleString() },
+  { key: 'conversion', label: 'Conversion', color: 'hsl(331 60% 30%)', text: 'text-white', help: 'Orders per 100 outfit views.', format: (n) => `${n.toFixed(1)}%` },
 ];
 
 /** Search Console-style tiles: tap one to show or hide its line on the chart. */

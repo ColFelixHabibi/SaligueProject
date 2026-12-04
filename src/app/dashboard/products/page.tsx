@@ -156,7 +156,7 @@ function ProductsTable() {
         </div>
         <div className="flex gap-2">
           <Button size="icon" variant="outline" onClick={exportCsv} disabled={!shown.length} aria-label="Export" title="Export"><Download className="h-4 w-4" /></Button>
-          <Button size="icon" asChild><Link href="/sell" aria-label="Add item" title="Add item"><PackagePlus className="h-4 w-4" /></Link></Button>
+          <Button size="icon" asChild><Link href="/sell" aria-label="Add outfit" title="Add outfit"><PackagePlus className="h-4 w-4" /></Link></Button>
         </div>
       </div>
 
@@ -172,7 +172,7 @@ function ProductsTable() {
           </div>
           <div className="relative ml-auto w-full sm:w-64">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search your items" className="h-9 pl-8" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search your outfits" className="h-9 pl-8" />
           </div>
         </div>
 
@@ -190,15 +190,15 @@ function ProductsTable() {
         <CardContent className="overflow-x-auto p-0">
           {shown.length === 0 ? (
             <div className="py-16 text-center text-muted-foreground">
-              <p className="font-semibold text-foreground">{products.length ? 'No items here' : 'You have no items yet'}</p>
-              {!products.length && <Button className="mt-4" asChild><Link href="/sell"><PackagePlus className="mr-2 h-4 w-4" /> List your first item</Link></Button>}
+              <p className="font-semibold text-foreground">{products.length ? 'No outfits here' : 'You have no outfits yet'}</p>
+              {!products.length && <Button className="mt-4" asChild><Link href="/sell"><PackagePlus className="mr-2 h-4 w-4" /> List your first outfit</Link></Button>}
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-10"><Checkbox checked={allChecked} onCheckedChange={toggleAll} aria-label="Select all" /></TableHead>
-                  <TableHead>Item</TableHead>
+                  <TableHead>Outfit</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Price</TableHead>
                   <TableHead>Stock</TableHead>
@@ -287,8 +287,8 @@ function ProductsTable() {
       <AlertDialog open={!!confirmDelete} onOpenChange={(open) => !open && setConfirmDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {confirmDelete?.length === 1 ? 'this item' : `${confirmDelete?.length} items`}?</AlertDialogTitle>
-            <AlertDialogDescription>This cannot be undone. Orders that already include it stay as they are. To hide an item for now, archive it instead.</AlertDialogDescription>
+            <AlertDialogTitle>Delete {confirmDelete?.length === 1 ? 'this outfit' : `${confirmDelete?.length} items`}?</AlertDialogTitle>
+            <AlertDialogDescription>This cannot be undone. Orders that already include it stay as they are. To hide an outfit for now, archive it instead.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-row justify-end gap-3 space-x-0">
             <AlertDialogCancel className="mt-0 h-12 w-12 rounded-full p-0" aria-label="Cancel" title="Cancel"><X className="h-5 w-5" /></AlertDialogCancel>

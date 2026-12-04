@@ -68,7 +68,7 @@ export function MorePhotosField({ photos, onChange, hasVideo, busy }: {
     const picked = [...files].filter((f) => !f.type || f.type.startsWith('image/'));
     const taken = picked.slice(0, Math.max(0, left));
     if (picked.length > taken.length) {
-      toast({ title: `${taken.length ? `Only ${taken.length} added` : 'No more photos fit'}`, description: `An item has up to ${ITEM_MEDIA_MAX} photos and videos: ${ITEM_MEDIA_MAX} photos, or ${ITEM_MEDIA_MAX - 1} and a video.` });
+      toast({ title: `${taken.length ? `Only ${taken.length} added` : 'No more photos fit'}`, description: `An outfit has up to ${ITEM_MEDIA_MAX} photos and videos: ${ITEM_MEDIA_MAX} photos, or ${ITEM_MEDIA_MAX - 1} and a video.` });
     }
     if (!taken.length) return;
     setPreparing(true);

@@ -20,7 +20,7 @@ type Learning = {
 };
 
 const ENGINE: Record<string, string> = { own: 'Our own Studio', fashn: 'FASHN (paid)', free: 'Free public models' };
-const PURPOSE: Record<string, string> = { write: 'Writing an item', look: 'Describing a look', style: 'Dressing a shopper', other: 'Other' };
+const PURPOSE: Record<string, string> = { write: 'Writing an outfit', look: 'Describing a look', style: 'Dressing a shopper', other: 'Other' };
 // The same minimum the chain itself needs before a kept-rate is allowed to move it (server/ai-learn.mjs).
 const ENOUGH = 8;
 
@@ -92,7 +92,7 @@ export function AiLearningAdmin() {
               </div>
               <p className="text-xs text-muted-foreground">
                 {answered === 0
-                  ? 'No draft has been answered yet — a seller teaches it by saving an item with a description.'
+                  ? 'No draft has been answered yet — a seller teaches it by saving an outfit with a description.'
                   : `${keptRate}% of the answered drafts were worth keeping. Kept ones are shown to the AI as examples; a rewritten one is never used as a model of good writing.`}
               </p>
             </>

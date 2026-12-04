@@ -152,7 +152,7 @@ function SearchContent() {
   }, [isInitialized]);
 
   const handlePhoto = async (file: File) => {
-    setBusy('Reading item photo…');
+    setBusy('Reading outfit photo…');
     try {
       const cutout = trimTransparent(await removeBackground(await fileToImage(file), 'item', setBusy));
       setQueryPhoto(cutout.toDataURL('image/png'));
@@ -206,7 +206,7 @@ function SearchContent() {
 
   return (
     <div className="container mx-auto space-y-4 px-4 pb-6 pt-2 md:space-y-6 md:py-8">
-      <PageIntro icon={Compass} title="Explore" subtitle="Every item on Saligue. Search, filter and compare." />
+      <PageIntro icon={Compass} title="Explore" subtitle="Every outfit on Saligue. Search, filter and compare." />
       <div className="sticky top-[calc(4rem+var(--sat))] z-30 -mx-4 bg-background/95 px-4 py-2 backdrop-blur md:static md:mx-0 md:bg-transparent md:p-0">
           <form
             onSubmit={(e) => {
@@ -222,7 +222,7 @@ function SearchContent() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onFocus={warmUpSearch}
-                placeholder="Search items, brands, colours…"
+                placeholder="Search outfits, brands, colours…"
                 className="h-11 rounded-full bg-muted pl-10 text-base"
                 enterKeyHint="search"
               />
@@ -276,7 +276,7 @@ function SearchContent() {
             </p>
             {queryPhoto && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={queryPhoto} alt="Item you searched with" className="h-9 w-9 rounded border bg-muted object-contain" />
+              <img src={queryPhoto} alt="Outfit you searched with" className="h-9 w-9 rounded border bg-muted object-contain" />
             )}
             {(results || queryPhoto) && (
               <Button type="button" variant="ghost" size="sm" onClick={clearSearch}><X className="mr-1 h-4 w-4" /> Clear search</Button>
@@ -306,7 +306,7 @@ function SearchContent() {
             </div>
           ) : (
             <div className="rounded-2xl border-2 border-dashed py-16 text-center text-muted-foreground">
-              <p className="font-semibold text-foreground">No items match</p>
+              <p className="font-semibold text-foreground">No outfits match</p>
               <p className="mt-1 text-sm">Try fewer filters or other words.</p>
               {filterCount > 0 && <Button variant="outline" className="mt-4" onClick={() => setFilters(NO_FILTERS)}>Clear filters</Button>}
             </div>

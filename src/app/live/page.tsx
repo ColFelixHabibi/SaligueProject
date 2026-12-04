@@ -65,7 +65,7 @@ export default function LivesPage() {
   const { user, role, isAuthLoading } = useAuth();
   return (
     <div className="container mx-auto space-y-6 px-3 py-4 min-[360px]:px-4 md:py-8">
-      <PageIntro icon={Radio} title="Live" subtitle="Shops showing their items on camera right now.">
+      <PageIntro icon={Radio} title="Live" subtitle="Shops showing their outfits on camera right now.">
         {role === 'seller' && <Button asChild><Link href="/live/studio"><Radio className="mr-2 h-4 w-4" /> Go live</Link></Button>}
       </PageIntro>
       {role === 'seller' && (
@@ -77,7 +77,7 @@ export default function LivesPage() {
           <Store className="h-8 w-8 shrink-0 text-primary" />
           <div className="min-w-0 flex-1">
             <p className="font-semibold">Want to go live?</p>
-            <p className="text-muted-foreground">{user ? 'Open the studio to show your items on camera.' : 'Create a free account to show your items on camera.'}</p>
+            <p className="text-muted-foreground">{user ? 'Open the studio to show your outfits on camera.' : 'Create a free account to show your outfits on camera.'}</p>
           </div>
           <Button size="sm" asChild><Link href="/sell">{user ? 'Go live' : 'Create an account'}</Link></Button>
         </div>
@@ -101,7 +101,7 @@ export default function LivesPage() {
               <Eye className="h-8 w-8 shrink-0 text-primary" />
               <div>
                 <p className="font-semibold text-foreground">No one is live right now</p>
-                <p>{role === 'seller' ? 'Be the first: show your items on camera.' : 'Follow shops to add them to your Network: you get a notification when they go live.'}</p>
+                <p>{role === 'seller' ? 'Be the first: show your outfits on camera.' : 'Follow shops to add them to your Network: you get a notification when they go live.'}</p>
               </div>
             </div>
           )}

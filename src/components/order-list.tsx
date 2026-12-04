@@ -50,7 +50,7 @@ function OrderCard({ order, as }: { order: Order; as: 'buyer' | 'seller' }) {
   const canReport = ['confirmed', 'shipped', 'delivered'].includes(order.status) && !order.problem && !order.settled
     && (order.status !== 'delivered' || Date.now() - new Date(order.receivedAt ?? order.createdAt ?? 0).getTime() < (order.receivedBy === 'code' ? 2 : 14) * 86_400_000);
   const reportProblem = async () => {
-    const text = await ask({ title: 'What went wrong?', description: 'Saligue holds the shop’s payment for this order and looks at it with you and the shop.', input: { label: 'Wrong item, damaged, never arrived…' }, confirm: 'Report' });
+    const text = await ask({ title: 'What went wrong?', description: 'Saligue holds the shop’s payment for this order and looks at it with you and the shop.', input: { label: 'Wrong outfit, damaged, never arrived…' }, confirm: 'Report' });
     if (typeof text !== 'string') return;
     setSaving(true);
     try {
@@ -131,7 +131,7 @@ function OrderCard({ order, as }: { order: Order; as: 'buyer' | 'seller' }) {
             )}
             {order.paymentMethod === 'online' && order.paymentStatus === 'unpaid' && order.status !== 'cancelled' && (
               <div className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
-                <p>Your items are reserved for 24 hours. Pay now to send the order to the shop.</p>
+                <p>Your outfits are reserved for 24 hours. Pay now to send the order to the shop.</p>
                 <Button size="lg" className="w-full" disabled={saving} onClick={() => payOnline([order.id]).catch((e) => toast({ variant: 'destructive', title: 'Payment page did not open', description: friendlyError(e) }))}>
                   Pay {formatPrice(order.total)} now
                 </Button>

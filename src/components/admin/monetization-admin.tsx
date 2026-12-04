@@ -72,7 +72,7 @@ export function MonetizationAdmin() {
                 <img src={mediaUrl(a.product.image)} alt="" className="h-14 w-14 rounded-lg bg-muted object-contain p-1" />
               )}
               <div className="min-w-0 flex-1 text-sm">
-                <p className="font-semibold">{a.product?.name ?? 'Item removed'} · {a.shop}</p>
+                <p className="font-semibold">{a.product?.name ?? 'Outfit removed'} · {a.shop}</p>
                 <p className="text-muted-foreground">{formatPrice(a.budget)} · {a.days} days · ref <b className="select-all text-foreground">{a.reference}</b></p>
                 {a.status === 'pending_payment' && <p className="text-muted-foreground">Expect <b className="text-foreground">{formatPrice(a.toPay)}</b> by Mobile Money{a.creditUsed ? ` (${formatPrice(a.creditUsed)} paid from their ad balance)` : ''}</p>}
                 {a.headline && <p className="italic">“{a.headline}”</p>}

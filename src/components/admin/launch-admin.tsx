@@ -31,7 +31,7 @@ function Funnel({ steps }: { steps: Step[] }) {
       <CardContent className="space-y-3">
         {steps.map((s, i) => {
           const Icon = STEP_ICON[s.key as keyof typeof STEP_ICON] ?? Circle;
-          const tip = `${s.label}: ${s.value.toLocaleString()} ${s.value === 1 ? 'person' : 'people'} · ${pct(s.ofTop)} of those who saw an item${i ? ` · ${pct(s.ofPrevious)} of the step before` : ''}`;
+          const tip = `${s.label}: ${s.value.toLocaleString()} ${s.value === 1 ? 'person' : 'people'} · ${pct(s.ofTop)} of those who saw an outfit${i ? ` · ${pct(s.ofPrevious)} of the step before` : ''}`;
           return (
             <div key={s.key} className="group rounded-lg p-1 -m-1 hover:bg-muted/60" title={tip}>
               <div className="flex items-baseline justify-between gap-3 text-sm">

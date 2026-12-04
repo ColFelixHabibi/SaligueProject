@@ -117,7 +117,7 @@ export function DropsPanel({ drops, busy, onClose, bare }: { drops: LiveDrop[]; 
       ))}
     </div>
   ) : (
-    <p className="text-sm text-muted-foreground">No drops yet. Hold an item up with <b>Drop it</b> in your items, and it appears on everyone&apos;s screen to claim.</p>
+    <p className="text-sm text-muted-foreground">No drops yet. Hold an outfit up with <b>Drop it</b> in your items, and it appears on everyone&apos;s screen to claim.</p>
   );
   if (bare) return list;
   return (

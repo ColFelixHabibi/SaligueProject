@@ -12,12 +12,12 @@ export default function TakedownPage() {
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">Report content that is yours</h1>
       <p className="mt-1 text-sm text-muted-foreground">Notice and takedown · Last updated 4 November 2026</p>
       <p className="mt-6 leading-relaxed">
-        If an item on Saligue uses a photo you took, a design you made, your brand, or a photo of you, tell us
-        here. Name the item and confirm the notice is accurate and in good faith, and that item is hidden from
+        If an outfit on Saligue uses a photo you took, a design you made, your brand, or a photo of you, tell us
+        here. Name the outfit and confirm the notice is accurate and in good faith, and that outfit is hidden from
         shoppers at once while INDECIANA checks it — you get an email with a reference, and the shop is told why.
       </p>
       <p className="mt-3 leading-relaxed text-foreground/85">
-        You do not need a Saligue account. Send one notice per item. We decide within a few working days, and we
+        You do not need a Saligue account. Send one notice per outfit. We decide within a few working days, and we
         write to you either way.
       </p>
 

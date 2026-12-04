@@ -71,7 +71,7 @@ export default function AnalyticsPage() {
               );
             })}
             <div className="grid grid-cols-2 gap-2 pt-2 text-center">
-              <div className="rounded-xl bg-muted p-3"><p className="text-xl font-bold">{stats.activeCount}</p><p className="text-xs text-muted-foreground">Items on sale</p></div>
+              <div className="rounded-xl bg-muted p-3"><p className="text-xl font-bold">{stats.activeCount}</p><p className="text-xs text-muted-foreground">Outfits on sale</p></div>
               <div className="rounded-xl bg-muted p-3"><p className="text-xl font-bold">{stats.totals.units}</p><p className="text-xs text-muted-foreground">Pieces sold</p></div>
             </div>
           </CardContent>
@@ -80,20 +80,20 @@ export default function AnalyticsPage() {
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
-              <CardTitle>Item performance</CardTitle>
+              <CardTitle>Outfit performance</CardTitle>
             </div>
             <Button size="icon" variant="outline" disabled={!rows.length} onClick={() => downloadCsv('saligue-item-performance.csv', [
-              ['Item', 'Views', 'Sold', 'Revenue', 'Conversion %'],
+              ['Outfit', 'Views', 'Sold', 'Revenue', 'Conversion %'],
               ...rows.map((r) => [r.p.name, r.views, r.units, r.revenue, r.conversion.toFixed(1)]),
             ])} aria-label="Export" title="Export"><Download className="h-4 w-4" /></Button>
           </CardHeader>
           <CardContent className="overflow-x-auto">
             {rows.length === 0 ? (
-              <p className="py-10 text-center text-sm text-muted-foreground">No items yet.</p>
+              <p className="py-10 text-center text-sm text-muted-foreground">No outfits yet.</p>
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow><TableHead>Item</TableHead><TableHead className="text-right">Views</TableHead><TableHead className="text-right">Sold</TableHead><TableHead className="text-right">Revenue</TableHead><TableHead className="text-right">Conversion</TableHead></TableRow>
+                  <TableRow><TableHead>Outfit</TableHead><TableHead className="text-right">Views</TableHead><TableHead className="text-right">Sold</TableHead><TableHead className="text-right">Revenue</TableHead><TableHead className="text-right">Conversion</TableHead></TableRow>
                 </TableHeader>
                 <TableBody>
                   {rows.slice(0, 25).map((r) => (

@@ -182,7 +182,7 @@ export default function AdsPage() {
             <Megaphone className="mx-auto h-10 w-10 text-primary" />
             <p className="font-semibold">No ads yet</p>
             <p className="text-sm text-muted-foreground">From {settings ? formatPrice(settings.minBudget) : '$5'}. You pay {settings ? formatPrice(settings.cpm) : '$2'} per 1,000 views.</p>
-            {!mine.length && <p className="text-sm"><Link href="/sell" className="text-primary underline">Add an item</Link> to advertise it.</p>}
+            {!mine.length && <p className="text-sm"><Link href="/sell" className="text-primary underline">Add an outfit</Link> to advertise it.</p>}
           </CardContent>
         </Card>
       ) : (
@@ -196,7 +196,7 @@ export default function AdsPage() {
                 )}
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate font-semibold">{c.product?.name ?? 'Item removed'}</p>
+                    <p className="truncate font-semibold">{c.product?.name ?? 'Outfit removed'}</p>
                     <Badge variant="outline" className={STATUS[c.status].tone}>{STATUS[c.status].label}</Badge>
                     {c.placements.includes('learn') && <Badge variant="outline" className="border-amber-500 text-amber-600"><GraduationCap className="mr-1 h-3 w-3" /> Learning</Badge>}
                   </div>
@@ -231,7 +231,7 @@ export default function AdsPage() {
           <SheetHeader><SheetTitle>New ad</SheetTitle></SheetHeader>
           <form onSubmit={create} className="mt-6 space-y-6">
             <div className="space-y-2">
-              <Label className="font-semibold">Item</Label>
+              <Label className="font-semibold">Outfit</Label>
               <div className="grid grid-cols-3 gap-2">
                 {mine.map((p) => (
                   <button key={p.id} type="button" onClick={() => setForm({ ...form, productId: p.id })}

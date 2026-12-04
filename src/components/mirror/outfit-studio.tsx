@@ -132,7 +132,7 @@ export function OutfitStudio({ products, person, landmarks, personUrl, photoUrl,
     setDressing(true);
     // Only shoes, hats, glasses, bags and accessories are placed on the device. Clothes are never painted onto
     // the photo: only the realistic AI draws them, so they look worn instead of pasted on top.
-    // Photos of someone wearing the item can't be cut out cleanly, so those items aren't placed on the device.
+    // Photos of someone wearing the item can't be cut out cleanly, so those outfits aren't placed on the device.
     const placeable = outfit.filter((p) => !REALISTIC_CATEGORIES.includes(outfitSlot(p)) && p.photoType !== 'worn');
     if (!placeable.length) {
       setLookUrl(null);
@@ -245,7 +245,7 @@ export function OutfitStudio({ products, person, landmarks, personUrl, photoUrl,
     if (left.length) toast({ title: 'Your photo shows part of you', description: `For ${left.map(categoryLabel).join(' and ').toLowerCase()}, add a photo from head to feet.` });
     const picks = slots.flatMap((c) => rankForSlot(products, outfit, c, 1));
     if (!picks.length) {
-      toast({ title: 'Nothing to add', description: 'There are no matching items in stock for the missing pieces yet.' });
+      toast({ title: 'Nothing to add', description: 'There are no matching outfits in stock for the missing pieces yet.' });
       return;
     }
     picks.forEach((p) => wear(p));
@@ -410,7 +410,7 @@ export function OutfitStudio({ products, person, landmarks, personUrl, photoUrl,
             )}
             {studio && person && redrawable.length > 0 && (
               <p className="text-center text-[11px] text-muted-foreground">
-                About 20 s per item
+                About 20 s per outfit
               </p>
             )}
           </div>

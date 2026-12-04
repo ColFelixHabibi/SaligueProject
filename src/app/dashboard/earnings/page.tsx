@@ -86,7 +86,7 @@ export default function EarningsPage() {
         <Card className="rounded-2xl">
           <CardHeader><CardTitle className="text-base">This month</CardTitle></CardHeader>
           <CardContent className="grid grid-cols-3 gap-3 text-center">
-            {[['Views', data.thisMonth.mine.views], ['Items sold', data.thisMonth.mine.sales], ['New clients', data.thisMonth.mine.followers]].map(([k, v]) => (
+            {[['Views', data.thisMonth.mine.views], ['Outfits sold', data.thisMonth.mine.sales], ['New clients', data.thisMonth.mine.followers]].map(([k, v]) => (
               <div key={k as string} className="rounded-xl bg-muted p-3"><p className="text-xl font-bold">{(v as number).toLocaleString()}</p><p className="text-xs text-muted-foreground">{k as string}</p></div>
             ))}
             {/* How the amount is calculated, with this shop's own numbers. */}

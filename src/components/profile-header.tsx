@@ -53,7 +53,7 @@ export function ProfileHeader({ profile, avatar, onStat, statHref, children }: {
   const t = useT();
   const hideLikes = useHideLikes();
   const stats: { kind: StatKind; label: string; value: number }[] = [
-    ...(profile.isShop ? [{ kind: 'items' as const, label: 'Items', value: profile.items }] : []),
+    ...(profile.isShop ? [{ kind: 'items' as const, label: 'Outfits', value: profile.items }] : []),
     { kind: 'clients', label: 'Clients', value: profile.clients },
     { kind: 'following', label: 'Network', value: profile.following },
     // "Hide like counts" hides them on other people's profiles; your own always shows.

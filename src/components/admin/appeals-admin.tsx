@@ -40,7 +40,7 @@ export function AppealsAdmin() {
           <div key={a.id} className="space-y-2 rounded-xl border p-3 text-sm">
             <p className="font-semibold">
               <Link href={a.kind === 'product' ? `/product?id=${a.targetId}` : `/learn?lesson=${a.targetId}`} className="hover:underline">{a.title}</Link>
-              <span className="ml-2 font-normal text-muted-foreground">{a.kind === 'product' ? 'Item' : 'Lesson'} · reported: {a.reasons.map((r) => `${r.reason.replace('_', ' ')} ×${r.n}`).join(', ')}</span>
+              <span className="ml-2 font-normal text-muted-foreground">{a.kind === 'product' ? 'Outfit' : 'Lesson'} · reported: {a.reasons.map((r) => `${r.reason.replace('_', ' ')} ×${r.n}`).join(', ')}</span>
             </p>
             <p className="rounded-lg bg-muted p-2">“{a.text}”</p>
             <Input placeholder="Note to the owner (optional)" value={notes[a.id] ?? ''} onChange={(e) => setNotes({ ...notes, [a.id]: e.target.value })} />

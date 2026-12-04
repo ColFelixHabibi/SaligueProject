@@ -141,7 +141,7 @@ export function RulesAdmin() {
         <p className="text-sm font-semibold">Creator monetization: who can join</p>
         <div className="grid gap-3 sm:grid-cols-3">
           {field('followers', 'Clients needed')}
-          {field('views90', 'Item views in 90 days')}
+          {field('views90', 'Outfit views in 90 days')}
           {field('accountDays', 'Days since joining')}
         </div>
         <p className="text-sm font-semibold">Saligue’s fee on each sale</p>
@@ -153,7 +153,7 @@ export function RulesAdmin() {
         <div className="grid gap-3 sm:grid-cols-2">
           {field('shareRate', 'Share & earn reward (%)', 'Up to 20%. Saligue pays it to whoever shared the link, on delivered sales')}
           {field('shareDays', 'Share link counts for (days)', 'A purchase within these days of opening the link earns the sharer')}
-          {field('shareCap', 'Largest reward per item ($)', 'Limits what a faked sale could earn. Sales not paid online also wait for your approval (Money)')}
+          {field('shareCap', 'Largest reward per outfit ($)', 'Limits what a faked sale could earn. Sales not paid online also wait for your approval (Money)')}
         </div>
         <p className="text-sm font-semibold">Ads and creators’ share</p>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -289,7 +289,7 @@ export function AccountsAdmin() {
       action === 'request'
         ? await ask({ title: `Ask to close ${a.name} for good?`, description: 'They are told today and have 14 days to ask for a review. After that, another admin (or the main admin) must confirm it.', confirm: 'Ask to close', destructive: true, input: { label: 'Reason (shown to them)', value: a.suspendReason ?? 'Breaking the Terms of Service' } })
         : action === 'confirm'
-          ? await ask({ title: `Delete ${a.name} permanently?`, description: 'The account is deleted with all its data: shop, items, lessons, lives, chats, comments, files. Only orders and money records stay, without their name or address. This cannot be undone.', confirm: 'Delete permanently', destructive: true })
+          ? await ask({ title: `Delete ${a.name} permanently?`, description: 'The account is deleted with all its data: shop, outfits, lessons, lives, chats, comments, files. Only orders and money records stay, without their name or address. This cannot be undone.', confirm: 'Delete permanently', destructive: true })
           : await ask({ title: `Keep ${a.name}?`, description: 'The closure is cancelled. The account stays suspended until you restore it.', confirm: 'Cancel closure' });
     if (answer === null) return;
     await act(() => api(`/admin/users/${a.id}/closure`, { body: { action, reason: typeof answer === 'string' ? answer : undefined } }),
@@ -301,7 +301,7 @@ export function AccountsAdmin() {
   const deleteNow = async (a: Account) => {
     const typed = await ask({
       title: `Delete ${a.name} now?`,
-      description: `The account is deleted at once with all its data: ${a.items} item${a.items === 1 ? '' : 's'} with their photos and videos, its shop, lessons, lives, chats and comments. Orders and money records stay, without its name or address. This cannot be undone. Type DELETE to confirm.`,
+      description: `The account is deleted at once with all its data: ${a.items} outfit${a.items === 1 ? '' : 's'} with their photos and videos, its shop, lessons, lives, chats and comments. Orders and money records stay, without its name or address. This cannot be undone. Type DELETE to confirm.`,
       confirm: 'Delete now',
       destructive: true,
       input: { label: 'Type DELETE', value: '' },

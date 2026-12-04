@@ -12,7 +12,7 @@ const SECTIONS = [
     points: [
       'What you like, save, put in your bag, buy and comment on.',
       'What you open, watch for a few seconds, watch to the end, try on, share or ask the shop about.',
-      'What you swipe past quickly, and “Show less like this”, which hides that item and lowers similar ones.',
+      'What you swipe past quickly, and “Show less like this”, which hides that outfit and lowers similar ones.',
       'What you search for counts straight away, from your first search.',
       'Older signals fade: something from three weeks ago counts about half as much.',
     ],
@@ -22,10 +22,10 @@ const SECTIONS = [
     title: 'How it picks',
     points: [
       'Shoppers who liked what you like also liked…: learned from everyone’s choices together, updated every few minutes.',
-      'Items that look like the ones you like (colour, cut, style), so new items with no history can still reach you.',
+      'Outfits that look like the ones you like (colour, cut, style), so new outfits with no history can still reach you.',
       'What is trending and new on Saligue, with a little variety each day and never more than two of the same kind in a row.',
-      'Items you already bought, and items that are sold out, are left out or moved down.',
-      'The more you use Saligue, the more it follows your taste. A new visitor sees mostly new and popular items.',
+      'Outfits you already bought, and outfits that are sold out, are left out or moved down.',
+      'The more you use Saligue, the more it follows your taste. A new visitor sees mostly new and popular outfits.',
     ],
   },
   {
@@ -39,16 +39,16 @@ const SECTIONS = [
   },
   {
     icon: Store,
-    title: 'INDECIANA and sponsored items',
+    title: 'INDECIANA and sponsored outfits',
     points: [
-      'INDECIANA runs Saligue and has its own shop. Its items take one place in four in For You, marked with its name.',
-      'Sponsored items are paid for by shops, reviewed against the Ads Policy, and always marked “Sponsored”.',
+      'INDECIANA runs Saligue and has its own shop. Its outfits take one place in four in For You, marked with its name.',
+      'Sponsored outfits are paid for by shops, reviewed against the Ads Policy, and always marked “Sponsored”.',
     ],
   },
 ];
 
 const CONTROLS = [
-  { icon: EyeOff, text: 'Tap ••• on any item: “Why am I seeing this?” tells you the reason, and “Show less like this” steers the feed.' },
+  { icon: EyeOff, text: 'Tap ••• on any outfit: “Why am I seeing this?” tells you the reason, and “Show less like this” steers the feed.' },
   { icon: Layers, text: 'Network shows only the people you follow (and what they Resaligued), newest first. No algorithm.' },
   { icon: Radio, text: 'Local shows shops in a city you choose. Learn shows fashion lessons.' },
   { icon: Settings2, text: 'Settings → For You: turn off “Personalise my feed”, or “Reset my recommendations” to clear what Saligue learned. Choose “Essential only” in the cookie banner and nothing about what you watch is recorded.' },

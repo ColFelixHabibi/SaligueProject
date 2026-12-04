@@ -40,7 +40,7 @@ function runExclusive<T>(task: () => Promise<T>): Promise<T> {
 async function predictMask(source: ImageSource, kind: CutoutKind, onProgress?: Progress) {
   const ort = await loadOrt();
   const session = await loadSession(kind === 'person' ? MODELS.person : MODELS.item, onProgress);
-  onProgress?.(kind === 'person' ? 'Removing background…' : 'Cutting out the item…');
+  onProgress?.(kind === 'person' ? 'Removing background…' : 'Cutting out the outfit…');
 
   let width: number, height: number, mean: number[], std: number[];
   if (kind === 'person') {

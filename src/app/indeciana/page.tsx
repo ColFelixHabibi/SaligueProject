@@ -53,7 +53,7 @@ function IndecianaStore() {
   const categories = useMemo(() => [...new Set(collection.map((p) => p.category))], [collection]);
   const shown = filter ? collection.filter((p) => p.category === filter) : collection;
   const selected = collection.find((p) => p.id === params.get('item')) ?? collection[0];
-  // The item on show counts as a view for INDECIANA's dashboard, like opening any item's page.
+  // The item on show counts as a view for INDECIANA's dashboard, like opening any outfit's page.
   const shownId = selected?.id;
   useEffect(() => {
     if (shownId) countView(shownId);

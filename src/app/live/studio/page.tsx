@@ -239,7 +239,7 @@ function Setup() {
         <div className="space-y-2">
           <Label className="font-semibold">Items to show ({picked.length})</Label>
           {mine.length === 0 ? (
-            <p className="text-sm text-muted-foreground">You have no items on sale. <Link href="/sell" className="text-primary underline">Add one</Link> to sell during the live.</p>
+            <p className="text-sm text-muted-foreground">You have no outfits on sale. <Link href="/sell" className="text-primary underline">Add one</Link> to sell during the live.</p>
           ) : (
             <div className="grid max-h-72 grid-cols-2 gap-2 overflow-y-auto min-[360px]:grid-cols-3 sm:grid-cols-4">
               {mine.map((p) => {
@@ -403,7 +403,7 @@ function Studio({ id }: { id: string }) {
       <button type="button" onClick={toggleMic} className={cn(button, micOn ? 'bg-black/45' : 'bg-destructive')} aria-label={micOn ? 'Mute' : 'Unmute'} title={micOn ? 'Mute' : 'Unmute'}>{micOn ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}</button>
       <button type="button" onClick={toggleCam} className={cn(button, camOn ? 'bg-black/45' : 'bg-destructive')} aria-label={camOn ? 'Camera off' : 'Camera on'} title={camOn ? 'Camera off' : 'Camera on'}>{camOn ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}</button>
       <button type="button" onClick={flipCamera} className={cn(button, 'bg-black/45')} aria-label="Switch camera" title="Switch camera"><SwitchCamera className="h-5 w-5" /></button>
-      <button type="button" onClick={() => setPanel('products')} className={cn(button, 'bg-black/45')} aria-label="Items" title="Items"><Package className="h-5 w-5" /></button>
+      <button type="button" onClick={() => setPanel('products')} className={cn(button, 'bg-black/45')} aria-label="Outfits" title="Outfits"><Package className="h-5 w-5" /></button>
       <button type="button" onClick={() => setPanel('drops')} className={cn(button, 'relative', drops.length ? 'bg-primary' : 'bg-black/45')} aria-label="Drops" title="Drops">
         <Ticket className="h-5 w-5" />
         {drops.length > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-foreground">{drops.length}</span>}
@@ -586,7 +586,7 @@ function Studio({ id }: { id: string }) {
 
       <Sheet open={!!panel} onOpenChange={(v) => !v && setPanel(null)}>
         <SheetContent side="bottom" className={cn('max-h-[80vh] overflow-y-auto rounded-t-3xl px-4 min-[360px]:px-6', panel !== 'settings' && panel !== 'poll' && 'md:hidden')}>
-          <SheetHeader><SheetTitle>{panel === 'products' ? 'Items in your live' : panel === 'drops' ? 'Live drops' : panel === 'settings' ? 'Live settings' : panel === 'poll' ? 'Poll' : panel === 'viewers' ? `Watching (${audience.length})` : 'Guests'}</SheetTitle></SheetHeader>
+          <SheetHeader><SheetTitle>{panel === 'products' ? 'Outfits in your live' : panel === 'drops' ? 'Live drops' : panel === 'settings' ? 'Live settings' : panel === 'poll' ? 'Poll' : panel === 'viewers' ? `Watching (${audience.length})` : 'Guests'}</SheetTitle></SheetHeader>
           <div className="mt-4">
             {panel === 'viewers' ? <ViewersPanel id={id} live={live} audience={audience} guests={guests} bare /> : panel === 'products' ? <ProductsPanel id={id} featured={featured} mine={mine} pinnedId={live.pinnedProductId} drops={drops} onDrop={dropNow} dropping={dropBusy} bare /> : panel === 'drops' ? <DropsPanel drops={drops} busy={dropBusy} onClose={takeDown} bare /> : panel === 'settings' ? settingsPanel : panel === 'poll' ? <PollPanel id={id} live={live} /> : <GuestsPanel id={id} requests={requests} onCamera={onCamera} bare />}
           </div>
@@ -686,7 +686,7 @@ function ProductsPanel({ id, featured, mine, pinnedId, drops, onDrop, dropping, 
       .catch((e) => toast({ variant: 'destructive', title: 'Not saved', description: friendlyError(e) }));
   return (
     <div className={cn(!bare && 'rounded-2xl border bg-card p-5')}>
-      {!bare && <h2 className="mb-1 font-bold">Items in your live</h2>}
+      {!bare && <h2 className="mb-1 font-bold">Outfits in your live</h2>}
       <div className="space-y-2">
         {mine.map((p) => {
           const inLive = featuredIds.includes(p.id);
@@ -735,7 +735,7 @@ function ProductsPanel({ id, featured, mine, pinnedId, drops, onDrop, dropping, 
             </div>
           );
         })}
-        {mine.length === 0 && <p className="text-sm text-muted-foreground">No items on sale yet.</p>}
+        {mine.length === 0 && <p className="text-sm text-muted-foreground">No outfits on sale yet.</p>}
       </div>
     </div>
   );
@@ -846,7 +846,7 @@ function NotAShop({ signedIn }: { signedIn: boolean }) {
       <p className="text-sm text-muted-foreground">
         {signedIn
           ? 'Open Sell once to set up your shop, then come back here to go live.'
-          : 'Create a free account to show your items on camera.'}
+          : 'Create a free account to show your outfits on camera.'}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button asChild><Link href="/sell">{signedIn ? 'Sell' : 'Create an account'}</Link></Button>

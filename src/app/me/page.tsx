@@ -88,9 +88,9 @@ function MeMenu({ trigger, signedIn, seller, admin = false, adminLevel = null, s
             <>
               <MenuSection title={t('Your centers')}>
                 {seller ? (
-                  <MenuRow href="/dashboard" icon={Store} label="Seller Center" text={t('Items, orders, sales, ads, earnings')} badge="shop" />
+                  <MenuRow href="/dashboard" icon={Store} label="Seller Center" text={t('Outfits, orders, sales, ads, earnings')} badge="shop" />
                 ) : (
-                  <MenuRow href="/sell" icon={Store} label="Start selling" text={t('Open your shop and list your first item')} badge="plain" />
+                  <MenuRow href="/sell" icon={Store} label="Start selling" text={t('Open your shop and list your first outfit')} badge="plain" />
                 )}
                 <MenuRow href="/my-account" icon={ShoppingBag} label="My Saligue" text={t('Orders, saved, wallet, coins, history')} badge="plain" />
                 {admin && (
@@ -100,7 +100,7 @@ function MeMenu({ trigger, signedIn, seller, admin = false, adminLevel = null, s
               </MenuSection>
               {(seller || on('lessons') || on('looks')) && (
                 <MenuSection title={t('Create')}>
-                  {seller && <MenuRow href="/sell" icon={PlusSquare} label="Add item" />}
+                  {seller && <MenuRow href="/sell" icon={PlusSquare} label="Add outfit" />}
                   {seller && on('live') && <MenuRow href="/live/studio" icon={Radio} label="Go live" />}
                   {on('lessons') && <MenuRow href="/learn/new" icon={GraduationCap} label="Teach" />}
                   {on('looks') && <MenuRow href="/looks" icon={Layers} label="My looks" />}

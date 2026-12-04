@@ -441,7 +441,7 @@ function Mirror() {
                     </Button>
                   </>
                 ) : (
-                  <p className="px-6">Looking for matching items…</p>
+                  <p className="px-6">Looking for matching outfits…</p>
                 )}
               </div>
             ) : person ? (

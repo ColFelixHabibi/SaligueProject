@@ -46,7 +46,7 @@ export function OwnerItemActions({ product, className, tone = 'outline' }: { pro
   return (
     <span className={cn('inline-flex shrink-0 items-center gap-1.5', className)}>
       <Button asChild size="icon" variant={tone} className="h-9 w-9 rounded-full">
-        <Link href={`/edit-product?id=${product.id}`} aria-label="Edit item" title="Edit item"><Pencil className="h-4 w-4" /></Link>
+        <Link href={`/edit-product?id=${product.id}`} aria-label="Edit outfit" title="Edit outfit"><Pencil className="h-4 w-4" /></Link>
       </Button>
       <Button size="icon" variant={tone} className={cn('h-9 w-9 rounded-full', product.discount && 'border-rose-300 text-rose-600')}
         onClick={() => { setPercent(product.discount ? String(product.discount.percent) : ''); setOpen(true); }}

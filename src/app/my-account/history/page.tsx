@@ -72,7 +72,7 @@ export default function MyHistory() {
       <div className="rounded-2xl border-2 border-dashed bg-background py-16 text-center">
         <HistoryIcon className="mx-auto mb-3 h-10 w-10 text-primary" />
         <p className="font-semibold">Nothing here yet</p>
-        <Button className="mt-4" asChild><Link href="/search">Explore items</Link></Button>
+        <Button className="mt-4" asChild><Link href="/search">Explore outfits</Link></Button>
       </div>
     );
   }

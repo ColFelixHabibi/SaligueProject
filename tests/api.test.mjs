@@ -1707,7 +1707,7 @@ describe('resaligue, pin and download', () => {
     assert.match(item.reason, /^Resaligued by /);
     // The shop that owns the item is told.
     const owner = await sampleShop(other.id);
-    assert.ok((await call('/me/notifications', { token: owner.token })).json.some((n) => /resaligued your item/.test(n.title)));
+    assert.ok((await call('/me/notifications', { token: owner.token })).json.some((n) => /resaligued your outfit/.test(n.title)));
     // Taking it back.
     const undo = await call(`/products/${other.id}/resaligue`, { token: shop.token, body: {} });
     assert.equal(undo.json.reposted, false);
@@ -3241,7 +3241,7 @@ describe('INDECIANA own account', () => {
 
     const run = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'purge', shop.user.email], { cwd: root, env, encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
-    assert.match(run.stdout, /removed \(1 items, 1 orders\)/);
+    assert.match(run.stdout, /removed \(1 outfits, 1 orders\)/);
     assert.equal((await call('/auth/login', { body: { email: shop.user.email, password: 'Test12345!' } })).status, 401);
     assert.deepEqual((await call('/orders', { token: buyer.token })).json, [], "the buyer's side of the order goes too");
 

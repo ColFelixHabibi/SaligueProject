@@ -139,7 +139,7 @@ function ProfileView({ id }: { id: string }) {
   const viewsOf = (pid: string) => (hideCounts && !profile.mine ? undefined : views[pid]);
   const round = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-background transition hover:bg-muted';
   const tabs = [
-    { value: 'items', icon: Grid3x3, label: 'Items', count: items.length, show: profile.isShop },
+    { value: 'items', icon: Grid3x3, label: 'Outfits', count: items.length, show: profile.isShop },
     { value: 'videos', icon: Play, label: 'Videos', count: videos.length, show: profile.isShop },
     { value: 'lessons', icon: GraduationCap, label: 'Lessons', count: lessons?.length ?? 0, show: true },
     { value: 'replays', icon: History, label: 'Replays', count: replays?.length ?? 0, show: profile.isShop && !!replays?.length },
@@ -192,7 +192,7 @@ function ProfileView({ id }: { id: string }) {
               )}
               {profile.email && <DropdownMenuItem asChild><a href={`mailto:${profile.email}`}><Mail className="mr-2 h-4 w-4" /> {t('Email')}</a></DropdownMenuItem>}
               <DropdownMenuItem onClick={share}><Share2 className="mr-2 h-4 w-4" /> {t('Share')}</DropdownMenuItem>
-              <DropdownMenuItem className={isBlocked ? '' : 'text-destructive'} onClick={() => setBlocked(id, !isBlocked).then(() => toast({ title: isBlocked ? `${profile.name} unblocked` : `${profile.name} blocked`, description: isBlocked ? undefined : 'You won’t see their items, lessons or comments.' })).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }))}>
+              <DropdownMenuItem className={isBlocked ? '' : 'text-destructive'} onClick={() => setBlocked(id, !isBlocked).then(() => toast({ title: isBlocked ? `${profile.name} unblocked` : `${profile.name} blocked`, description: isBlocked ? undefined : 'You won’t see their outfits, lessons or comments.' })).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }))}>
                 <Ban className="mr-2 h-4 w-4" /> {isBlocked ? t('Unblock') : t('Block')}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -233,10 +233,10 @@ function ProfileView({ id }: { id: string }) {
       </div>
 
       <div className="mt-3">
-        {current === 'items' && (items.length ? <div className="grid grid-cols-3 gap-0.5">{match(items).map((p) => <ItemTile key={p.id} product={p} views={viewsOf(p.id)} />)}</div> : <Empty icon={Grid3x3} text="No items yet" />)}
+        {current === 'items' && (items.length ? <div className="grid grid-cols-3 gap-0.5">{match(items).map((p) => <ItemTile key={p.id} product={p} views={viewsOf(p.id)} />)}</div> : <Empty icon={Grid3x3} text="No outfits yet" />)}
         {current === 'resaligued' && <div className="grid grid-cols-3 gap-0.5">{match(reposted).map((p) => <ItemTile key={p.id} product={p} />)}</div>}
-        {current === 'liked' && (liked.length ? <div className="grid grid-cols-3 gap-0.5">{match(liked).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Heart} text="Items you like show here" />)}
-        {current === 'saved' && (wishlistItems.length ? <div className="grid grid-cols-3 gap-0.5">{match(wishlistItems).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Bookmark} text="Items you save show here" />)}
+        {current === 'liked' && (liked.length ? <div className="grid grid-cols-3 gap-0.5">{match(liked).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Heart} text="Outfits you like show here" />)}
+        {current === 'saved' && (wishlistItems.length ? <div className="grid grid-cols-3 gap-0.5">{match(wishlistItems).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Bookmark} text="Outfits you save show here" />)}
         {current === 'videos' && (videos.length ? <div className="grid grid-cols-3 gap-1">{match(videos).map((p) => <PosterTile key={p.id} href={`/product?id=${p.id}`} poster={p.videoPoster ?? p.image} label={p.name} views={viewsOf(p.id)} />)}</div> : <Empty icon={Play} text="No videos yet" />)}
         {current === 'replays' && (
           <div className="grid grid-cols-3 gap-1">

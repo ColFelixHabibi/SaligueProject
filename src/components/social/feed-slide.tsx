@@ -230,7 +230,7 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
                 <BadgeCheck className="h-3.5 w-3.5" /> INDECIANA
               </span>
             )}
-            {product.sample && <span className="mb-1.5 ml-1 inline-flex rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black" title="A sample item while Saligue is new">Sample</span>}
+            {product.sample && <span className="mb-1.5 ml-1 inline-flex rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black" title="A sample outfit while Saligue is new">Sample</span>}
             {resaliguedBy && (
               <p className="mb-1.5 flex w-fit max-w-full items-center gap-1.5 rounded-full bg-foreground/80 px-2.5 py-1 text-xs font-semibold text-background">
                 <Repeat2 className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">{t('Resaligued by')} {resaliguedBy.name}</span>

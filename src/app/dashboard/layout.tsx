@@ -70,7 +70,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       items={tabs.map((t) => ({ key: t.href, icon: t.icon, label: t.label, count: t.count, href: t.href }))}
       activeKey={tabs.find((t) => isTab(t.href))?.href ?? '/dashboard'}
       action={(
-        // "Add item" lives in the bottom bar (phones) and the side menu (computers), so it isn't repeated here.
+        // "Add outfit" lives in the bottom bar (phones) and the side menu (computers), so it isn't repeated here.
         <Button variant="secondary" className="h-10 shrink-0 px-3" asChild>
           <Link href="/live/studio" aria-label="Go live"><Radio className="h-4 w-4 min-[400px]:mr-2" /><span className="hidden min-[400px]:inline">Go live</span></Link>
         </Button>

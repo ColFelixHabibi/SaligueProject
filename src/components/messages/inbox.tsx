@@ -457,13 +457,13 @@ export function Inbox({ base = '/messages', embedded = false }: { base?: string;
                     <p className="font-semibold text-foreground">No conversations yet</p>
                     {role === 'seller' ? (
                       <>
-                        <p className="mt-1">Customers’ questions about your items arrive here.</p>
-                        <Button asChild className="mt-4 rounded-full"><Link href="/sell">Add item</Link></Button>
+                        <p className="mt-1">Customers’ questions about your outfits arrive here.</p>
+                        <Button asChild className="mt-4 rounded-full"><Link href="/sell">Add outfit</Link></Button>
                       </>
                     ) : (
                       <>
-                        <p className="mt-1">Tap “Message seller” on any item to ask about sizes, price or delivery.</p>
-                        <Button asChild className="mt-4 rounded-full"><Link href="/search">Explore items</Link></Button>
+                        <p className="mt-1">Tap “Message seller” on any outfit to ask about sizes, price or delivery.</p>
+                        <Button asChild className="mt-4 rounded-full"><Link href="/search">Explore outfits</Link></Button>
                       </>
                     )}
                   </>

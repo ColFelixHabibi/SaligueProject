@@ -30,7 +30,7 @@ export function SuggestedShops({ title = 'Shops to follow', className }: { title
             <Link href={profileHref(s.id)} className="flex flex-col items-center gap-1.5">
               <SellerAvatar src={s.avatar} name={s.name} userId={s.id} className="h-14 w-14" />
               <span className="line-clamp-1 text-sm font-semibold">{s.name}{s.verified && <VerifiedBadge className="ml-0.5" />}</span>
-              <span className="flex items-center gap-1 text-[11px] text-muted-foreground">{s.city && <><MapPin className="h-3 w-3" /> {s.city} · </>}{s.items} {t('Items').toLowerCase()}</span>
+              <span className="flex items-center gap-1 text-[11px] text-muted-foreground">{s.city && <><MapPin className="h-3 w-3" /> {s.city} · </>}{s.items} {t('Outfits').toLowerCase()}</span>
             </Link>
             <FollowButton sellerId={s.id} iconOnly />
           </div>
