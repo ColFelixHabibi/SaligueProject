@@ -14,6 +14,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-2xl space-y-8 px-4 py-10 md:py-16">
       <div className="space-y-3 text-center">
         <div className="flex justify-center"><Logo /></div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-primary">{t('Made in Rwanda')}</p>
         <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-muted-foreground">{t(brand.saligue.tagline)}</p>
         <p className="whitespace-pre-line text-lg leading-relaxed">{t(brand.saligue.about)}</p>
       </div>
