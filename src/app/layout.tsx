@@ -52,6 +52,8 @@ html.s-open.s-out::before,html.s-open.s-out::after,html.s-open.s-out body::befor
 @keyframes s-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-color-scheme:dark){html.s-open::before{background:#120c0f}html.s-open body::before{color:#f6eaf0}}`;
 const SPLASH = `(function(){var r=document.documentElement;function hide(){if(!r.classList.contains('s-open')||r.classList.contains('s-out'))return;r.classList.add('s-out');setTimeout(function(){r.classList.remove('s-open','s-out')},500)}window.__hideSplash=hide;try{if(sessionStorage.getItem('saligue-opened'))return}catch(e){}r.classList.add('s-open');window.__splashAt=Date.now();setTimeout(hide,6000)})();`;
+// Bumped when the logo changes, so browsers fetch the new tab icon (see `icons` below).
+const ICON_VERSION = '2';
 const DESCRIPTION = 'Drip? AI’s got you. See yourself wearing any item, then contact the owner.';
 
 export const metadata: Metadata = {
@@ -75,9 +77,15 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [`${basePath}/icons/icon-512.png`],
   },
+  // ?v= changes whenever the logo changes (scripts/brand-icons.mjs): browsers keep a tab icon by its address, so a
+  // new address is the only sure way to make them fetch the new one.
   icons: {
-    icon: `${basePath}/icons/icon-192.png`,
-    apple: `${basePath}/icons/apple-touch-icon.png`,
+    icon: [
+      { url: `${basePath}/icons/favicon.ico?v=${ICON_VERSION}`, sizes: '16x16 32x32 48x48' },
+      { url: `${basePath}/icons/icon-192.png?v=${ICON_VERSION}`, type: 'image/png', sizes: '192x192' },
+    ],
+    shortcut: `${basePath}/icons/favicon.ico?v=${ICON_VERSION}`,
+    apple: `${basePath}/icons/apple-touch-icon.png?v=${ICON_VERSION}`,
   },
   appleWebApp: {
     capable: true,

@@ -30,8 +30,8 @@ const write = (path, buffer) => { writeFileSync(path, buffer); console.log('  ',
 write('public/brand/saligue-logo.png', await logo(512));
 write('public/icons/icon-192.png', await logo(192));
 write('public/icons/icon-512.png', await logo(512));
-// The browser tab icon: Next.js lists src/app/favicon.ico first, so it is the logo too (16, 32 and 48 px in one file;
-// an .ico may hold PNG pictures as they are).
+// The browser tab icon (16, 32 and 48 px in one file; an .ico may hold PNG pictures as they are): at /favicon.ico for
+// browsers that ask there by themselves, and at /icons/favicon.ico, the address the pages name with ?v= (layout.tsx).
 const icoSizes = [16, 32, 48];
 const icoImages = await Promise.all(icoSizes.map((n) => logo(n)));
 const icoHead = Buffer.alloc(6 + 16 * icoSizes.length);
@@ -44,7 +44,8 @@ icoSizes.forEach((n, i) => {
   icoHead.writeUInt32LE(icoImages[i].length, at + 8); icoHead.writeUInt32LE(icoOffset, at + 12);
   icoOffset += icoImages[i].length;
 });
-write('src/app/favicon.ico', Buffer.concat([icoHead, ...icoImages]));
+write('public/favicon.ico', Buffer.concat([icoHead, ...icoImages]));
+write('public/icons/favicon.ico', Buffer.concat([icoHead, ...icoImages]));
 // "Maskable": Android crops it to its own shape, so the circle sits inside the safe zone on the same pink.
 write('public/icons/icon-maskable-512.png', await onCanvas(512, 512, 0.8, PINK, { opaque: true }));
 // iPhone home screen: no transparency allowed, the corners are rounded by iOS.
