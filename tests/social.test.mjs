@@ -299,6 +299,10 @@ describe('history, discounts and the 90-day deletion', () => {
       assert.match(source(file), /<AutoVideo /, file);
     }
     assert.match(source('src/components/personalisation-card.tsx'), /id="autoplay"/);
+    // And everything starts again at the end, like TikTok: the shared player, chat voice notes, sound previews.
+    assert.match(source('src/components/auto-video.tsx'), /<video ref=\{video\} muted loop playsInline/);
+    assert.match(source('src/components/messages/inbox.tsx'), /<audio src=\{url\} controls loop/);
+    assert.equal((source('src/components/sound-field.tsx').match(/audio\.loop = true;/g) ?? []).length, 2);
   });
 
   test('status opens from one small button in the feed corner, not a row over the item', () => {

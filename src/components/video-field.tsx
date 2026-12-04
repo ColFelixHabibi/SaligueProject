@@ -102,7 +102,7 @@ export function VideoField({ file, onChange, existing, onRemoveExisting, uploadi
       <Label className="text-lg font-medium">{label} <span className="text-sm font-normal text-muted-foreground">({optional ? 'optional, ' : ''}up to {formatLength(maxSeconds)})</span></Label>
       {preview ? (
         <div className="relative overflow-hidden rounded-lg border bg-black">
-          <video src={preview} controls playsInline className="max-h-80 w-full" />
+          <video src={preview} controls loop playsInline className="max-h-80 w-full" />
           <div className="flex items-center justify-between gap-2 bg-background p-2 text-sm">
             <span className="text-muted-foreground">{file ? `${file.name.slice(0, 28)} · ${seconds ? `${Math.round(seconds)} s` : ''}` : 'Current video'}</span>
             <Button type="button" size="icon" variant="ghost" className="text-destructive" disabled={uploading != null} onClick={() => (file ? onChange(null) : onRemoveExisting?.())} aria-label="Remove video" title="Remove video"><Trash2 className="h-4 w-4" /></Button>

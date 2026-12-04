@@ -9,7 +9,7 @@ type Props = React.VideoHTMLAttributes<HTMLVideoElement> & { wrapperClassName?: 
 
 /**
  * A video that behaves like TikTok's everywhere it is shown (item pages, chats, replays): it starts by itself, muted,
- * once most of it is on screen and stops when it leaves; a tap pauses or plays it, and a big ▶ shows while it is
+ * once most of it is on screen and stops when it leaves, and starts again from the beginning when it reaches the end; a tap pauses or plays it, and a big ▶ shows while it is
  * paused. With autoplay off in Settings (or Data saver on) it waits for that tap. The feed and lessons have their
  * own players with the same rules (feed-slide.tsx, lesson-slide.tsx).
  */
@@ -51,7 +51,7 @@ export const AutoVideo = forwardRef<HTMLVideoElement, Props>(function AutoVideo(
 
   return (
     <div className={cn('relative', wrapperClassName)}>
-      <video ref={video} muted playsInline {...props} preload={auto ? props.preload ?? 'metadata' : 'none'}
+      <video ref={video} muted loop playsInline {...props} preload={auto ? props.preload ?? 'metadata' : 'none'}
         onPlay={(e) => { setPaused(false); heldByTap.current = false; props.onPlay?.(e); }}
         onPause={(e) => { setPaused(true); if (onScreen.current) heldByTap.current = true; props.onPause?.(e); }}
         onClick={bare ? toggle : onClick} className={className} />

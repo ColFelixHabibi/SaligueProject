@@ -135,7 +135,7 @@ function Attachment({ a }: { a: ChatAttachment }) {
   // A voice note: the sound itself, with how long it runs beside it.
   return (
     <span className="mb-1 flex items-center gap-2">
-      <audio src={url} controls preload="metadata" className="w-56 max-w-full" />
+      <audio src={url} controls loop preload="metadata" className="w-56 max-w-full" />
       {a.duration ? <span className="shrink-0 text-[10px] opacity-75">{Math.floor(a.duration / 60)}:{String(a.duration % 60).padStart(2, '0')}</span> : null}
     </span>
   );

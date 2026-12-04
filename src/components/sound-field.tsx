@@ -69,12 +69,13 @@ export function SoundField({ value, onChange }: { value: ChosenSound | null; onC
       if (!data) return;
       stopPlaying();
       const audio = new Audio(data);
+      // Plays round until stopped, like every sound in Saligue.
+      audio.loop = true;
       playing = audio;
       stopRef.current = () => {
         audio.pause();
         setIsPlaying(false);
       };
-      audio.onended = () => setIsPlaying(false);
       void audio.play();
       setIsPlaying(true);
       return;
@@ -169,8 +170,8 @@ export function SoundPicker({ open, onOpenChange, onPick }: { open: boolean; onO
     if (!data) return setListening(null);
     stopPlaying();
     const audio = new Audio(data);
+    audio.loop = true;
     playing = audio;
-    audio.onended = () => setListening(null);
     void audio.play();
   };
   return (

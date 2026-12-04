@@ -428,7 +428,7 @@ export function StoryBar({ className, compact = false }: { className?: string; c
                 <Label>{t('Voice')}</Label>
                 {voice.result ? (
                   <div className="space-y-2">
-                    <audio src={voice.result.data} controls className="w-full" />
+                    <audio src={voice.result.data} controls loop className="w-full" />
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">{clock}</span>
                       <Button type="button" variant="ghost" size="sm" onClick={voice.discard}>
