@@ -8,7 +8,7 @@ import { friendlyError } from '@/lib/errors';
 import { useEffect, useState } from 'react';
 import { Loader2, MapPin, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -90,7 +90,6 @@ export function ShopProfileForm() {
       <form onSubmit={handleSave}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><MapPin className="h-5 w-5 text-primary" /> Shop & full address</CardTitle>
-          <CardDescription>Buyers see this on every item you sell, so they can find, call or visit your shop.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           {FIELDS.map((f) => (
@@ -112,11 +111,6 @@ export function ShopProfileForm() {
 
           <div className="space-y-1 border-t pt-4 sm:col-span-2">
             <h3 className="flex items-center gap-2 font-semibold"><Wallet className="h-4 w-4 text-primary" /> How you get paid</h3>
-            <p className="text-sm text-muted-foreground">
-              Buyers send the money straight to you by MTN MoMo, Airtel Money, PayPal or bank transfer (Ecobank and other
-              banks, local or international), then add the transaction ID on their order and you confirm it. A way to pay
-              appears at checkout only once its details are filled in, so leave empty what you do not accept.
-            </p>
           </div>
           {PAY_FIELDS.map((f) => (
             <div key={f.id} className={f.wide ? 'space-y-2 sm:col-span-2' : 'space-y-2'}>

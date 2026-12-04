@@ -79,9 +79,6 @@ export function ProfilePhotoField({ name, required, className, onSaved, children
       </button>
       {photoOnly ? null : children ?? <div className="min-w-0 space-y-1.5">
         <p className="font-semibold">Profile photo{required && !avatar && <span className="text-destructive"> *</span>}</p>
-        <p className="text-sm text-muted-foreground">
-          {required ? 'Buyers see it next to your shop on every item and in messages. Your face or your shop logo.' : 'Shown in messages and on your orders.'}
-        </p>
         <div className="flex gap-2">
           <Button type="button" size="sm" variant={avatar ? 'outline' : 'default'} disabled={busy} onClick={() => input.current?.click()}>
             <Camera className="mr-1.5 h-4 w-4" /> {avatar ? 'Change photo' : 'Add photo'}

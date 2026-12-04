@@ -21,7 +21,8 @@ import { Logo } from './header';
 import { navFor, isActive } from './nav';
 
 // One row of the side menu: icon always, label from large screens up (icon-only on tablets, like TikTok).
-const row = 'flex items-center gap-4 rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-muted';
+// Rows tighten on short screens so the whole menu, the INDECIANA button and the links under it fit without scrolling.
+const row = 'flex items-center gap-4 rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-muted [@media(max-height:860px)]:py-2';
 
 /** TikTok-style side menu for tablets and computers. Phones use the top bar and bottom bar instead. */
 export default function Sidebar() {
@@ -46,13 +47,13 @@ export default function Sidebar() {
 
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[72px] flex-col border-r bg-background py-5 md:flex lg:w-60">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[72px] flex-col overflow-y-auto border-r bg-background py-5 md:flex lg:w-60 [@media(max-height:860px)]:py-3">
       <div className="px-4 lg:px-5">
         <span className="lg:hidden"><Logo compact /></span>
         <span className="hidden lg:block"><Logo /></span>
       </div>
 
-      <nav className="mt-6 flex flex-col gap-1 px-2 lg:px-3">
+      <nav className="mt-6 flex flex-col gap-1 px-2 lg:px-3 [@media(max-height:860px)]:mt-3 [@media(max-height:860px)]:gap-0">
         {navFor(role, !!user).map(({ href, label, icon: Icon }) => {
           const active = isActive(href, pathname);
           return (
@@ -113,7 +114,7 @@ export default function Sidebar() {
         </Link>
       </nav>
 
-      <div className="mt-auto space-y-4 px-2 lg:px-3">
+      <div className="mt-auto space-y-4 px-2 pt-3 lg:px-3">
         {/* Signed in: "Me" in the menu above has the account and Log out, so no second account menu here. */}
           {user ? null : (
           <>

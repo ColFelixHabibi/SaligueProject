@@ -3229,7 +3229,7 @@ describe('two-step sign-in by email', () => {
 // INDECIANA's own account (node server/admin.mjs indeciana): the house shop's real login, not an account nobody can
 // sign in to. This runs last: it takes the house items back, which is the point of it.
 describe('INDECIANA own account', () => {
-  test('has an email, a password and the main admin role', async () => {
+  test('has an email, a password and its shop, and is not an admin', async () => {
     const run = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'indeciana', 'House-test-pass1'], { cwd: root, env, encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
     assert.match(run.stdout, /indeciana@gmail\.com is INDECIANA's own account/);
@@ -3239,12 +3239,20 @@ describe('INDECIANA own account', () => {
     assert.equal(login.json.user.email, 'indeciana@gmail.com');
     assert.equal(login.json.user.role, 'seller', 'a shop of its own');
     assert.equal(login.json.user.official, true);
-    assert.equal(login.json.user.adminLevel, 1, 'the main admin (type 1)');
-    // Type 1 is what opens the parts only the main admin sees.
-    // A password alone does not open admin; the same account signed in with Google does.
-    assert.equal((await call('/admin/admins', { token: login.json.token })).json.error?.code, 'two_factor_required');
+    // Admin is Felix's alone: the house account is the official shop, with no admin rights, even signed in with Google.
+    assert.ok(!login.json.user.adminLevel, 'not an admin');
     await signedInWithGoogle(login.json.token);
-    assert.equal((await call('/admin/admins', { token: login.json.token })).status, 200);
+    assert.equal((await call('/admin/admins', { token: login.json.token })).status, 403);
+
+    // `noadmin` takes admin rights away, but never from the last main admin.
+    const solo = await register('Only Main Admin');
+    const made = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'admin', solo.user.email], { cwd: root, env, encoding: 'utf8' });
+    assert.equal(made.status, 0, made.stderr);
+    const other = await register('Second Main Admin');
+    spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'admin', other.user.email], { cwd: root, env, encoding: 'utf8' });
+    const removed = spawnSync(process.execPath, ['--no-warnings', 'server/admin.mjs', 'noadmin', other.user.email], { cwd: root, env, encoding: 'utf8' });
+    assert.equal(removed.status, 0, removed.stderr);
+    assert.match(removed.stdout, /is no longer an admin/);
 
     // The house items are sold by it from now on, so they sit in its Seller Center instead of a shop nobody owns.
     const house = (await call('/products?limit=100')).json.filter((p) => p.official);

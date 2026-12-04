@@ -1,6 +1,7 @@
 'use client';
 
-import { encodeCanvas, fileToImage } from './ai/canvas';
+import { encodeCanvas, fileToImage, loadImage, trimTransparent } from './ai/canvas';
+import { removeBackground } from './ai/segment';
 import { embedImage } from './ai/embed';
 import type { Progress } from './ai/models';
 
@@ -24,4 +25,18 @@ export async function prepareItemPhoto(file: File, onProgress?: Progress): Promi
   const image = encodeCanvas(img, { transparent: false, maxLength: PHOTO_MAX_LENGTH, maxEdge: 1400 });
   const embedding = await embedImage(img, onProgress);
   return { image, embedding };
+}
+
+/**
+ * The seller's choice on Sell and Edit: the same photo without its background, worked out on the device. The item
+ * (or the person wearing it) stands on white for the feed, and its transparent cut-out is kept for try-on.
+ */
+export async function removePhotoBackground<T extends { image: string }>(photo: T, kind: 'item' | 'person', onProgress?: Progress): Promise<T & { cutout: string }> {
+  const img = await loadImage(photo.image);
+  const cut = trimTransparent(await removeBackground(img, kind, onProgress), 24);
+  return {
+    ...photo,
+    image: encodeCanvas(cut, { transparent: false, maxLength: PHOTO_MAX_LENGTH, maxEdge: 1400 }),
+    cutout: encodeCanvas(cut, { transparent: true, maxLength: PHOTO_MAX_LENGTH, maxEdge: 1400 }),
+  };
 }

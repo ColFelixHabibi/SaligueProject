@@ -4269,6 +4269,7 @@ const FEATURES = {
   looks: 'Looks (boards of items and lessons)',
   questions: 'Ask the shop (questions on items)',
   weekly: 'Weekly note',
+  bgremoval: 'Remove background (item photos)',
 };
 const features = () => ({ ...Object.fromEntries(Object.keys(FEATURES).map((k) => [k, true])), ...(parse(db.prepare("select value from app_config where key = 'features'").get()?.value) ?? {}) });
 // Where each request comes from (set by the router for every API call).

@@ -4,12 +4,13 @@
 import { friendlyError } from '@/lib/errors';
 
 import { useState } from 'react';
-import { Loader2, Upload } from 'lucide-react';
+import { Eraser, Loader2, Undo2, Upload } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { CATEGORIES, typesOf } from '@/lib/categories';
-import { prepareItemPhoto, type PreparedItemPhoto } from '@/lib/image';
+import { prepareItemPhoto, removePhotoBackground, type PreparedItemPhoto } from '@/lib/image';
+import { useFeatures } from '@/lib/features';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
@@ -30,7 +31,32 @@ interface ItemPhotoFieldProps {
 /** Upload for an item photo, kept as taken (the item alone, or someone wearing it). */
 export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, onPhotoChange, onBusyChange, onSuggestion }: ItemPhotoFieldProps) {
   const { toast } = useToast();
+  const on = useFeatures();
   const [busy, setBusy] = useState<string | null>(null);
+  // The photo as it was before its background was removed, so the seller can change their mind.
+  const [original, setOriginal] = useState<PreparedItemPhoto | null>(null);
+
+  const removeBg = async () => {
+    if (!photo?.image || busy) return;
+    setBusy('Removing the background…');
+    onBusyChange?.(true);
+    try {
+      const before = photo as PreparedItemPhoto;
+      const cleaned = await removePhotoBackground(before, photoType === 'worn' ? 'person' : 'item', setBusy);
+      setOriginal(before);
+      onPhotoChange(cleaned);
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Background not removed', description: friendlyError(error) });
+    } finally {
+      setBusy(null);
+      onBusyChange?.(false);
+    }
+  };
+  const restore = () => {
+    if (!original) return;
+    onPhotoChange(original);
+    setOriginal(null);
+  };
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -56,6 +82,7 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
         return;
       }
       onPhotoChange(prepared);
+      setOriginal(null);
       if (check.suggestion) onSuggestion?.(check.suggestion);
     } catch (error: any) {
       console.error('Preparing item photo failed:', error);
@@ -94,6 +121,17 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
         )}
       </label>
       <input id="image-upload" type="file" className="sr-only" accept="image/*" onChange={handleFile} disabled={!!busy} />
+      {preview && !busy && on('bgremoval') && (
+        original ? (
+          <button type="button" onClick={restore} className="flex h-11 w-full items-center justify-center gap-2 rounded-full border text-sm font-semibold">
+            <Undo2 className="h-4 w-4" /> Keep the background
+          </button>
+        ) : (
+          <button type="button" onClick={() => void removeBg()} className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary">
+            <Eraser className="h-4 w-4" /> Remove background
+          </button>
+        )
+      )}
       {onPhotoTypeChange && (
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="What the photo shows">
           {([['item', 'Item only'], ['worn', 'Worn by someone']] as const).map(([value, label]) => (

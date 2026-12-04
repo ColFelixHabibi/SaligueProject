@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDownToLine, CalendarClock, Clock, Loader2, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { api } from '@/lib/api';
@@ -93,7 +93,6 @@ export function WalletCard({ full }: { full?: boolean }) {
           {/* Shown in Seller Center → Earnings too: it is the same Wallet, which opens from here. */}
           {!full && <Link href="/my-account/wallet" className="ml-auto text-xs font-semibold text-primary hover:underline">{t('Open Wallet')}</Link>}
         </CardTitle>
-        <CardDescription>{t('Everything you earn on Saligue, in dollars. Withdraw from')} {formatPrice(data.minimum)}; {t('withdrawals are paid on the 15th of each month.')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <div className="rounded-2xl bg-primary p-4 text-primary-foreground">
