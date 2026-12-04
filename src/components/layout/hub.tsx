@@ -2,14 +2,15 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { LayoutGrid, type LucideIcon } from 'lucide-react';
+import { Menu, type LucideIcon } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { SellerAvatar } from '@/components/seller-avatar';
 import { cn } from '@/lib/utils';
 
 // One frame for every dashboard (like Instagram's Professional dashboard or TikTok's): a header saying whose
-// space it is, a Menu button that opens every section as a grid on phones, and a row of icons in the header on
-// computers (so the page below gets the full width).
+// space it is, a Menu button that opens every section in a side menu on phones (the same panel from the left as the
+// app's ☰ menu, layout/mobile-menu.tsx), and a row of icons in the header on computers (so the page below gets the
+// full width).
 // Each kind of dashboard has its own colour, so shoppers, shops, admins and the main admin never look alike.
 
 export type HubItem = { key: string; icon: LucideIcon; label: string; count?: number; href?: string; onSelect?: () => void };
@@ -71,7 +72,7 @@ export function Hub({ tone, kicker, title, avatar, avatarName, action, items, ac
             <current.icon className="h-5 w-5 text-primary" />
             <span className="min-w-0 flex-1 truncate">{current.label}</span>
             {badge(waiting)}
-            <span className="flex items-center gap-1 text-sm text-muted-foreground"><LayoutGrid className="h-4 w-4" /> Menu</span>
+            <span className="flex items-center gap-1 text-sm text-muted-foreground"><Menu className="h-4 w-4" /> Menu</span>
           </button>
         </div>
       </div>
@@ -79,11 +80,18 @@ export function Hub({ tone, kicker, title, avatar, avatarName, action, items, ac
       <main className="mx-auto grid min-w-0 max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 p-3 min-[360px]:p-4 md:p-8">{children}</main>
 
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="bottom" className="rounded-t-3xl px-4">
-          <SheetHeader><SheetTitle>{kicker}</SheetTitle></SheetHeader>
-          <nav className="mt-4 grid grid-cols-3 gap-2" aria-label={kicker}>
-            {items.map((i) => entry(i, cn('relative flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center text-xs font-semibold', i.key === activeKey ? 'border-primary bg-primary/10 text-primary' : 'text-foreground hover:bg-muted'),
-              <><i.icon className="h-6 w-6" /><span className="w-full truncate">{i.label}</span>{!!i.count && <span className="absolute right-1.5 top-1.5">{badge(i.count)}</span>}</>))}
+        <SheetContent side="left" className="flex w-[85vw] max-w-xs flex-col gap-0 overflow-y-auto p-4 pb-[calc(1rem+var(--sab))] pt-[calc(1rem+var(--sat))]">
+          <SheetHeader className="mb-3 flex-row items-center gap-3 space-y-0 pr-10 text-left">
+            {avatarName !== undefined && <SellerAvatar src={avatar ?? null} name={avatarName} className="h-10 w-10 shrink-0 border-2 border-primary/30" />}
+            <span className="min-w-0">
+              <SheetTitle className="truncate text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">{kicker}</SheetTitle>
+              <span className="block truncate text-lg font-extrabold tracking-tight">{title}</span>
+            </span>
+          </SheetHeader>
+          {/* One row per section, sharing the panel's height (each up to 64 px), like the app's ☰ menu. */}
+          <nav className="flex min-h-0 flex-1 flex-col gap-1" aria-label={kicker}>
+            {items.map((i) => entry(i, cn('flex min-h-11 max-h-16 flex-1 items-center gap-4 rounded-lg px-3 py-3 text-base font-semibold transition-colors', i.key === activeKey ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted'),
+              <><i.icon className="h-6 w-6 shrink-0" /><span className="min-w-0 flex-1 truncate">{i.label}</span>{badge(i.count)}</>))}
           </nav>
         </SheetContent>
       </Sheet>
