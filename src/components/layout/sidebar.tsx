@@ -114,7 +114,8 @@ export default function Sidebar() {
         </Link>
       </nav>
 
-      <div className="mt-auto space-y-4 px-2 pt-3 lg:px-3">
+      {/* Right under the menu, not pinned to the bottom: a tall empty gap drew the eye away from the page. */}
+      <div className="mt-6 space-y-4 px-2 lg:px-3">
         {/* Signed in: "Me" in the menu above has the account and Log out, so no second account menu here. */}
           {user ? null : (
           <>

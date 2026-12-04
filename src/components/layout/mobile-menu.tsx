@@ -84,7 +84,7 @@ export function MobileMenu({ onLogin }: { onLogin: () => void }) {
           </Link>
         </nav>
 
-        <div className="mt-auto space-y-4 pt-6">
+        <div className="mt-6 space-y-4">
           {user ? (
             <Button variant="outline" className="h-11 w-full border-destructive/30 text-destructive hover:bg-destructive/5 hover:text-destructive"
               onClick={async () => { close(); await logout(); router.push('/'); }}>
