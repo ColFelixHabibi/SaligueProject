@@ -145,7 +145,7 @@ export const DEFAULT_POLICIES: Record<PolicyKey, Policy> = {
           {
             heading: 'What may be advertised',
             paragraphs: [
-              'Only fashion items that you have in stock and that follow the Terms of Service: clothes, shoes, bags and accessories.',
+              'Only fashion items that you have in stock and that follow the Terms of Service: clothes, shoes, bags, accessories and jewellery, beauty and hair (wigs, hair extensions, make-up, perfume, skincare), and underwear and sleepwear.',
               'The photo, name, price and description must be honest and must match what the buyer receives.',
             ],
           },
@@ -201,6 +201,9 @@ export const DEFAULT_POLICIES: Record<PolicyKey, Policy> = {
             paragraphs: [
               'Shops must give a real name, phone number and full address, describe items honestly (size, colour, condition), use their own photos and keep their listings up to date.',
               'Shops must confirm or cancel orders promptly, deliver what was ordered and mark payments as received only when they have the money.',
+              'What may be sold: clothes, shoes, bags, accessories and jewellery (earrings, bracelets, necklaces, rings, watches), beauty and hair (wigs, hair extensions, braids, lipstick, make-up, nail polish, perfume, skincare), and underwear and sleepwear.',
+              'Underwear and sleepwear are shown on a mannequin or laid flat, never worn by a person.',
+              'Make-up, perfume and skincare are sold sealed and unused, with the expiry date in the photos or the description.',
               'Not allowed: counterfeit or stolen goods, items that are illegal to sell, misleading photos or prices, and asking buyers to pay outside the payment methods shown at checkout.',
             ],
           },

@@ -7,5 +7,7 @@
   "hat": ["Cap", "Hat", "Beanie", "Headwrap"],
   "eyewear": ["Sunglasses", "Glasses"],
   "bag": ["Handbag", "Tote", "Backpack", "Clutch", "Shoulder bag", "Wallet", "Travel bag"],
+  "beauty": ["Wig", "Hair extensions", "Braids & weaves", "Lipstick", "Makeup", "Nail polish", "Perfume", "Skincare"],
+  "underwear": ["Bra", "Panties", "Boxers & briefs", "Lingerie", "Nightwear", "Shapewear"],
   "accessory": ["Watch", "Necklace", "Bracelet", "Earrings", "Ring", "Belt", "Scarf", "Tie", "Hair accessory", "Socks", "Gloves"]
 }

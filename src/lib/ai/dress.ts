@@ -282,7 +282,7 @@ function headOf(lm: Point[], shoulderW: number) {
 }
 
 // Small accessories (watches, belts, jewellery) are shown next to the person at a life-like size.
-const BESIDE = new Set<Category>(['accessory']);
+const BESIDE = new Set<Category>(['accessory', 'beauty', 'underwear']);
 // Item height beside the person, as a share of the person's height (roughly life-size).
 const BESIDE_SIZE: Partial<Record<Category, number>> = {
   top: 0.3, outerwear: 0.32, dress: 0.5, bottom: 0.42, shoes: 0.12, hat: 0.16, eyewear: 0.09, bag: 0.3, accessory: 0.14,
@@ -330,7 +330,7 @@ function besideItems(dressed: HTMLCanvasElement, personHeight: number, items: { 
 
 // Order in which a full outfit is put on: shoes first, trousers over them, then tops and jackets,
 // and finally what is carried or sits on the head.
-const LAYER_ORDER: Category[] = ['shoes', 'bottom', 'dress', 'top', 'outerwear', 'bag', 'eyewear', 'hat', 'accessory'];
+const LAYER_ORDER: Category[] = ['shoes', 'bottom', 'dress', 'top', 'outerwear', 'bag', 'eyewear', 'hat', 'accessory', 'beauty', 'underwear'];
 
 // What the shopper is already wearing that a new item takes the place of. A jacket goes over the shirt,
 // so it replaces nothing; a dress replaces both the top and the trousers.

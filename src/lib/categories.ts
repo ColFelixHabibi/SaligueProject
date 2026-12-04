@@ -12,6 +12,8 @@ export const CATEGORIES = [
   { value: 'hat', label: 'Hats & Caps', short: 'Hats' },
   { value: 'eyewear', label: 'Glasses', short: 'Glasses' },
   { value: 'bag', label: 'Bags', short: 'Bags' },
+  { value: 'beauty', label: 'Beauty & Hair', short: 'Beauty' },
+  { value: 'underwear', label: 'Underwear & Sleepwear', short: 'Underwear' },
   { value: 'accessory', label: 'Other Accessories', short: 'More' },
 ] as const;
 

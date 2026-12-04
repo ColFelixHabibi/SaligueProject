@@ -20,6 +20,9 @@ const FASHION = [
   'a suit', 'a sweater', 'a hoodie', 'traditional african fabric clothing', 'shoes', 'sneakers', 'boots', 'sandals', 'high heels',
   'a handbag', 'a backpack', 'a hat', 'a cap', 'sunglasses', 'glasses', 'a watch', 'jewelry', 'a necklace', 'earrings', 'a belt',
   'a scarf', 'a tie', 'socks', 'a person wearing clothes', 'a fashion model',
+  // Beauty & Hair, Underwear & Sleepwear (since December 2026).
+  'a wig', 'hair extensions', 'braided hair', 'lipstick', 'makeup', 'cosmetics', 'nail polish', 'a perfume bottle',
+  'skincare products', 'underwear', 'a bra', 'lingerie', 'pajamas', 'a bracelet', 'a ring',
 ];
 const OTHER = [
   'a mobile phone', 'a smartphone', 'a laptop computer', 'a television', 'a car', 'a motorcycle', 'a bicycle', 'food', 'a meal',
