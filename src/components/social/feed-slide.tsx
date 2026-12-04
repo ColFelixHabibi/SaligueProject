@@ -200,7 +200,7 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
         <button
           type="button"
           onClick={toggle}
-          className="absolute right-3 top-14 z-10 flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full bg-background/95 px-2 text-xs font-semibold shadow-md backdrop-blur"
+          className="absolute right-3 top-14 z-10 flex h-9 min-w-9 md:top-2 items-center justify-center gap-1.5 rounded-full bg-background/95 px-2 text-xs font-semibold shadow-md backdrop-blur"
           aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
         >
           {soundOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}

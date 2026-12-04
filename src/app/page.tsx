@@ -314,7 +314,7 @@ export default function ForYouPage() {
       <div className={cn('pointer-events-none sticky top-0 z-40 flex h-0 justify-start gap-3 px-3', mode === 'learn' && 'hidden')}>
         {/* Who is live: the seller's photo in a pink ring with a LIVE tag, like stories. */}
         {on('live') && lives.length > 0 && (
-          <Link href={lives.length === 1 ? `/live/watch?id=${lives[0].id}` : '/live'} aria-label={`${lives.length} live now`} className="pointer-events-auto relative mt-[6.75rem] flex flex-col items-center">
+          <Link href={lives.length === 1 ? `/live/watch?id=${lives[0].id}` : '/live'} aria-label={`${lives.length} live now`} className="pointer-events-auto relative mt-[6.75rem] flex flex-col items-center md:mt-14">
             <span className="rounded-full bg-gradient-to-tr from-primary to-[#e30613] p-[3px] shadow-lg">
               <SellerAvatar src={lives[0].sellerAvatar} name={lives[0].sellerName} className="h-12 w-12 ring-2 ring-background" />
             </span>
@@ -327,7 +327,7 @@ export default function ForYouPage() {
       {/* Status: one small button in the top corner, level with the tabs, so nothing lies over the item being
           watched. The rings open from it in a panel. Learn is left alone: it has its own row of topics. */}
       <div className={cn('pointer-events-none sticky top-0 z-[55] flex h-0 justify-start px-3', mode === 'learn' && 'hidden')}>
-        <StatusButton className="mt-14" />
+        <StatusButton className="mt-14 md:mt-2" />
       </div>
       {mode === 'learn' ? (
         <LessonFeed breakReminder={false} className="h-full bg-background pt-12" />
