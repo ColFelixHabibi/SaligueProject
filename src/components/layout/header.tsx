@@ -17,6 +17,7 @@ import { useCart } from '@/hooks/use-cart-store';
 import { useUnreadMessages } from '@/lib/messages';
 import { cn } from '@/lib/utils';
 import { BrandMark } from '@/components/brand-mark';
+import { MobileMenu } from '@/components/layout/mobile-menu';
 
 export function Logo({ light, compact }: { light?: boolean; compact?: boolean }) {
   return (
@@ -54,8 +55,11 @@ export default function Header() {
     // Phones only; tablets and computers use the side menu (sidebar.tsx), like TikTok.
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 pt-[var(--sat)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 min-[400px]:px-4">
-        {/* Brand only: "For You" is the way home, so the menu never repeats a link. */}
-        <Logo />
+        {/* The side menu (every place, INDECIANA, the policies and Log out), then the brand. */}
+        <div className="flex min-w-0 items-center gap-1">
+          <MobileMenu onLogin={() => setLoginOpen(true)} />
+          <Logo />
+        </div>
 
 
         {/* Icons only, like TikTok and Instagram. INDECIANA is in Explore's categories; notifications are under Me. */}
@@ -65,7 +69,7 @@ export default function Header() {
               <Link href="/search" aria-label="Search"><Search className="h-5 w-5" /></Link>
             </Button>
           )}
-          {on('live') && <Button variant="ghost" size="icon" className="relative" asChild>
+          {on('live') && <Button variant="ghost" size="icon" className="relative max-[400px]:hidden" asChild>
             <Link href="/live" aria-label="Live">
               <Radio className="h-5 w-5" />
               {liveCount > 0 && <span className="absolute -right-1 top-0 rounded bg-primary px-1 text-[8px] font-extrabold text-primary-foreground">LIVE</span>}

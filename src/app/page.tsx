@@ -294,8 +294,9 @@ export default function ForYouPage() {
       </div>
       {/* Says what this page is: a feed picked for you (Explore is the shop, the Fitting Room is for trying on). */}
       {/* What to watch: chosen by the viewer, not only by the algorithm. */}
-      <div className="pointer-events-none sticky top-0 z-50 flex h-0 items-start justify-center">
-        <nav className="pointer-events-auto mt-2 flex items-center gap-0.5 rounded-full bg-background/95 p-1 text-[13px] font-semibold shadow-md backdrop-blur">
+      {/* On narrow phones the tabs sit right of the status button instead of under it. */}
+      <div className="pointer-events-none sticky top-0 z-50 flex h-0 items-start justify-center max-[440px]:justify-end max-[440px]:pl-14 max-[440px]:pr-2">
+        <nav className="pointer-events-auto mt-2 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-background/95 p-1 text-[13px] font-semibold shadow-md backdrop-blur [scrollbar-width:none] max-[380px]:text-[12px] [&::-webkit-scrollbar]:hidden">
           {tabs.map((t) => (
             <button key={t.value} type="button" aria-pressed={mode === t.value}
               onClick={() => {
@@ -304,7 +305,7 @@ export default function ForYouPage() {
                 if (scroller.current) void easeScrollTo(scroller.current, { top: 0 }, 600);
                 void refresh().catch(() => {});
               }}
-              className={cn('rounded-full px-2.5 py-1', mode === t.value ? 'bg-primary text-primary-foreground' : 'text-foreground/70')}>{tr(t.label)}</button>
+              className={cn('shrink-0 rounded-full px-2.5 py-1 max-[380px]:px-2', mode === t.value ? 'bg-primary text-primary-foreground' : 'text-foreground/70')}>{tr(t.label)}</button>
           ))}
         </nav>
       </div>

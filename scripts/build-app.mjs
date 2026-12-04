@@ -119,5 +119,5 @@ if (apk) {
   // Put the website's own build back (with its AI models), so the live site keeps working.
   execSync('npm run build', { stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_API_URL: '', NEXT_PUBLIC_MODELS_URL: '', NEXT_PUBLIC_BUNDLED_MODELS: '' } });
   console.log(`Android app ready: ${server}/download/saligue.apk${aab ? ` and dist/saligue-${versionName}-${versionCode}.aab for the Play Console` : ''}.`);
-  console.log('Website rebuilt and live. Restart the server only if server/ changed since it last started.');
+  console.log('out/ rebuilt (the live site is published with scripts/deploy-site.sh). Restart the server only if server/ changed since it last started.');
 }

@@ -207,11 +207,12 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
           {soundOn && !unlocked && 'Tap for sound'}
         </button>
 
-        <div className={cn('absolute bottom-6 right-3 z-10 flex flex-col items-center gap-5', commentsOpen && 'hidden')}>
+        {/* Phones in a browser leave about 600 px for the feed: the column tightens so it never runs into the sound button. */}
+        <div className={cn('absolute bottom-6 right-3 z-10 flex flex-col items-center gap-5 [@media(max-height:860px)]:bottom-3 [@media(max-height:860px)]:gap-2.5', commentsOpen && 'hidden')}>
           {product.sellerId && <ProfileAvatar id={product.sellerId} name={product.shop?.name ?? product.seller} src={product.sellerAvatar} />}
           <ActionRail product={product} variant="overlay" commentsOpen={commentsOpen} onToggleComments={() => setCommentsOpen((o) => !o)} />
           {/* ⋯ More: Resaligue, Download, Pin, Add to a look, why this item, Show less, Report. */}
-          <MoreSheet product={product} reason={reason} sponsored={!!sponsoredBy} onHide={onHide ? showLess : undefined} className="-mt-1 transition-transform active:scale-90 [@media(max-height:700px)]:mt-0" />
+          <MoreSheet product={product} reason={reason} sponsored={!!sponsoredBy} onHide={onHide ? showLess : undefined} className="-mt-1 transition-transform active:scale-90 [@media(max-height:860px)]:mt-0" />
         </div>
 
         {!commentsOpen && (

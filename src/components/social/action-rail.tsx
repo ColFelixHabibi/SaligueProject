@@ -67,15 +67,15 @@ export function ActionRail({ product, commentsOpen, onToggleComments, variant, h
   // On the feed every icon sits centred in the same white circle (one size, one line weight), so the column lines up and reads on any photo.
   const icon = (Glyph: typeof Heart, active = false, fill = '') =>
     overlay ? (
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/90 shadow [@media(max-height:700px)]:h-10 [@media(max-height:700px)]:w-10">
-        <Glyph className={cn('h-6 w-6 [@media(max-height:700px)]:h-5 [@media(max-height:700px)]:w-5', active && fill)} strokeWidth={2} />
+      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/90 shadow [@media(max-height:860px)]:h-10 [@media(max-height:860px)]:w-10">
+        <Glyph className={cn('h-6 w-6 [@media(max-height:860px)]:h-5 [@media(max-height:860px)]:w-5', active && fill)} strokeWidth={2} />
       </span>
     ) : (
       <Glyph className={cn('h-5 w-5', active && fill)} />
     );
 
   return (
-    <div className={cn(overlay ? 'flex flex-col items-center gap-4 [@media(max-height:700px)]:gap-2' : 'flex flex-wrap items-center justify-between gap-x-1')}>
+    <div className={cn(overlay ? 'flex flex-col items-center gap-4 [@media(max-height:860px)]:gap-2' : 'flex flex-wrap items-center justify-between gap-x-1')}>
       <button type="button" className={button} onClick={() => run(() => toggleLike(product.id))} aria-pressed={liked} aria-label="Like" title="Like">
         {icon(Heart, liked, 'fill-primary text-primary')}
         {likeCount > 0 && !hideLikes && <span>{compact(likeCount)}</span>}
