@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { useT } from '@/lib/i18n';
 import { isNativeApp, openInBrowser } from '@/lib/native';
 import { absoluteUrl } from '@/lib/paths';
+import { BrandMark } from '@/components/brand-mark';
 
 // Set by scripts/build-app.mjs: the version code of this Android app. Empty on the website.
 const MINE = Number(process.env.NEXT_PUBLIC_APP_VERSION || 0);
@@ -57,7 +58,7 @@ export function AppUpdate() {
   if (required) {
     return (
       <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-background p-8 text-center" role="alertdialog" aria-modal="true">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-3xl font-extrabold text-primary">S</span>
+        <BrandMark className="h-16 w-16" />
         <h1 className="text-xl font-bold">{t('Update Saligue to continue')}</h1>
         <p className="max-w-xs text-sm text-muted-foreground">{t('This version is too old for the new Saligue. The update keeps your account and everything in it.')}</p>
         <a href={latest.url} target="_blank" rel="noreferrer" onClick={download} className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground">

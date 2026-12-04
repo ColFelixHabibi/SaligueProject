@@ -16,13 +16,15 @@ import { RegisterDialog } from '@/components/auth/register-dialog';
 import { useCart } from '@/hooks/use-cart-store';
 import { useUnreadMessages } from '@/lib/messages';
 import { cn } from '@/lib/utils';
+import { BrandMark } from '@/components/brand-mark';
 
 export function Logo({ light, compact }: { light?: boolean; compact?: boolean }) {
   return (
     <span className="flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-lg font-extrabold text-primary-foreground">S</span>
-      <span className={cn('flex-col leading-none', compact ? 'hidden' : 'hidden min-[420px]:flex')}>
-        <span className={cn('text-xl font-extrabold tracking-tight', light ? 'text-white' : 'text-foreground')}>Saligue</span>
+      <BrandMark className="h-9 w-9" />
+      {/* The name shows on every phone too: on narrow screens only the circle was left, and the top looked empty. */}
+      <span className={cn('flex-col leading-none', compact ? 'hidden' : 'flex')}>
+        <span className={cn('text-lg font-extrabold tracking-tight min-[400px]:text-xl', light ? 'text-white' : 'text-foreground')}>Saligue</span>
         <span className={cn('text-[9px] font-semibold uppercase tracking-[0.25em]', light ? 'text-white/70' : 'text-primary')}>by INDECIANA</span>
       </span>
     </span>
@@ -51,7 +53,7 @@ export default function Header() {
   return (
     // Phones only; tablets and computers use the side menu (sidebar.tsx), like TikTok.
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 pt-[var(--sat)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 min-[400px]:px-4">
         {/* Brand only: "For You" is the way home, so the menu never repeats a link. */}
         <Logo />
 

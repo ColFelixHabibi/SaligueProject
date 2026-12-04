@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { LanguagePicker } from '@/components/language-picker';
 import { useAuth } from '@/components/auth/auth-provider';
 import { useT } from '@/lib/i18n';
+import { BrandMark } from '@/components/brand-mark';
 
 const KEY = 'saligue-welcomed';
 
@@ -57,7 +58,7 @@ export function Welcome() {
       <div className="relative max-h-[100dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-background p-5 pb-[calc(1.25rem+var(--sab))] shadow-2xl sm:rounded-3xl">
         <button type="button" onClick={close} className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-muted" aria-label="Close"><X className="h-5 w-5" /></button>
         <div className="flex items-center gap-3 pr-10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-2xl font-black text-white">S</span>
+          <BrandMark className="h-12 w-12" />
           <div>
             <p className="text-xl font-extrabold leading-tight">{t('Welcome to Saligue')}</p>
             <p className="text-sm text-muted-foreground">{t('Fashion from shops near you')}</p>
