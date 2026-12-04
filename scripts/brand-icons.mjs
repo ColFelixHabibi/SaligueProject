@@ -1,28 +1,20 @@
-// Saligue's logo everywhere, from one file: assets/brand/saligue-logo.svg (the pink circle with the S and its line).
+// Saligue's logo everywhere, from the designer's own image: assets/brand/saligue-logo-source.png.
 //   node scripts/brand-icons.mjs
-// Copies the SVG to the website (public/brand/saligue-logo.svg, public/icons/icon.svg), where it is used as it is,
-// and draws from it every picture that has to be a PNG: the website's PNG icons, the Android launcher icons and
-// splash screens, the iPhone app icon and splash screens, and the sources Capacitor keeps in assets/.
-// The S in the SVG is a drawn shape (traced from the designer's PNG, assets/brand/saligue-logo-source.png): the
-// designer's own SVG typed it in the "Wide Latin" font, which phones do not have, so it would have shown another S.
-import { copyFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+// The logo is an image and is never redrawn: its letter, line, colours and proportions stay exactly as designed. This
+// only resizes it, and where a solid square is required (app icons, splash screens) places it on a background.
+// The PNG is used and not the SVG beside it (saligue-logo-source.svg, kept as the designer made it): that SVG types
+// its S in the "Wide Latin" font, so on a phone or computer without that font it would show a different letter.
+import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-const SVG = 'assets/brand/saligue-logo.svg';
+const SRC = 'assets/brand/saligue-logo-source.png';
 const PINK = '#e40063';
 const LIGHT = '#ffffff';
 const DARK = '#120c0f';
 
-// The SVG drawn large once (2048 px), then cut to its circle on a transparent square.
-const master = await sharp(SVG, { density: (2048 / 400) * 72 }).resize(2048, 2048).png().toBuffer();
-const trimmed = await sharp(master).trim({ threshold: 1 }).png().toBuffer();
-const { width: tw, height: th } = await sharp(trimmed).metadata();
-const side = Math.max(tw, th);
-const square = await sharp(trimmed).extend({ top: Math.floor((side - th) / 2), bottom: Math.ceil((side - th) / 2), left: Math.floor((side - tw) / 2), right: Math.ceil((side - tw) / 2), background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toBuffer();
-const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${side}" height="${side}"><circle cx="${side / 2}" cy="${side / 2}" r="${side / 2}" fill="#fff"/></svg>`);
-const circle = await sharp(square).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
-
+// Only the empty transparent margin around the circle is left out, so the circle fills each icon.
+const circle = await sharp(SRC).trim({ threshold: 1 }).png().toBuffer();
 const logo = (size) => sharp(circle).resize(size, size, { kernel: 'lanczos3' }).png().toBuffer();
 /** The logo, `share` of the canvas wide, centred on a canvas of `w`×`h` filled with `bg` (null = transparent). */
 async function onCanvas(w, h, share, bg, { opaque = false } = {}) {
@@ -34,10 +26,7 @@ async function onCanvas(w, h, share, bg, { opaque = false } = {}) {
 }
 const write = (path, buffer) => { writeFileSync(path, buffer); console.log('  ', path); };
 
-// Website: the SVG itself (the in-app logo, the opening screen and the browser tab), plus PNGs where a PNG is required.
-copyFileSync(SVG, 'public/brand/saligue-logo.svg');
-copyFileSync(SVG, 'public/icons/icon.svg');
-console.log('   public/brand/saligue-logo.svg', '\n   public/icons/icon.svg');
+// Website: the logo (in the app's header, sidebar and opening screen) and the icons browsers and phones use.
 write('public/brand/saligue-logo.png', await logo(512));
 write('public/icons/icon-192.png', await logo(192));
 write('public/icons/icon-512.png', await logo(512));
