@@ -26,7 +26,7 @@ export function Logo({ light, compact }: { light?: boolean; compact?: boolean })
       {/* The name shows on every phone too: on narrow screens only the circle was left, and the top looked empty. */}
       <span className={cn('flex-col leading-none', compact ? 'hidden' : 'flex')}>
         <span className={cn('text-lg font-extrabold tracking-tight min-[400px]:text-xl', light ? 'text-white' : 'text-foreground')}>Saligue</span>
-        <span className={cn('text-[9px] font-semibold uppercase tracking-[0.25em]', light ? 'text-white/70' : 'text-primary')}>by INDECIANA</span>
+        <span className={cn('text-[9px] font-semibold uppercase tracking-[0.18em] min-[400px]:tracking-[0.25em]', light ? 'text-white/70' : 'text-primary')}>by INDECIANA</span>
       </span>
     </span>
   );
@@ -54,7 +54,7 @@ export default function Header() {
   return (
     // Phones only; tablets and computers use the side menu (sidebar.tsx), like TikTok.
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 pt-[var(--sat)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 min-[400px]:px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1 px-2 min-[400px]:gap-2 min-[400px]:px-4">
         {/* The side menu (every place, INDECIANA, the policies and Log out), then the brand. */}
         <div className="flex min-w-0 items-center gap-1">
           <MobileMenu onLogin={() => setLoginOpen(true)} />
@@ -62,10 +62,12 @@ export default function Header() {
         </div>
 
 
-        {/* Icons only, like TikTok and Instagram. INDECIANA is in Explore's categories; notifications are under Me. */}
-        <div className="flex items-center">
+        {/* Icons only, like TikTok and Instagram. On narrow phones (under 400 px) the bar holds the menu, the logo and
+            three icons at most: Search and Live are in the bottom bar (Explore) and the ☰ menu there, and the icons are
+            a little smaller, so nothing is squeezed. */}
+        <div className="flex shrink-0 items-center max-[400px]:[&_a]:h-9 max-[400px]:[&_a]:w-9 max-[400px]:[&_button]:h-9 max-[400px]:[&_button]:w-9">
           {!pathname.replace(/\/+$/, '').endsWith('/search') && (
-            <Button variant="ghost" size="icon" asChild>
+            <Button variant="ghost" size="icon" className="max-[400px]:hidden" asChild>
               <Link href="/search" aria-label="Search"><Search className="h-5 w-5" /></Link>
             </Button>
           )}
