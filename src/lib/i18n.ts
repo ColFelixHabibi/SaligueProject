@@ -348,7 +348,6 @@ const DICT: Record<string, [rw: string, fr: string]> = {
   'Clear all notifications?': ['Usibe amatangazo yose?', 'Effacer toutes les notifications ?'],
   'They are removed from this account only. Your orders, chats and money are not touched.': ['Asibwa kuri iyi konti gusa. Ibyo waguze, ibiganiro n’amafaranga ntibikorwaho.', 'Elles sont supprimées de ce compte uniquement. Vos commandes, discussions et votre argent ne changent pas.'],
   'Notifications cleared': ['Amatangazo yasibwe', 'Notifications effacées'],
-  'Made in Rwanda': ['Byakorewe mu Rwanda', 'Fabriqué au Rwanda'],
   'Clear security alerts?': ['Usibe amatangazo y’umutekano?', 'Effacer les alertes de sécurité ?'],
   'Clear security alerts': ['Siba amatangazo y’umutekano', 'Effacer les alertes de sécurité'],
   'security alerts are removed from this account. Other notifications stay.': ['amatangazo y’umutekano asibwa kuri iyi konti. Andi matangazo agumaho.', 'alertes de sécurité sont supprimées de ce compte. Les autres notifications restent.'],
