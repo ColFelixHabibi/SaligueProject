@@ -43,7 +43,7 @@ const KEEP_SAFE_AREA = `(function(){try{var s=document.createElement('style');s.
 // sees it (nothing to hydrate or mismatch), and nothing can be left behind. Once per opening: a reload in the same
 // session skips it. If the app never starts, it still goes after six seconds.
 const SPLASH_CSS = `html.s-open::before{content:"";position:fixed;inset:0;z-index:2147483000;background:#fff}
-html.s-open::after{content:"";position:fixed;z-index:2147483001;left:50%;top:calc(50% - 28px);width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:url(${basePath}/brand/saligue-logo.png) center/contain no-repeat;box-shadow:0 18px 40px -12px rgba(228,0,99,.55);animation:s-in .7s cubic-bezier(.2,.8,.2,1) both,s-beat 1.6s ease-in-out .8s infinite}
+html.s-open::after{content:"";position:fixed;z-index:2147483001;left:50%;top:calc(50% - 28px);width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:url(${basePath}/brand/saligue-logo.svg) center/contain no-repeat;box-shadow:0 18px 40px -12px rgba(228,0,99,.55);animation:s-in .7s cubic-bezier(.2,.8,.2,1) both,s-beat 1.6s ease-in-out .8s infinite}
 html.s-open body::before{content:"Saligue";position:fixed;z-index:2147483001;left:0;right:0;top:calc(50% + 44px);text-align:center;font:800 30px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#1d1418;animation:s-up .6s ease .25s both}
 html.s-open body::after{content:"by INDECIANA";position:fixed;z-index:2147483001;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;color:#e21376;animation:s-up .6s ease .45s both}
 html.s-open.s-out::before,html.s-open.s-out::after,html.s-open.s-out body::before,html.s-open.s-out body::after{opacity:0;pointer-events:none;transition:opacity .45s ease}
@@ -76,7 +76,8 @@ export const metadata: Metadata = {
     images: [`${basePath}/icons/icon-512.png`],
   },
   icons: {
-    icon: `${basePath}/icons/icon-192.png`,
+    // The SVG for browsers that take one (sharp at any size), the PNG for the rest.
+    icon: [{ url: `${basePath}/icons/icon.svg`, type: 'image/svg+xml' }, { url: `${basePath}/icons/icon-192.png`, type: 'image/png', sizes: '192x192' }],
     apple: `${basePath}/icons/apple-touch-icon.png`,
   },
   appleWebApp: {

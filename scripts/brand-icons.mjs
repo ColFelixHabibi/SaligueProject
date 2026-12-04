@@ -1,20 +1,22 @@
-// Saligue's logo everywhere, from one picture: assets/brand/saligue-logo-source.png (the pink circle with the S).
+// Saligue's logo everywhere, from one file: assets/brand/saligue-logo.svg (the pink circle with the S and its line).
 //   node scripts/brand-icons.mjs
-// Writes the website's icons and in-app logo (public/), the Android launcher icons and splash screens, the iPhone app
-// icon and splash screens, and the sources Capacitor keeps in assets/. Run it again after changing the picture.
-// The PNG is the source and not the SVG: the SVG's S is typed text in the "Wide Latin" font, which phones and most
-// computers do not have, so it would be drawn in another font. The PNG holds the real shape, at 1748 px.
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+// Copies the SVG to the website (public/brand/saligue-logo.svg, public/icons/icon.svg), where it is used as it is,
+// and draws from it every picture that has to be a PNG: the website's PNG icons, the Android launcher icons and
+// splash screens, the iPhone app icon and splash screens, and the sources Capacitor keeps in assets/.
+// The S in the SVG is a drawn shape (traced from the designer's PNG, assets/brand/saligue-logo-source.png): the
+// designer's own SVG typed it in the "Wide Latin" font, which phones do not have, so it would have shown another S.
+import { copyFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-const SRC = 'assets/brand/saligue-logo-source.png';
+const SVG = 'assets/brand/saligue-logo.svg';
 const PINK = '#e40063';
 const LIGHT = '#ffffff';
 const DARK = '#120c0f';
 
-// The circle alone, on a transparent square: the white around it is trimmed, and everything outside the circle cleared.
-const trimmed = await sharp(SRC).trim({ background: '#ffffff', threshold: 10 }).png().toBuffer();
+// The SVG drawn large once (2048 px), then cut to its circle on a transparent square.
+const master = await sharp(SVG, { density: (2048 / 400) * 72 }).resize(2048, 2048).png().toBuffer();
+const trimmed = await sharp(master).trim({ threshold: 1 }).png().toBuffer();
 const { width: tw, height: th } = await sharp(trimmed).metadata();
 const side = Math.max(tw, th);
 const square = await sharp(trimmed).extend({ top: Math.floor((side - th) / 2), bottom: Math.ceil((side - th) / 2), left: Math.floor((side - tw) / 2), right: Math.ceil((side - tw) / 2), background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toBuffer();
@@ -32,17 +34,17 @@ async function onCanvas(w, h, share, bg, { opaque = false } = {}) {
 }
 const write = (path, buffer) => { writeFileSync(path, buffer); console.log('  ', path); };
 
-// Website: the logo itself (in the app's header, sidebar and opening screen) and the icons browsers and phones use.
+// Website: the SVG itself (the in-app logo, the opening screen and the browser tab), plus PNGs where a PNG is required.
+copyFileSync(SVG, 'public/brand/saligue-logo.svg');
+copyFileSync(SVG, 'public/icons/icon.svg');
+console.log('   public/brand/saligue-logo.svg', '\n   public/icons/icon.svg');
 write('public/brand/saligue-logo.png', await logo(512));
-write('public/brand/saligue-logo-128.png', await logo(128));
 write('public/icons/icon-192.png', await logo(192));
 write('public/icons/icon-512.png', await logo(512));
 // "Maskable": Android crops it to its own shape, so the circle sits inside the safe zone on the same pink.
 write('public/icons/icon-maskable-512.png', await onCanvas(512, 512, 0.8, PINK, { opaque: true }));
 // iPhone home screen: no transparency allowed, the corners are rounded by iOS.
 write('public/icons/apple-touch-icon.png', await onCanvas(180, 180, 0.9, PINK, { opaque: true }));
-const small = (await logo(256)).toString('base64');
-write('public/icons/icon.svg', Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256"><image width="256" height="256" xlink:href="data:image/png;base64,${small}"/></svg>\n`));
 
 // Android launcher icons, at the sizes already there for each screen density. Adaptive icons stack the logo on the
 // pink, so whatever shape the phone cuts (circle, squircle, square) shows the S on pink with no white edge.
