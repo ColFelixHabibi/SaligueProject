@@ -286,7 +286,9 @@ describe('history, discounts and the 90-day deletion', () => {
 
   test('status opens from one small button in the feed corner, not a row over the item', () => {
     const feed = source('src/app/page.tsx');
-    assert.match(feed, /<StatusButton className="mt-2" \/>/);
+    // Level with the sound button on the other side (both under the centred tabs), so the top is symmetrical.
+    assert.match(feed, /<StatusButton className="mt-14" \/>/);
+    assert.match(source('src/components/social/feed-slide.tsx'), /absolute right-3 top-14 z-10 flex h-9 min-w-9/);
     assert.doesNotMatch(feed, /<StoryBar compact/);
     // Learn keeps its own row of topics in that spot, so it is the only tab the button is hidden on.
     assert.match(feed, /mode === 'learn' && 'hidden'/);

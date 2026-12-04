@@ -294,8 +294,9 @@ export default function ForYouPage() {
       </div>
       {/* Says what this page is: a feed picked for you (Explore is the shop, the Fitting Room is for trying on). */}
       {/* What to watch: chosen by the viewer, not only by the algorithm. */}
-      {/* On narrow phones the tabs sit right of the status button instead of under it. */}
-      <div className="pointer-events-none sticky top-0 z-50 flex h-0 items-start justify-center max-[440px]:justify-end max-[440px]:pl-14 max-[440px]:pr-2">
+      {/* The tabs are centred on their own row; the status button (left) and the sound button (right, on each item)
+          share the row below, so the top of the feed is symmetrical on every phone. */}
+      <div className="pointer-events-none sticky top-0 z-50 flex h-0 items-start justify-center px-2">
         <nav className="pointer-events-auto mt-2 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-background/95 p-1 text-[13px] font-semibold shadow-md backdrop-blur [scrollbar-width:none] max-[380px]:text-[12px] [&::-webkit-scrollbar]:hidden">
           {tabs.map((t) => (
             <button key={t.value} type="button" aria-pressed={mode === t.value}
@@ -313,7 +314,7 @@ export default function ForYouPage() {
       <div className={cn('pointer-events-none sticky top-0 z-40 flex h-0 justify-start gap-3 px-3', mode === 'learn' && 'hidden')}>
         {/* Who is live: the seller's photo in a pink ring with a LIVE tag, like stories. */}
         {on('live') && lives.length > 0 && (
-          <Link href={lives.length === 1 ? `/live/watch?id=${lives[0].id}` : '/live'} aria-label={`${lives.length} live now`} className="pointer-events-auto relative mt-14 flex flex-col items-center">
+          <Link href={lives.length === 1 ? `/live/watch?id=${lives[0].id}` : '/live'} aria-label={`${lives.length} live now`} className="pointer-events-auto relative mt-[6.75rem] flex flex-col items-center">
             <span className="rounded-full bg-gradient-to-tr from-primary to-[#e30613] p-[3px] shadow-lg">
               <SellerAvatar src={lives[0].sellerAvatar} name={lives[0].sellerName} className="h-12 w-12 ring-2 ring-background" />
             </span>
@@ -326,7 +327,7 @@ export default function ForYouPage() {
       {/* Status: one small button in the top corner, level with the tabs, so nothing lies over the item being
           watched. The rings open from it in a panel. Learn is left alone: it has its own row of topics. */}
       <div className={cn('pointer-events-none sticky top-0 z-[55] flex h-0 justify-start px-3', mode === 'learn' && 'hidden')}>
-        <StatusButton className="mt-2" />
+        <StatusButton className="mt-14" />
       </div>
       {mode === 'learn' ? (
         <LessonFeed breakReminder={false} className="h-full bg-background pt-12" />
