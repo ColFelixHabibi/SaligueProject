@@ -3,6 +3,7 @@
 //   node scripts/build-app.mjs --apk           → also build the Android app (signed release APK) into data/downloads/saligue.apk;
 //                                                AI models load from the server, so the app stays small
 //   node scripts/build-app.mjs --aab           → also build the Play Store bundle (signed .aab) into dist/saligue-<version>.aab
+//   node scripts/build-app.mjs --apk --test    → the Saligue Test app for the test copy (run in /var/www/saligue-staging)
 //   add --required                             → installed apps older than this one must update before they can be used
 //                                                (from 2.49 on; older apps only know the update banner)
 // The server address comes from scripts/site-url.mjs (SALIGUE_SERVER, SITE_URL, or /etc/saligue.env).
@@ -14,6 +15,16 @@ import { siteUrl } from './site-url.mjs';
 import { refreshAssetLinks } from './assetlinks.mjs';
 import { refreshAppleAssociation } from './apple-association.mjs';
 
+// --test: the Saligue Test app (its own id and name, android/app/build.gradle), talking to the test copy
+// (test.saligue.com) and labelled TEST on every page. Run it in the test copy's folder, /var/www/saligue-staging, so the
+// file lands in that copy's data/downloads and the test site offers it. Never a Play Store bundle.
+const testApp = process.argv.includes('--test');
+if (testApp) {
+  if (process.argv.includes('--aab')) throw new Error('The test app is never sent to the Play Store: leave out --aab.');
+  process.env.SALIGUE_TEST_APP = '1';
+  process.env.NEXT_PUBLIC_TEST_SITE = '1';
+  process.env.SALIGUE_SERVER ||= 'https://test.saligue.com';
+}
 const aab = process.argv.includes('--aab');
 // A Play Store bundle is built like the APK: models load from the server, so the app stays small.
 const apk = process.argv.includes('--apk') || aab;

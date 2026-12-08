@@ -33,7 +33,7 @@ test('the app the association file points at is the app the phone installs', () 
   // The bundle id lives in the Xcode project and in Capacitor; the Android id must be the same word, so one person
   // describes the same app in both stores.
   assert.equal(BUNDLE_ID, /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(pbxproj)?.[1]);
-  assert.equal(BUNDLE_ID, /applicationId\s+"([^"]+)"/.exec(gradle)?.[1]);
+  assert.equal(BUNDLE_ID, /applicationId\s+(?:testApp \? "[^"]+" : )?"([^"]+)"/.exec(gradle)?.[1]);
   // iOS reads the app id out of the file Apple fetches, and it must be <TeamID>.<bundle id>.
   const detail = JSON.parse(appAssociation('A1B2C3D4E5')).applinks.details[0];
   assert.equal(detail.appID, `A1B2C3D4E5.${BUNDLE_ID}`);

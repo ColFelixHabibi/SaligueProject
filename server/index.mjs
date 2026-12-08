@@ -4337,7 +4337,10 @@ const ADMIN_PERMS = {
 // two-step protection. Anything else is refused every right here, the one check all admin routes go through.
 // The way back if Google sign-in breaks and email was never set up is on the server:
 //   node server/admin.mjs mail <smtp url>   then   node server/admin.mjs twofactor <email> on
-const adminNeedsTwoFactor = (user) => !!user?.admin && !user.two_factor && user.session_method !== 'google';
+// The test copy (test.saligue.com, SALIGUE_TEST_SITE=1 in /etc/saligue-staging.env) sends no email and has no Google
+// sign-in, and holds only test data: there a password opens admin. Never set on the live site.
+const TEST_SITE = process.env.SALIGUE_TEST_SITE === '1';
+const adminNeedsTwoFactor = (user) => !TEST_SITE && !!user?.admin && !user.two_factor && user.session_method !== 'google';
 const TWO_FACTOR_FIRST = 'Admin needs a strong sign-in. Sign out and sign in again with Continue with Google, or turn on two-step sign-in in Account → Settings.';
 const can = (user, perm) => {
   if (!user?.admin) return false;

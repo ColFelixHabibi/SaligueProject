@@ -37,7 +37,7 @@ test('the app is published as the app that owns Saligue links', () => {
   assert.equal(list[0].target.namespace, 'android_app');
   assert.equal(list[0].target.package_name, PACKAGE_NAME);
   // The package named in the file must be the one the APK is built as, or Android matches nothing.
-  assert.equal(PACKAGE_NAME, /applicationId\s+"([^"]+)"/.exec(gradle)?.[1]);
+  assert.equal(PACKAGE_NAME, /applicationId\s+(?:testApp \? "[^"]+" : )?"([^"]+)"/.exec(gradle)?.[1]);
 });
 
 test('every published key is a SHA-256 Android can compare', () => {

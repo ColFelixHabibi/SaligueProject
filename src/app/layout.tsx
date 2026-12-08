@@ -127,6 +127,10 @@ export default function RootLayout({
           <div className="relative flex min-h-screen flex-col">
             {/* Each part of the frame stands on its own (components/safe.tsx): if one breaks, it steps aside for a
                 moment instead of replacing the whole app with an error page. */}
+            {/* The test copy (test.saligue.com and the Saligue Test app) says so on every page. */}
+            {process.env.NEXT_PUBLIC_TEST_SITE === '1' && (
+              <div className="pointer-events-none fixed bottom-[calc(4.5rem+var(--sab))] left-2 z-[90] rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-extrabold tracking-widest text-black shadow md:bottom-3">TEST</div>
+            )}
             <Safe name="header"><Header /></Safe>
             <Safe name="sidebar"><Sidebar /></Safe>
             <main className="flex-1 pb-[calc(4rem+var(--sab))] md:pb-0 md:pl-[72px] lg:pl-60">{children}</main>

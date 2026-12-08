@@ -3,8 +3,12 @@ apply plugin: 'com.android.application'
 android {
     namespace = "com.indeciana.saligue"
     compileSdk = rootProject.ext.compileSdkVersion
+    // The test app (SALIGUE_TEST_APP=1, scripts/build-app.mjs --test): its own id and name, so it installs next to the
+    // real Saligue and talks to the test copy, test.saligue.com.
+    def testApp = System.getenv('SALIGUE_TEST_APP') == '1'
     defaultConfig {
-        applicationId "com.indeciana.saligue"
+        applicationId testApp ? "com.indeciana.saligue.test" : "com.indeciana.saligue"
+        manifestPlaceholders = [appLabel: testApp ? "Saligue Test" : "Saligue"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 97
