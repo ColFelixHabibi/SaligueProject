@@ -209,3 +209,14 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* INDECIANA's entrance (components/indeciana/house.tsx): the name rises letter by letter, then its pieces are hung. */
+@keyframes house-letter { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes house-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes house-hang { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+.house-letter { animation: house-letter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.house-rise { animation: house-rise 0.6s ease-out both; }
+.house-hang { animation: house-hang 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .house-letter, .house-rise, .house-hang { animation: none; }
+}
