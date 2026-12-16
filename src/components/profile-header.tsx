@@ -98,10 +98,10 @@ export function ProfileHeader({ profile, avatar, onStat, statHref, children }: {
         })}
       </div>
 
-      {children && <div className="mt-4 flex w-full max-w-md items-center justify-center gap-2">{children}</div>}
+      {children && <div className="mt-4 flex w-full max-w-md items-center justify-center gap-2 [&_svg]:!size-5">{children}</div>}
 
       <div className="mt-3 w-full max-w-md space-y-1">
-        {profile.bio ? <ExpandableText text={profile.bio} lines={3} className="text-sm" /> : profile.mine && <p className="text-sm text-muted-foreground">{t('Add a bio so clients know what you sell or teach.')}</p>}
+        {profile.bio ? <ExpandableText text={profile.bio} lines={3} className="text-sm" /> : profile.mine && <p className="text-balance text-sm text-muted-foreground">{t('Add a bio so clients know what you sell or teach.')}</p>}
         <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {profile.isShop ? <span className="flex items-center gap-1"><Store className="h-3.5 w-3.5" /> {t('Shop')}</span> : profile.lessons > 0 && <span className="flex items-center gap-1"><GraduationCap className="h-3.5 w-3.5" /> {t('Teacher')}</span>}
           {profile.shop && <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {profile.shop.city}</span>}

@@ -150,7 +150,7 @@ function ProfileView({ id }: { id: string }) {
   const current = tabs.some((t) => t.value === tab) ? tab : tabs[0].value;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-24 pt-6">
+    <div className="mx-auto max-w-5xl px-4 pb-24 pt-6">
       <ProfileHeader profile={profile} onStat={(k) => (k === 'items' ? setTab('items') : k === 'clients' || k === 'following' ? void openList(k) : undefined)}>
         {profile.mine ? (
           <>
@@ -233,18 +233,18 @@ function ProfileView({ id }: { id: string }) {
       </div>
 
       <div className="mt-3">
-        {current === 'items' && (items.length ? <div className="grid grid-cols-3 gap-0.5">{match(items).map((p) => <ItemTile key={p.id} product={p} views={viewsOf(p.id)} />)}</div> : <Empty icon={Grid3x3} text="No outfits yet" />)}
-        {current === 'resaligued' && <div className="grid grid-cols-3 gap-0.5">{match(reposted).map((p) => <ItemTile key={p.id} product={p} />)}</div>}
-        {current === 'liked' && (liked.length ? <div className="grid grid-cols-3 gap-0.5">{match(liked).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Heart} text="Outfits you like show here" />)}
-        {current === 'saved' && (wishlistItems.length ? <div className="grid grid-cols-3 gap-0.5">{match(wishlistItems).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Bookmark} text="Outfits you save show here" />)}
-        {current === 'videos' && (videos.length ? <div className="grid grid-cols-3 gap-1">{match(videos).map((p) => <PosterTile key={p.id} href={`/product?id=${p.id}`} poster={p.videoPoster ?? p.image} label={p.name} views={viewsOf(p.id)} />)}</div> : <Empty icon={Play} text="No videos yet" />)}
+        {current === 'items' && (items.length ? <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-0.5">{match(items).map((p) => <ItemTile key={p.id} product={p} views={viewsOf(p.id)} />)}</div> : <Empty icon={Grid3x3} text="No outfits yet" />)}
+        {current === 'resaligued' && <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-0.5">{match(reposted).map((p) => <ItemTile key={p.id} product={p} />)}</div>}
+        {current === 'liked' && (liked.length ? <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-0.5">{match(liked).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Heart} text="Outfits you like show here" />)}
+        {current === 'saved' && (wishlistItems.length ? <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-0.5">{match(wishlistItems).map((p) => <ItemTile key={p.id} product={p} />)}</div> : <Empty icon={Bookmark} text="Outfits you save show here" />)}
+        {current === 'videos' && (videos.length ? <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-1">{match(videos).map((p) => <PosterTile key={p.id} href={`/product?id=${p.id}`} poster={p.videoPoster ?? p.image} label={p.name} views={viewsOf(p.id)} />)}</div> : <Empty icon={Play} text="No videos yet" />)}
         {current === 'replays' && (
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-1">
             {match(replays ?? []).map((l) => <PosterTile key={l.id} href={`/live/watch?id=${l.id}`} poster={l.replay?.poster ?? l.thumbnail ?? ''} label={l.title} />)}
           </div>
         )}
         {current === 'lessons' && (lessons === null ? <Skeleton className="h-40" /> : lessons.length ? (
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-1">
             {match(lessons).map((l) => {
               const Icon = topicOf(l.topic).icon;
               return (
@@ -289,8 +289,11 @@ function ItemTile({ product, views }: { product: Product; views?: number }) {
       {product.pinnedAt && <span className="absolute left-1.5 top-1.5 flex items-center gap-0.5 rounded-md bg-primary px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground"><Pin className="h-3 w-3" /> Pinned</span>}
       {product.video && <Play className="absolute right-1.5 top-1.5 h-4 w-4 fill-white text-white drop-shadow" />}
       {product.stock === 0 && <span className="absolute inset-0 flex items-center justify-center bg-black/45 text-xs font-bold text-white">Sold out</span>}
-      <span className="absolute bottom-1.5 left-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] font-bold text-white"><Price product={product} /></span>
-      {!!views && <span className="absolute bottom-1.5 right-1.5 flex items-center gap-0.5 text-[11px] font-bold text-white drop-shadow"><Play className="h-3 w-3" /> {compact(views)}</span>}
+      {/* Price and views each on their own dark label: plain white views could not be read on a light photo. */}
+      <span className="absolute inset-x-1 bottom-1 flex flex-wrap-reverse items-end justify-between gap-1 text-[11px] font-bold text-white">
+        <span className="rounded-md bg-black/60 px-1.5 py-0.5"><Price product={product} /></span>
+        {!!views && <span className="flex items-center gap-0.5 rounded-md bg-black/60 px-1.5 py-0.5"><Play className="h-3 w-3" /> {compact(views)}</span>}
+      </span>
     </Link>
   );
 }
@@ -338,7 +341,7 @@ function BioDialog({ open, onOpenChange, profile, onSaved }: { open: boolean; on
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[92vw] max-w-md">
+      <DialogContent className="w-[92vw] max-w-md rounded-2xl bg-background p-5">
         <DialogHeader><DialogTitle>{profile.isShop ? 'Shop description' : 'Bio'}</DialogTitle></DialogHeader>
         <Textarea rows={5} maxLength={300} value={bio} onChange={(e) => setBio(e.target.value)} placeholder={profile.isShop ? 'What you sell, your style, delivery…' : 'What you teach and your fashion story…'} />
         <p className="text-right text-xs text-muted-foreground">{bio.length}/300</p>

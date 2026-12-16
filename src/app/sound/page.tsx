@@ -61,7 +61,7 @@ function SoundView({ soundKey }: { soundKey: string }) {
           <p className="text-sm text-muted-foreground">
             {t('Original by')} {sound.byId ? <Link href={`/profile?id=${sound.byId}`} className="font-semibold text-foreground hover:underline">{sound.by}</Link> : sound.by}
           </p>
-          <p className="text-sm text-muted-foreground">{sound.uses} {sound.uses === 1 ? t('item') : t('items')}</p>
+          <p className="text-sm text-muted-foreground">{sound.uses} {sound.uses === 1 ? t('outfit') : t('outfits')}</p>
         </div>
       </div>
       <Button asChild size="lg" className="h-12 w-full rounded-full sm:w-auto">

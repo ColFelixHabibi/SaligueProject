@@ -12,7 +12,10 @@ export function SellerAvatar({ src, name, className, userId }: { src?: string | 
   const avatar = (
     <Avatar className={cn('h-9 w-9', className)}>
       <AvatarImage src={src ?? undefined} alt={name} className="object-cover" />
-      <AvatarFallback className="bg-primary/10 font-semibold text-primary">{name.charAt(0).toUpperCase() || '?'}</AvatarFallback>
+      <AvatarFallback className="bg-primary/10 font-semibold text-primary [container-type:size]">
+        {/* The letter grows with the circle: at one fixed size it was lost in the big photo at the top of a profile. */}
+        <span className="text-[42cqmin] leading-none">{name.charAt(0).toUpperCase() || '?'}</span>
+      </AvatarFallback>
     </Avatar>
   );
   if (!userId) return avatar;

@@ -207,7 +207,7 @@ function SearchContent() {
   return (
     <div className="container mx-auto space-y-4 px-4 pb-6 pt-2 md:space-y-6 md:py-8">
       <PageIntro icon={Compass} title="Explore" subtitle="Every outfit on Saligue. Search, filter and compare." />
-      <div className="sticky top-[calc(4rem+var(--sat))] z-30 -mx-4 bg-background/95 px-4 py-2 backdrop-blur md:static md:mx-0 md:bg-transparent md:p-0">
+      <div className="sticky top-[calc(4rem+var(--sat))] z-30 -mx-4 max-md:!mt-0 bg-background/95 px-4 py-2 backdrop-blur md:static md:mx-0 md:bg-transparent md:p-0">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -222,7 +222,7 @@ function SearchContent() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onFocus={warmUpSearch}
-                placeholder="Search outfits, brands, colours…"
+                placeholder="Search outfits"
                 className="h-11 rounded-full bg-muted pl-10 text-base"
                 enterKeyHint="search"
               />
@@ -271,7 +271,7 @@ function SearchContent() {
               </SheetContent>
             </Sheet>
             <p className="text-sm text-muted-foreground">
-              <b className="text-foreground">{shown.length}</b> {shown.length === 1 ? 'item' : 'items'}
+              <b className="text-foreground">{shown.length}</b> {shown.length === 1 ? 'outfit' : 'outfits'}
               {results && (queryPhoto ? ' like your photo' : text ? <> for “{text}”</> : '')}
             </p>
             {queryPhoto && (

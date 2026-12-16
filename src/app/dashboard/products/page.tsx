@@ -131,7 +131,7 @@ function ProductsTable() {
       const { changed } = await api<{ changed: number }>('/seller/products/bulk', { body: { ids, action } });
       setSelected(new Set());
       const verb = { active: 'published', draft: 'moved to drafts', archived: 'archived', delete: 'deleted' }[action];
-      toast({ title: `${changed} ${changed === 1 ? 'item' : 'items'} ${verb}` });
+      toast({ title: `${changed} ${changed === 1 ? 'outfit' : 'outfits'} ${verb}` });
     } catch (error) {
       toast({ variant: 'destructive', title: 'Could not update', description: friendlyError(error) });
     }
@@ -281,13 +281,13 @@ function ProductsTable() {
             </Table>
           )}
         </CardContent>
-        <div className="border-t px-4 py-2 text-xs text-muted-foreground">Showing {shown.length} of {products.length} items</div>
+        <div className="border-t px-4 py-2 text-xs text-muted-foreground">Showing {shown.length} of {products.length} outfits</div>
       </Card>
 
       <AlertDialog open={!!confirmDelete} onOpenChange={(open) => !open && setConfirmDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {confirmDelete?.length === 1 ? 'this outfit' : `${confirmDelete?.length} items`}?</AlertDialogTitle>
+            <AlertDialogTitle>Delete {confirmDelete?.length === 1 ? 'this outfit' : `${confirmDelete?.length} outfits`}?</AlertDialogTitle>
             <AlertDialogDescription>This cannot be undone. Orders that already include it stay as they are. To hide an outfit for now, archive it instead.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-row justify-end gap-3 space-x-0">

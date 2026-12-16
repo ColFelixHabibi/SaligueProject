@@ -86,7 +86,7 @@ export default function Header() {
             </Link>
           </Button>}
           {<Button variant="ghost" size="icon" className="relative" asChild>
-            <Link href="/cart" aria-label={`Cart, ${cartCount} items`}>
+            <Link href="/cart" aria-label={`Cart, ${cartCount} outfits`}>
               <ShoppingBag className="h-5 w-5" />
               {cartCount > 0 && (
                 <Badge className="absolute -right-0.5 -top-0.5 h-5 min-w-5 justify-center rounded-full px-1 text-[10px]">{cartCount}</Badge>

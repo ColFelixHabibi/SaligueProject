@@ -83,7 +83,7 @@ export default function MyHistory() {
         <div>
           <p className="font-semibold">What you saw</p>
           {/* Kept for this person alone: nobody else, shop or shopper, can see it. */}
-          <p className="text-xs text-muted-foreground">{items.length} {items.length === 1 ? 'item' : 'items'} · only you can see this list</p>
+          <p className="text-xs text-muted-foreground">{items.length} {items.length === 1 ? 'outfit' : 'outfits'} · only you can see this list</p>
         </div>
         <Button variant="outline" size="sm" className="text-destructive hover:text-destructive" onClick={() => void clear()} disabled={busy}>
           <Trash2 className="mr-1.5 h-4 w-4" /> {busy ? 'Clearing…' : 'Delete all'}

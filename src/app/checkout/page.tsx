@@ -132,7 +132,7 @@ export default function CheckoutPage() {
       <div className="container mx-auto max-w-md px-4 py-16 text-center">
         <Lock className="mx-auto mb-4 h-12 w-12 text-primary" />
         <h1 className="text-2xl font-extrabold">Log in to check out</h1>
-        <p className="mt-2 text-muted-foreground">Your bag ({cartItems.length} {cartItems.length === 1 ? 'item' : 'items'}) is kept.</p>
+        <p className="mt-2 text-muted-foreground">Your bag ({cartItems.length} {cartItems.length === 1 ? 'outfit' : 'outfits'}) is kept.</p>
         <div className="mt-6 grid gap-2">
           <Button size="lg" onClick={() => setRegisterOpen(true)}>Create account</Button>
           <Button size="lg" variant="outline" onClick={() => setLoginOpen(true)}>Log in</Button>

@@ -331,7 +331,7 @@ export function AccountsAdmin() {
             <div className="flex flex-wrap items-center gap-2">
               <div className="min-w-0 flex-1">
                 <p className="break-words font-semibold">{a.name} {a.adminLevel ? <Badge variant="outline" className="ml-1">{a.adminLevel === 1 ? 'Main admin' : 'Sub-admin'}</Badge> : null}{a.official && <Badge variant="outline" className="ml-1">INDECIANA</Badge>}{a.twoFactor && <Badge variant="outline" className="ml-1">Two-step sign-in</Badge>}</p>
-                <p className="truncate text-xs text-muted-foreground">{a.email} · {a.items} items · {a.orders} orders · since {day(a.createdAt)}</p>
+                <p className="truncate text-xs text-muted-foreground">{a.email} · {a.items} outfits · {a.orders} orders · since {day(a.createdAt)}</p>
                 {a.suspended && <p className="text-xs font-semibold text-destructive">{step(a)}{a.suspendReason ? ` · ${a.suspendReason}` : ''}</p>}
               </div>
               {a.adminLevel !== 1 && !a.suspended && (

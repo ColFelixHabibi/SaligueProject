@@ -192,7 +192,7 @@ export function SoundPicker({ open, onOpenChange, onPick }: { open: boolean; onO
               </Button>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">♪ {s.name}</p>
-                <p className="truncate text-xs text-muted-foreground">{s.by} · {s.uses} {s.uses === 1 ? t('item') : t('items')} · {time(s.duration)}</p>
+                <p className="truncate text-xs text-muted-foreground">{s.by} · {s.uses} {s.uses === 1 ? t('outfit') : t('outfits')} · {time(s.duration)}</p>
               </div>
               <Button type="button" size="sm" className="shrink-0 rounded-full" onClick={() => { stopPlaying(); onPick(s); }}>{t('Use')}</Button>
             </div>

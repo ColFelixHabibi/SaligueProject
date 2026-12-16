@@ -258,7 +258,7 @@ export function OutfitStudio({ products, person, landmarks, personUrl, photoUrl,
       // Each piece the AI actually drew and the shopper is buying is a vote for the AI that drew it
       // (src/lib/ai/studio.ts → keepLook): the try-on chain learns which engine people trust.
       for (const item of redrawable) keepLook(item.image, outfitSlot(item));
-      toast({ title: 'Outfit added to your bag', description: `${outfit.length} items · ${formatPrice(total)}` });
+      toast({ title: 'Outfit added to your bag', description: `${outfit.length} outfits · ${formatPrice(total)}` });
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Could not add to bag', description: friendlyError(error) });
     }

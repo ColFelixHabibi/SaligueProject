@@ -585,7 +585,7 @@ describe('links shared into other apps show a card', { skip: built ? false : 'no
     const patched = await call(`/products/${product.id}`, { method: 'PATCH', token: shop.token, body: { description: `Summer jacket #${tag}` } });
     assert.equal(patched.status, 200, JSON.stringify(patched.json));
     const { html } = await page(`/tag?t=${tag}`);
-    assert.equal(tagIn(html, 'og:title'), `#${tag} · 1 item on Saligue`);
+    assert.equal(tagIn(html, 'og:title'), `#${tag} · 1 outfit on Saligue`);
     assert.match(tagIn(html, 'og:image'), /^https?:\/\//);
   });
   test('a page with nothing behind it gets the site card, never a made-up item', async () => {

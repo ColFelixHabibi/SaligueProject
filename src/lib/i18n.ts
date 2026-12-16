@@ -300,6 +300,9 @@ const DICT: Record<string, [rw: string, fr: string]> = {
   'Tap to undo': ['Kanda ubikureho', 'Touchez pour annuler'],
   'To your phone': ['Muri telefoni yawe', 'Sur votre téléphone'],
   'To your device': ['Mu gikoresho cyawe', 'Sur votre appareil'],
+  'Fit your photo': ['Tunganya ifoto yawe', 'Ajustez votre photo'],
+  'Drag the photo to move it': ['Kurura ifoto uyimure', 'Faites glisser la photo pour la déplacer'],
+  Zoom: ['Kuza', 'Zoom'],
   'Save photo': ['Bika ifoto', 'Enregistrer la photo'],
   'Save video': ['Bika videwo', 'Enregistrer la vidéo'],
   // Clients, Network and chat.
@@ -642,8 +645,8 @@ const DICT: Record<string, [rw: string, fr: string]> = {
   'Original by': ['Umwimerere wa', 'Original de'],
   'Search sounds': ['Shakisha amajwi', 'Rechercher des sons'],
   'No sounds yet. Add your own music and others can use it.': ['Nta majwi arahari. Ongeraho umuziki wawe n’abandi bawukoreshe.', 'Pas encore de sons. Ajoutez votre musique et d’autres pourront l’utiliser.'],
-  item: ['igicuruzwa', 'article'],
-  items: ['ibicuruzwa', 'articles'],
+  outfit: ['umwambaro', 'tenue'],
+  outfits: ['imyambaro', 'tenues'],
   Use: ['Koresha', 'Utiliser'],
   'Use this sound': ['Koresha iri jwi', 'Utiliser ce son'],
   // The Saligue balance and withdrawals (src/components/wallet-card.tsx).

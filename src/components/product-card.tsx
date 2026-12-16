@@ -49,7 +49,7 @@ function ShopTile({ product, className, sponsoredBy }: { product: Product; class
       <div className="relative overflow-hidden rounded-2xl bg-muted">
         <Link href={href} className="block aspect-[4/5]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={product.videoPoster ?? product.image} alt={product.name} loading="lazy" className={cn('h-full w-full transition-transform duration-500 group-hover:scale-105', product.photoType === 'worn' || product.videoPoster ? 'object-cover' : 'object-contain p-4')} />
+          <img src={product.videoPoster ?? product.image} alt={product.name} loading="lazy" className={cn('h-full w-full transition-transform duration-500 group-hover:scale-105', product.photoType === 'worn' || product.videoPoster ? 'object-cover' : 'object-contain p-4 md:pb-14')} />
           {product.video && <span className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white"><Play className="h-3.5 w-3.5 fill-current" /></span>}
         </Link>
         <button
@@ -61,8 +61,9 @@ function ShopTile({ product, className, sponsoredBy }: { product: Product; class
         >
           <Heart className={cn('h-5 w-5', liked ? 'fill-primary text-primary' : 'text-foreground')} />
         </button>
-        <Link href={`/mirror?item=${product.id}`} className="absolute bottom-2 right-2 flex h-9 items-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground shadow transition hover:bg-primary/90">
-          <Wand2 className="h-4 w-4" /> Wear it
+        <Link href={`/mirror?item=${product.id}`} aria-label={`Wear it: ${product.name}`} title="Wear it" className="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center gap-1.5 rounded-full bg-primary text-xs font-semibold text-primary-foreground shadow transition hover:bg-primary/90 md:h-9 md:w-auto md:px-3">
+          {/* The wand alone on phones, as on the feed: the words covered a third of a small photo. */}
+          <Wand2 className="h-5 w-5 md:h-4 md:w-4" /> <span className="hidden md:inline">Wear it</span>
         </Link>
         {product.official && (
           <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-foreground/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-background">

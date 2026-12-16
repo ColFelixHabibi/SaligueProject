@@ -2,10 +2,16 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
-import { LayoutGrid } from 'lucide-react';
+import { Brush, Footprints, Glasses, GraduationCap, LayoutGrid, Moon, Shirt, ShoppingBag, Watch, type LucideIcon } from 'lucide-react';
 import { useProductStore } from '@/hooks/use-product-store';
-import { CATEGORIES } from '@/lib/categories';
+import { CATEGORIES, type Category } from '@/lib/categories';
 import { cn } from '@/lib/utils';
+
+// Until a category has its first outfit, its icon stands for it (the Fitting Room uses the same ones).
+const ICONS: Record<Category, LucideIcon> = {
+  top: Shirt, outerwear: Shirt, dress: Shirt, bottom: Shirt, shoes: Footprints, hat: GraduationCap, eyewear: Glasses,
+  bag: ShoppingBag, beauty: Brush, underwear: Moon, accessory: Watch,
+};
 
 /**
  * Categories as round pictures with one word under each, like Amazon and Alibaba: a real item from the shop
@@ -46,6 +52,7 @@ export function CategoryStrip({ value, onChange, allowAll = true, withBoutique =
       {CATEGORIES.map((c) => {
         const active = value === c.value;
         const cover = covers.get(c.value);
+        const Icon = ICONS[c.value];
         return (
           <button key={c.value} type="button" role="tab" aria-selected={active} title={c.label} onClick={() => onChange(active ? null : c.value)} className="flex shrink-0 flex-col items-center gap-1">
             <span className={bubble(active)}>
@@ -53,7 +60,7 @@ export function CategoryStrip({ value, onChange, allowAll = true, withBoutique =
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={cover} alt="" loading="lazy" className="h-full w-full object-contain p-2" />
               ) : (
-                <span className="text-lg font-bold text-muted-foreground">{c.short.charAt(0)}</span>
+                <Icon className="h-7 w-7 text-muted-foreground" />
               )}
             </span>
             <span className={label(active)}>{c.short}</span>

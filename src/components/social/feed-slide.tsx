@@ -192,7 +192,9 @@ export function FeedSlide({ product, reason, sponsoredBy, resaliguedBy, onHide }
               }}
               className="absolute inset-0 h-full w-full object-contain pb-24" aria-label={product.name} />
           ) : (
-            <Link href={productHref(product)} className="absolute inset-0 flex items-center justify-center p-4 pb-28">
+            // An outfit alone stays clear of the tabs above, the buttons at its side and the words below; someone wearing it
+            // is shown larger and only clears the tabs.
+            <Link href={productHref(product)} className={cn('absolute inset-0 flex items-center justify-center px-4 pt-14', commentsOpen ? 'pb-4' : product.photoType === 'worn' ? 'pb-28' : 'pb-48 pr-[4.5rem] md:px-[4.5rem]')}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={m.src} alt={product.name} loading="lazy" className="max-h-full max-w-full rounded-xl object-contain shadow-2xl" />
             </Link>

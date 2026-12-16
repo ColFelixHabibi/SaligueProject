@@ -5799,7 +5799,7 @@ route('POST', '/api/admin/users/([\\w-]+)/delete', ({ user, params, body }) => {
   if (balance > 0) fail(409, 'balance', `Saligue still owes this account ${money(balance)}. Pay it out first.`);
   const items = db.prepare('select count(*) as n from products where seller_id = ?').get(target.id).n;
   eraseAccount(target, 'Deleted by the main admin');
-  logAdmin(user, 'deleted at once', `${target.email} (${items} item${items === 1 ? '' : 's'})`);
+  logAdmin(user, 'deleted at once', `${target.email} (${items} outfit${items === 1 ? '' : 's'})`);
   return { ok: true, items };
 });
 
@@ -7390,7 +7390,7 @@ function sharePreview(pathname, params) {
         const items = rows.filter((p) => hashtagsIn(`${p.name} ${p.description}`).includes(tag));
         if (items.length) {
           return {
-            title: `#${tag} · ${items.length} item${items.length === 1 ? '' : 's'} on Saligue`,
+            title: `#${tag} · ${items.length} outfit${items.length === 1 ? '' : 's'} on Saligue`,
             description: `Clothes and accessories with #${tag}. See them on you before you buy.`,
             image: abs(items[0].img),
           };

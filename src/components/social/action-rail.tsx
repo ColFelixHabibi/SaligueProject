@@ -74,24 +74,27 @@ export function ActionRail({ product, commentsOpen, onToggleComments, variant, h
       <Glyph className={cn('h-5 w-5', active && fill)} />
     );
 
+  // On the feed a number sits on the same light ground as its icon: it was lost on dark photos.
+  const number = overlay ? '-mt-0.5 rounded-full bg-background/90 px-1.5 leading-4' : undefined;
+
   return (
     <div className={cn(overlay ? 'flex flex-col items-center gap-4 [@media(max-height:860px)]:gap-2' : 'flex flex-wrap items-center justify-between gap-x-1')}>
       <button type="button" className={button} onClick={() => run(() => toggleLike(product.id))} aria-pressed={liked} aria-label="Like" title="Like">
         {icon(Heart, liked, 'fill-primary text-primary')}
-        {likeCount > 0 && !hideLikes && <span>{compact(likeCount)}</span>}
+        {likeCount > 0 && !hideLikes && <span className={number}>{compact(likeCount)}</span>}
       </button>
       {on('comments') && <button type="button" className={button} onClick={onToggleComments} aria-expanded={commentsOpen} aria-label="Comments" title="Comments">
         {icon(MessageCircle, commentsOpen, 'fill-current')}
       </button>}
       <button type="button" className={button} onClick={() => run(() => (saved ? removeFromWishlist(product.id) : addToWishlist(product)))} aria-pressed={saved} aria-label={saved ? 'Saved' : 'Save'} title={saved ? 'Saved' : 'Save'}>
         {icon(Bookmark, saved, 'fill-current')}
-        {saveCount > 0 && <span>{compact(saveCount)}</span>}
+        {saveCount > 0 && <span className={number}>{compact(saveCount)}</span>}
       </button>
       {/* Resaligue: repost to your clients' Network, with how many have resaligued it. */}
       {!mine && (
         <button type="button" className={button} onClick={() => run(async () => { const now = await toggleResaligue(product.id); toast({ title: now ? t('Resaligued') : t('Resaligue removed') }); })} aria-pressed={resaligued} aria-label={t('Resaligue')} title={t('Resaligue')}>
           {icon(Repeat2, resaligued, 'text-primary')}
-          {resaligueCount > 0 && <span>{compact(resaligueCount)}</span>}
+          {resaligueCount > 0 && <span className={number}>{compact(resaligueCount)}</span>}
         </button>
       )}
       {!hideWearIt && (
