@@ -45,7 +45,7 @@ export function Hub({ tone, kicker, title, avatar, avatarName, action, items, ac
     i.href ? (
       <Link key={i.key} href={i.href} onClick={() => setOpen(false)} aria-current={i.key === activeKey ? 'page' : undefined} className={className}>{inner}</Link>
     ) : (
-      <button key={i.key} type="button" onClick={() => { i.onSelect?.(); setOpen(false); }} aria-current={i.key === activeKey ? 'page' : undefined} className={cn(className, 'text-left')}>{inner}</button>
+      <button key={i.key} type="button" onClick={() => { i.onSelect?.(); setOpen(false); }} aria-current={i.key === activeKey ? 'page' : undefined} className={cn('text-left', className)}>{inner}</button>
     );
 
   return (

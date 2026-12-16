@@ -182,9 +182,9 @@ export default function ProductView({ id }: { id: string | null }) {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <div className="flex justify-between items-start">
-                <div>
-                  <Badge variant="outline">{categoryLabel(product.category)}{product.type ? ` · ${product.type}` : ''}</Badge>
+              <div className="flex flex-wrap-reverse items-center justify-between gap-x-4 gap-y-3 sm:flex-nowrap sm:items-start">
+                <div className="min-w-0">
+                  <Badge variant="outline" className="whitespace-nowrap">{categoryLabel(product.category)}{product.type ? ` · ${product.type}` : ''}</Badge>
                   <CardTitle className="text-3xl lg:text-4xl font-extrabold mt-2">{product.name}</CardTitle>
                 </div>
                 <div className="text-right">

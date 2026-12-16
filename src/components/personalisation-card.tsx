@@ -77,23 +77,23 @@ export function PersonalisationCard() {
           <Button variant="outline" onClick={clearSeen}>Clear my history</Button>
         </div>
         <div className="flex items-center justify-between gap-4 border-t pt-4">
-          <Label htmlFor="autoplay" className="flex items-center gap-2 font-medium"><PlayCircle className="h-4 w-4 text-primary" /> Autoplay videos <span className="font-normal text-muted-foreground">· tap a video to pause</span></Label>
+          <Label htmlFor="autoplay" className="flex items-center gap-2 font-medium"><PlayCircle className="h-4 w-4 shrink-0 text-primary" /> <span className="leading-snug">Autoplay videos <span className="block font-normal text-muted-foreground sm:inline"><span className="hidden sm:inline">· </span>tap a video to pause</span></span></Label>
           <Switch id="autoplay" checked={autoplay && !saver} disabled={saver} onCheckedChange={setAutoplay} />
         </div>
         <div className="flex items-center justify-between gap-4 border-t pt-4">
-          <Label htmlFor="data-saver" className="flex items-center gap-2 font-medium"><Gauge className="h-4 w-4 text-primary" /> Data saver <span className="font-normal text-muted-foreground">· videos play when you tap</span></Label>
+          <Label htmlFor="data-saver" className="flex items-center gap-2 font-medium"><Gauge className="h-4 w-4 shrink-0 text-primary" /> <span className="leading-snug">Data saver <span className="block font-normal text-muted-foreground sm:inline"><span className="hidden sm:inline">· </span>videos play when you tap</span></span></Label>
           <Switch id="data-saver" checked={saver} onCheckedChange={setDataSaver} />
         </div>
         <div className="flex items-center justify-between gap-4 border-t pt-4">
-          <Label htmlFor="hide-likes" className="flex items-center gap-2 font-medium"><HeartOff className="h-4 w-4 text-primary" /> Hide like counts <span className="font-normal text-muted-foreground">· less comparing</span></Label>
+          <Label htmlFor="hide-likes" className="flex items-center gap-2 font-medium"><HeartOff className="h-4 w-4 shrink-0 text-primary" /> <span className="leading-snug">Hide like counts <span className="block font-normal text-muted-foreground sm:inline"><span className="hidden sm:inline">· </span>less comparing</span></span></Label>
           <Switch id="hide-likes" checked={hideLikes} onCheckedChange={setHideLikes} />
         </div>
         <div className="flex items-center justify-between gap-4 border-t pt-4">
-          <Label htmlFor="live-in-feed" className="flex items-center gap-2 font-medium"><Radio className="h-4 w-4 text-primary" /> Lives in For You <span className="font-normal text-muted-foreground">· a silent preview while you scroll</span></Label>
+          <Label htmlFor="live-in-feed" className="flex items-center gap-2 font-medium"><Radio className="h-4 w-4 shrink-0 text-primary" /> <span className="leading-snug">Lives in For You <span className="block font-normal text-muted-foreground sm:inline"><span className="hidden sm:inline">· </span>a silent preview while you scroll</span></span></Label>
           <Switch id="live-in-feed" checked={liveInFeed} onCheckedChange={(v) => setLivePref('liveInFeed', v)} />
         </div>
         <div className="flex items-center justify-between gap-4 border-t pt-4">
-          <Label htmlFor="gift-nudge" className="flex items-center gap-2 font-medium"><Gift className="h-4 w-4 text-primary" /> Gift reminders in lives <span className="font-normal text-muted-foreground">· once, after a minute</span></Label>
+          <Label htmlFor="gift-nudge" className="flex items-center gap-2 font-medium"><Gift className="h-4 w-4 shrink-0 text-primary" /> <span className="leading-snug">Gift reminders in lives <span className="block font-normal text-muted-foreground sm:inline"><span className="hidden sm:inline">· </span>once, after a minute</span></span></Label>
           <Switch id="gift-nudge" checked={giftNudge} onCheckedChange={(v) => setLivePref('giftNudge', v)} />
         </div>
         <div className="space-y-2 border-t pt-4">

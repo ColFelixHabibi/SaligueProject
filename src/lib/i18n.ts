@@ -522,7 +522,7 @@ const DICT: Record<string, [rw: string, fr: string]> = {
   // well: a guest, or a shopper past the hourly limit, is answered from the catalogue in their own language.
   'AI Stylist': ['Umujyanama w’imyambaro AI', 'Styliste IA'],
   'Not sure what to wear?': ['Ntuzi icyo kwambara?', 'Vous ne savez pas quoi porter ?'],
-  'Say where you are going. The AI stylist picks real items from Saligue.': ['Vuga aho ujya. AI ihitamo ibicuruzwa nyabyo bya Saligue.', 'Dites où vous allez. Le styliste IA choisit de vrais articles de Saligue.'],
+  'Say where you are going. The AI stylist picks real outfits from Saligue.': ['Vuga aho ujya. AI ihitamo imyambaro nyayo ya Saligue.', 'Dites où vous allez. Le styliste IA choisit de vraies tenues de Saligue.'],
   'Say where you are going. Every piece is real, in stock, and from a Saligue shop.': ['Vuga aho ujya. Buri gicuruzwa ni icy’ukuri, kiri mu bubiko, kandi gituruka mu iduka rya Saligue.', 'Dites où vous allez. Chaque pièce est réelle, en stock, et vient d’une boutique Saligue.'],
   'Style me': ['Nyambika', 'Habillez-moi'],
   'Where are you going?': ['Ujya he?', 'Où allez-vous ?'],

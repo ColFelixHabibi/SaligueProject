@@ -299,7 +299,7 @@ function Mirror() {
   return (
     <div className="container mx-auto px-4 pb-6 pt-3 md:py-10">
       {chosen && <LocateSellerDialog product={chosen.product} image={chosen.image} onClose={() => setChosen(null)} />}
-      <div className="mb-6 flex items-start gap-3">
+      <div className={cn('items-start justify-end gap-3 md:mb-6 md:flex', somethingToClear ? 'mb-4 flex' : 'hidden')}>
         <PageIntro icon={Wand2} title="Fitting Room" subtitle="See yourself wearing it before you buy." className="min-w-0 flex-1" />
         {somethingToClear && (
           <Button variant="outline" className="shrink-0 rounded-full" onClick={startFresh}>
@@ -315,7 +315,7 @@ function Mirror() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Sparkles className="h-5 w-5" /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-semibold min-[360px]:text-base">Not sure what to wear?</span>
-              <span className="block text-xs leading-snug text-muted-foreground min-[360px]:text-sm">Say where you are going. The AI stylist picks real items from Saligue.</span>
+              <span className="block text-xs leading-snug text-muted-foreground min-[360px]:text-sm">Say where you are going. The AI stylist picks real outfits from Saligue.</span>
             </span>
             <span className="shrink-0 text-sm font-bold text-primary">Style me</span>
           </Link>
