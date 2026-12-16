@@ -237,7 +237,7 @@ function Setup() {
           <Textarea id="live-desc" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} placeholder="What you'll show, sizes available, special prices, delivery…" className="min-h-24" />
         </div>
         <div className="space-y-2">
-          <Label className="font-semibold">Items to show ({picked.length})</Label>
+          <Label className="font-semibold">Outfits to show ({picked.length})</Label>
           {mine.length === 0 ? (
             <p className="text-sm text-muted-foreground">You have no outfits on sale. <Link href="/sell" className="text-primary underline">Add one</Link> to sell during the live.</p>
           ) : (

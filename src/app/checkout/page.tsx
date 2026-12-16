@@ -240,7 +240,7 @@ export default function CheckoutPage() {
           <Card className="md:sticky md:top-24">
             <CardHeader>
               <CardTitle>Order summary</CardTitle>
-              {shops.length > 1 && <CardDescription>Items from {shops.length} shops — each shop gets its own order.</CardDescription>}
+              {shops.length > 1 && <CardDescription>Outfits from {shops.length} shops — each shop gets its own order.</CardDescription>}
             </CardHeader>
             <CardContent className="space-y-4">
               {shops.map((items) => (

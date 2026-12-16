@@ -19,9 +19,9 @@ export default function CartPage() {
 
   return (
     <div className="container mx-auto max-w-4xl py-8 px-4 md:py-12">
-      <div className="text-center mb-12">
-        <ShoppingCart className="mx-auto h-16 w-16 mb-4 text-primary" />
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Your Cart</h1>
+      <div className="mb-6 text-center md:mb-12">
+        <ShoppingCart className="mx-auto mb-4 hidden h-16 w-16 text-primary md:block" />
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Your Cart</h1>
       </div>
 
       {cartItems.length > 0 ? (
@@ -29,20 +29,22 @@ export default function CartPage() {
           <div className="md:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle>Cart Items ({cartItems.length})</CardTitle>
+                <CardTitle>Outfits ({cartItems.length})</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <div className="divide-y">
                   {cartItems.map((item) => (
-                    <div key={item.id} className="flex items-center gap-4 p-4">
+                    <div key={item.id} className="flex items-start gap-4 p-4 sm:items-center">
                       <Image
                         src={item.image}
                         alt={item.name}
                         width={80}
                         height={100}
-                        className="h-[100px] w-20 rounded-md bg-muted object-contain p-1"
+                        className="h-[100px] w-20 shrink-0 rounded-md bg-muted object-contain p-1"
                       />
-                      <div className="flex-1">
+                      {/* Phones: how many and Remove sit under the name; beside it they squeezed it and ran off the screen. */}
+                      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                      <div className="min-w-0 flex-1">
                         <Link href={productHref(item)} className="font-semibold hover:underline">
                           {item.name}
                         </Link>
@@ -61,6 +63,7 @@ export default function CartPage() {
                       <div className="flex items-center gap-2">
                         <Input
                           type="number"
+                          aria-label={`How many: ${item.name}`}
                           min="1"
                           max={item.stock ?? 99}
                           value={item.quantity}
@@ -76,6 +79,7 @@ export default function CartPage() {
                           <Trash2 className="h-4 w-4" />
                           <span className="sr-only">Remove</span>
                         </Button>
+                      </div>
                       </div>
                     </div>
                   ))}
