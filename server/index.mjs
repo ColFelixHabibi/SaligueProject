@@ -11,6 +11,7 @@ import { mailConfigured, mailFrom, sendEmail, sendEmailNow, siteUrl, smtpUrlFor,
 import { HOME_ADDRESS, toOrigins } from '../scripts/site-url.mjs';
 import { sendMobileMoney, transferStatus, transfersReady, findByReference, paymentSettings, paymentsEnabled, startCheckout, toCharge, verifyTransaction, webhookIsGenuine } from './payments.mjs';
 import { REALISTIC_CATEGORIES, REALISTIC_QUALITIES, checkOwnAi, clearResting, falKey, hfToken, ownAi, tellStudio, tryOn, unlimitedTryOn, whenPaidTryOnDown } from './tryon.mjs';
+import { fitAvatarUrl } from './avatar-fit.mjs';
 import { moveImagesToFiles, releaseMedia, serveMedia, storeImage, sweepMedia } from './media.mjs';
 import { MAX_REPLAY_BYTES, processReplay, serverRecordingFile, processVideo, receiveUpload, replayFile, storeVoice } from './video.mjs';
 import { AUTO_LANGUAGES, captionMissing, captionsAvailable, cuesToVtt, enqueueCaptions, storeVtt, textToVtt } from './captions.mjs';
@@ -1136,7 +1137,7 @@ route('POST', '/api/auth/me/delete', ({ user, body }) => {
   return { ok: true };
 });
 
-route('PATCH', '/api/auth/me', ({ user, body }) => {
+route('PATCH', '/api/auth/me', async ({ user, body }) => {
   if (!user) fail(401, 'not_signed_in', 'Please sign in.');
   if (body.displayName !== undefined) {
     const name = String(body.displayName).trim().slice(0, 80);
@@ -1168,7 +1169,8 @@ route('PATCH', '/api/auth/me', ({ user, body }) => {
     const avatar = body.avatar === null ? null : String(body.avatar);
     if (avatar !== null && (!/^data:image\/(jpeg|png|webp);base64,/.test(avatar) || avatar.length > 1_000_000)) fail(400, 'invalid_image', 'Use a JPG, PNG or WebP photo under 700 KB.');
     const before = user.avatar ?? null;
-    db.prepare('update users set avatar = ? where id = ?').run(avatar && storeImage(avatar), user.id);
+    // A logo whose ends would be under the circle's edge is made whole (avatar-fit.mjs), whatever app sent it.
+    db.prepare('update users set avatar = ? where id = ?').run(avatar && storeImage(await fitAvatarUrl(avatar)), user.id);
     // The photo that was there is no longer shown anywhere (unless an item or a status uses the same file).
     if (before) releaseMedia(before);
     broadcast('products');

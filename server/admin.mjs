@@ -23,9 +23,12 @@
 //                                               switch on online payments (Flutterwave), e.g. ... FLWSECK-xxx myhash RWF 1450
 //   node server/admin.mjs payments off          switch online payments off
 //   node server/admin.mjs testmail <email>      send a test email (shows whether the mail account works)
+//   node server/admin.mjs fitphotos             refit saved profile photos whose logo is cut by the circle (safe to repeat)
 //   node server/admin.mjs aiserver <url> <key>   use Saligue's own AI server (ai-server/install.sh) first; "off" to stop
 //   node server/admin.mjs tryon <fal key>        unlimited realistic try-on with FASHN on fal.ai (pay per image); "off" to stop
 import { randomBytes, randomUUID, scryptSync } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { db, json, makeUsername, transaction } from './db.mjs';
 import { learn } from './learn.mjs';
 import { sendEmail, verifyMailAccount } from './mail.mjs';
@@ -98,6 +101,24 @@ if (command === 'official' || command === 'unofficial') {
   const done = db.prepare('update users set admin = 1, admin_level = 1 where email = ?').run(String(email ?? '').toLowerCase());
   console.log(done.changes ? `${email} can now open Platform settings (Me → Platform settings).` : `No account with the email ${email}.`);
   if (!done.changes) process.exit(1);
+} else if (command === 'fitphotos') {
+  const { fitAvatar } = await import('./avatar-fit.mjs');
+  const { MEDIA_DIR, releaseMedia, storeImage } = await import('./media.mjs');
+  let fixed = 0;
+  const people = db.prepare("select id, email, avatar from users where avatar is not null").all();
+  for (const u of people) {
+    const file = /^\/media\/([\w-]+\.\w+)$/.exec(u.avatar)?.[1];
+    const bytes = file && existsSync(join(MEDIA_DIR, file)) ? readFileSync(join(MEDIA_DIR, file)) : Buffer.from(u.avatar.split(',')[1] ?? '', 'base64');
+    const fitted = await fitAvatar(bytes);
+    if (!fitted) continue;
+    // Only if it is still the photo that was read: someone may have just chosen a new one.
+    const { changes } = db.prepare('update users set avatar = ? where id = ? and avatar = ?').run(storeImage(`data:image/jpeg;base64,${fitted.toString('base64')}`), u.id, u.avatar);
+    if (!changes) continue;
+    releaseMedia(u.avatar);
+    fixed += 1;
+    console.log(`refitted: ${u.email}`);
+  }
+  console.log(`${people.length} profile photos checked, ${fixed} refitted.`);
 } else if (command === 'purge') {
   // Removes a test or demo account completely, for a clean start: the account, its items, lessons and lives, its
   // orders on both sides, its money records, and every row that points at it. Unlike deleting an account in the app,
