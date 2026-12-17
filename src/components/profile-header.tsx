@@ -64,7 +64,7 @@ export function ProfileHeader({ profile, avatar, onStat, statHref, children }: {
     <div className="flex flex-col items-center text-center">
       {avatar ?? (profile.liveId ? (
         <Link href={`/live/watch?id=${profile.liveId}`} className="relative" aria-label={`${profile.name} is live: watch`}>
-          <span className="block rounded-full bg-gradient-to-tr from-primary to-[#e30613] p-[3px]"><SellerAvatar src={profile.avatar} name={profile.name} className="h-24 w-24 ring-4 ring-background" /></span>
+          <span className="flex rounded-full bg-gradient-to-tr from-primary to-[#e30613] p-[3px]"><SellerAvatar src={profile.avatar} name={profile.name} className="h-24 w-24 ring-4 ring-background" /></span>
           <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-0.5 rounded-md bg-primary px-1.5 text-[10px] font-extrabold text-primary-foreground ring-2 ring-background"><Radio className="h-3 w-3" /> LIVE</span>
         </Link>
       ) : (

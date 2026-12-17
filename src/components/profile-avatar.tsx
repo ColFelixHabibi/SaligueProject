@@ -15,9 +15,11 @@ export const profileHref = (id: string) => `/profile?id=${id}`;
 export function ProfileAvatar({ id, name, src, size = 'md', live, className }: { id: string; name: string; src?: string | null; size?: 'sm' | 'md' | 'lg'; live?: boolean; className?: string }) {
   const { following, toggle, own } = useFollow(id);
   const box = { sm: 'h-8 w-8', md: 'h-11 w-11', lg: 'h-24 w-24' }[size];
+  // The link is a flex box, so its ring is exactly as big as the photo: as plain text flow it kept room for a line of
+  // words under the photo, and the ring became an oval with a gap.
   return (
     <span className={cn('relative inline-flex shrink-0', className)}>
-      <Link href={profileHref(id)} aria-label={`${name}: profile`} className={cn('rounded-full', live ? 'bg-gradient-to-tr from-primary to-[#e30613] p-[2px]' : 'ring-2 ring-white/80')}>
+      <Link href={profileHref(id)} aria-label={`${name}: profile`} className={cn('flex rounded-full', live ? 'bg-gradient-to-tr from-primary to-[#e30613] p-[2px]' : 'ring-2 ring-white/80')}>
         <SellerAvatar src={src} name={name} userId={id} className={cn(box, live && 'ring-2 ring-background')} />
       </Link>
       {!own && (
