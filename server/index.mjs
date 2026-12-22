@@ -5951,8 +5951,34 @@ function renewalPaid(id) {
   notify(r.user_id, { type: 'account', title: 'Verification renewed ✓', body: `Your badge is active until ${until.slice(0, 10)}.`, link: '/verify' });
 }
 
-// Every hour: a reminder 3 days before the badge ends, and the badge goes away when the month is not renewed.
+// Launch offer: the first 30 shops (official shops left out) get the verification badge free for a full year.
+// Their documents are still checked; after the year the badge renews monthly at the normal price.
+// The number of places can be changed in app_config ('launch_badge'), e.g. to open more for a later push.
+const LAUNCH_BADGE = { get shops() { return Number(parse(db.prepare("select value from app_config where key = 'launch_badge'").get()?.value)?.shops ?? 30); }, days: 365 };
+function launchFree(u) {
+  if (!u) return false;
+  let mark = u.launch_badge;
+  // A shop opened since the last hourly check gets its place straight away.
+  if (!mark && u.role === 'seller') {
+    giveLaunchBadges();
+    mark = db.prepare('select launch_badge from users where id = ?').get(u.id)?.launch_badge;
+  }
+  return !!mark && !db.prepare("select 1 from verifications where user_id = ? and status = 'approved'").get(u.id);
+}
+
+function giveLaunchBadges() {
+  const taken = db.prepare('select count(*) as n from users where launch_badge is not null').get().n;
+  if (taken >= LAUNCH_BADGE.shops) return;
+  const shops = db.prepare("select id from users where role = 'seller' and official = 0 and admin = 0 and is_guest = 0 and launch_badge is null order by created_at limit ?").all(LAUNCH_BADGE.shops - taken);
+  for (const { id } of shops) {
+    db.prepare('update users set launch_badge = ? where id = ?').run(now(), id);
+    notify(id, { type: 'account', title: 'Free verification for your first year', body: `You are one of Saligue's first ${LAUNCH_BADGE.shops} shops: get the ✓ badge free for ${LAUNCH_BADGE.days} days.`, link: '/verify' });
+  }
+}
+
+// Every hour: launch badges for new shops, a reminder 3 days before the badge ends, and the badge goes away when not renewed.
 function checkBadges() {
+  giveLaunchBadges();
   const soon = new Date(Date.now() + 3 * 86_400_000).toISOString();
   for (const u of db.prepare('select id, verified_until from users where verified = 1 and verified_until < ? and verify_reminded is null').all(soon)) {
     db.prepare('update users set verify_reminded = ? where id = ?').run(now(), u.id);
@@ -5973,7 +5999,7 @@ route('GET', '/api/verification', ({ user }) => {
   const a = adSettings();
   const last = db.prepare('select * from verifications where user_id = ? order by created_at desc limit 1').get(user.id);
   const renewal = db.prepare("select id, reference, amount from verification_renewals where user_id = ? and status = 'pending_payment' order by created_at desc limit 1").get(user.id);
-  return { verified: !!user.verified, identityChecked: !!user.identity_checked, verifiedUntil: user.verified_until, renewal: renewal ?? null, verifiedType: user.verified_type, price: verificationPrice(), onlinePayment: paymentsEnabled(), momoNumber: a.momoNumber, momoName: a.momoName, request: verificationOut(last) };
+  return { verified: !!user.verified, identityChecked: !!user.identity_checked, verifiedUntil: user.verified_until, renewal: renewal ?? null, verifiedType: user.verified_type, price: verificationPrice(), launchFree: launchFree(user) ? LAUNCH_BADGE.days : 0, onlinePayment: paymentsEnabled(), momoNumber: a.momoNumber, momoName: a.momoName, request: verificationOut(last) };
 });
 
 route('POST', '/api/verification', async ({ req, user, body }) => {
@@ -5999,7 +6025,7 @@ route('POST', '/api/verification', async ({ req, user, body }) => {
   const paidBefore = db.prepare("select 1 from verifications where user_id = ? and status = 'rejected' and decided_at > ?").get(user.id, new Date(Date.now() - 30 * 86_400_000).toISOString());
   const id = randomUUID();
   const reference = `VER-${id.slice(0, 6).toUpperCase()}`;
-  const amount = paidBefore ? 0 : verificationPrice();
+  const amount = paidBefore || launchFree(user) ? 0 : verificationPrice();
   db.prepare('insert into verifications (id, user_id, type, legal_name, doc_number, country, business_name, files, status, amount, reference, created_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .run(id, user.id, type, legalName, docNumber.slice(-4), country, businessName, json(files), amount ? 'pending_payment' : 'in_review', amount, reference, now());
   if (!amount) {
@@ -6088,10 +6114,12 @@ route('POST', '/api/admin/verifications/([\\w-]+)', ({ user, params, body }) => 
   if (v.status !== 'in_review') fail(400, 'not_paid', 'Confirm the payment first.');
   const approve = body.decision === 'approve';
   const note = String(body.note ?? '').trim().slice(0, 300) || null;
+  // Read before the request is marked approved: launchFree looks for an earlier approval.
+  const days = approve && launchFree(db.prepare('select id, launch_badge from users where id = ?').get(v.user_id)) ? LAUNCH_BADGE.days : 30;
   transaction(() => {
     db.prepare("update verifications set status = ?, note = ?, files = '{}', decided_at = ?, decided_by = ? where id = ?").run(approve ? 'approved' : 'rejected', note, now(), user.id, v.id);
-    // The first payment covers the first month.
-    if (approve) db.prepare('update users set verified = 1, identity_checked = 1, verified_type = ?, verified_at = ?, verified_until = ?, verify_reminded = null where id = ?').run(v.type, now(), new Date(Date.now() + 30 * 86_400_000).toISOString(), v.user_id);
+    // The first payment covers the first month; a launch shop's first approval covers a full year.
+    if (approve) db.prepare('update users set verified = 1, identity_checked = 1, verified_type = ?, verified_at = ?, verified_until = ?, verify_reminded = null where id = ?').run(v.type, now(), new Date(Date.now() + days * 86_400_000).toISOString(), v.user_id);
   });
   removePrivate(parse(v.files));
   broadcast('products');

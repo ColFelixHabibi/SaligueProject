@@ -22,6 +22,7 @@ type Status = {
   renewal?: { id: string; reference: string; amount: number } | null;
   verifiedType: string | null;
   price: number;
+  launchFree: number;
   onlinePayment: boolean;
   momoNumber: string | null;
   momoName: string;
@@ -111,6 +112,9 @@ export default function VerifyPage() {
     <div className="mx-auto max-w-xl space-y-5 p-4 pb-24 md:p-8">
       <h1 className="flex items-center gap-2 text-2xl font-extrabold"><VerifiedBadge className="h-7 w-7" /> Get verified</h1>
       <p className="text-muted-foreground">Optional: you can sell, go live, teach and earn without it. The blue check shows buyers and clients that Saligue checked who you are, for more trust. It costs <b className="text-foreground">{formatPrice(s.price)} per month</b>. Your documents are checked once; renew each month to keep the ✓.</p>
+      {s.launchFree > 0 && !s.verified && (
+        <p className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm"><b className="text-primary">Launch offer:</b> you are one of Saligue&rsquo;s first 30 shops, so your badge is free for your first year ({s.launchFree} days). After that it renews at {formatPrice(s.price)} per month.</p>
+      )}
 
       {(s.renewal || manual?.reference.startsWith('VRN')) ? (
         <div className="space-y-3 rounded-2xl border p-4 text-sm">
@@ -167,7 +171,7 @@ export default function VerifyPage() {
             ))}
           </div>
           <p className="flex items-start gap-2 text-xs text-muted-foreground"><Lock className="mt-0.5 h-4 w-4 shrink-0" /> Only Saligue admins see your documents. They are deleted as soon as the check is done; Saligue keeps only the result and the last 4 characters of the number. <Link href="/verification-policy" className="text-primary underline">Verification Policy</Link></p>
-          <Button type="submit" className="h-12 w-full" disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Send and pay {formatPrice(s.price)} (first month)</Button>
+          <Button type="submit" className="h-12 w-full" disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} {s.launchFree > 0 ? 'Send for free (first year)' : `Send and pay ${formatPrice(s.price)} (first month)`}</Button>
         </form>
       )}
     </div>

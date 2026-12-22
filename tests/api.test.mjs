@@ -3429,3 +3429,41 @@ describe('Google sign-in and existing accounts', () => {
     }
   });
 });
+
+// Launch offer: the first 30 shops get the verification badge free for a year; documents are still checked.
+describe('launch verification offer', () => {
+  const dbDo = async (fn) => {
+    const { DatabaseSync } = await import('node:sqlite');
+    const db = new DatabaseSync(join(data, 'saligue.db'));
+    try { return fn(db); } finally { db.close(); }
+  };
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+  test('the last free place verifies for free for a year, the next shop pays', async () => {
+    const shop = await register('Launch Shop', 'seller');
+    // Every older shop already has its place and one is left, so this shop gets the last one.
+    await dbDo((db) => {
+      db.prepare('update users set launch_badge = null').run();
+      db.prepare("update users set launch_badge = 'taken' where role = 'seller' and id != ?").run(shop.id);
+      const taken = db.prepare('select count(*) as n from users where launch_badge is not null').get().n;
+      db.prepare("insert or replace into app_config (key, value) values ('launch_badge', ?)").run(JSON.stringify({ shops: taken + 1 }));
+    });
+    const mine = await call('/verification', { token: shop.token });
+    assert.equal(mine.json.launchFree, 365);
+    const late = await register('Late Shop', 'seller');
+    assert.equal((await call('/verification', { token: late.token })).json.launchFree, 0, 'only 30 places');
+
+    const sent = await call('/verification', { token: shop.token, body: { type: 'passport', legalName: 'Launch Owner', docNumber: 'PC123456', country: 'Rwanda', files: { front: png, selfie: png } } });
+    assert.equal(sent.json.status, 'in_review', 'nothing to pay');
+
+    const admin = await register('Launch Admin');
+    await dbDo((db) => db.prepare('update users set admin = 1, two_factor = 1, admin_level = 1 where id = ?').run(admin.id));
+    assert.equal((await call(`/admin/verifications/${sent.json.id}`, { token: admin.token, body: { decision: 'approve' } })).status, 200);
+    const after = (await call('/verification', { token: shop.token })).json;
+    assert.equal(after.verified, true);
+    const days = (Date.parse(after.verifiedUntil) - Date.now()) / 86_400_000;
+    assert.ok(days > 364 && days <= 365, `a full year, got ${days}`);
+    assert.equal(after.launchFree, 0, 'the free year is used once');
+    await dbDo((db) => db.prepare("delete from app_config where key = 'launch_badge'").run());
+  });
+});
