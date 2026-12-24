@@ -55,7 +55,7 @@ export default function ReviewsPage() {
   };
 
   if (!official) {
-    return <p className="text-muted-foreground">Only INDECIANA&apos;s official account can review reported items.</p>;
+    return <p className="text-muted-foreground">Only INDECIANA&apos;s official account can review reported outfits.</p>;
   }
 
   return (
@@ -66,7 +66,7 @@ export default function ReviewsPage() {
       {!items ? (
         <Skeleton className="h-40 w-full" />
       ) : items.length === 0 ? (
-        <Card><CardContent className="py-10 text-center text-muted-foreground">No reported outfits. Saligue is clean.</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-muted-foreground">No reported outfits to review.</CardContent></Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((item) => (
@@ -91,7 +91,7 @@ export default function ReviewsPage() {
                       {busy === item.id ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <Trash2 className="mr-1 h-4 w-4" />} Remove (not fashion)
                     </Button>
                     <Button size="sm" variant="outline" disabled={busy === item.id} onClick={() => decide(item, 'keep')}>
-                      <Check className="mr-1 h-4 w-4" /> Keep, it&apos;s fine
+                      <Check className="mr-1 h-4 w-4" /> Keep outfit
                     </Button>
                   </div>
                 </div>

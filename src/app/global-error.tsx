@@ -28,7 +28,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <div style={{ width: 64, height: 64, borderRadius: 999, background: '#fde7f1', color: '#e21376', fontWeight: 800, fontSize: 28, display: 'grid', placeItems: 'center', margin: '0 auto 16px' }}>S</div>
           {show && (
             <>
-              <h1 style={{ fontSize: 20, margin: '0 0 20px' }}>Saligue needs a fresh start</h1>
+              <h1 style={{ fontSize: 20, margin: '0 0 20px' }}>Something went wrong</h1>
               <button onClick={() => location.reload()} style={{ background: '#e21376', color: '#fff', border: 0, borderRadius: 999, padding: '12px 24px', fontWeight: 600, fontSize: 16 }}>Reload</button>
               <a href="/" style={{ display: 'block', marginTop: 16, color: '#e21376', fontWeight: 600 }}>Home</a>
             </>

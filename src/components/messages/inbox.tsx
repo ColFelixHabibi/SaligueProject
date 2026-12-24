@@ -346,7 +346,7 @@ function Thread({ id, onBack, onClear }: { id: string; onBack: () => void; onCle
           <DialogContent className="sm:max-w-sm">
             <DialogHeader>
               <DialogTitle>{t('Forward to')}</DialogTitle>
-              <DialogDescription>{t('The message, an item and an order travel with it. A photo or voice note stays where it was sent.')}</DialogDescription>
+              <DialogDescription>{t('Text, outfits and orders are forwarded. Photos and voice notes stay in the original chat.')}</DialogDescription>
             </DialogHeader>
             <div className="max-h-72 space-y-1 overflow-y-auto">
               {conversations.filter((x) => x.id !== id).length === 0 && <p className="p-2 text-sm text-muted-foreground">{t('No other conversation to forward to yet.')}</p>}

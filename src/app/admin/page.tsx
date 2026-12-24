@@ -110,7 +110,7 @@ function PlatformSettings() {
       URL.revokeObjectURL(url);
       setKeySaved(true);
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not downloaded', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Download failed', description: friendlyError(error) });
     } finally {
       setBusy(null);
     }

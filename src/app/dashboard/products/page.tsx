@@ -152,7 +152,7 @@ function ProductsTable() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="hidden text-2xl font-bold tracking-tight md:block">Products</h2>
+          <h2 className="hidden text-2xl font-bold tracking-tight md:block">Outfits</h2>
         </div>
         <div className="flex gap-2">
           <Button size="icon" variant="outline" onClick={exportCsv} disabled={!shown.length} aria-label="Export" title="Export"><Download className="h-4 w-4" /></Button>
@@ -268,7 +268,7 @@ function ProductsTable() {
                             <DropdownMenuItem asChild><Link href={productHref(p)}><Eye className="mr-2 h-4 w-4" /> View as shopper</Link></DropdownMenuItem>
                             <DropdownMenuSeparator />
                             {p.status !== 'active' && <DropdownMenuItem onSelect={() => bulk([p.id], 'active')}><Upload className="mr-2 h-4 w-4" /> Publish</DropdownMenuItem>}
-                            {p.status === 'active' && <DropdownMenuItem onSelect={() => bulk([p.id], 'draft')}><EyeOff className="mr-2 h-4 w-4" /> Unpublish (draft)</DropdownMenuItem>}
+                            {p.status === 'active' && <DropdownMenuItem onSelect={() => bulk([p.id], 'draft')}><EyeOff className="mr-2 h-4 w-4" /> Move to drafts</DropdownMenuItem>}
                             {p.status !== 'archived' && <DropdownMenuItem onSelect={() => bulk([p.id], 'archived')}><Archive className="mr-2 h-4 w-4" /> Archive</DropdownMenuItem>}
                             <DropdownMenuItem className="text-destructive" onSelect={() => setConfirmDelete([p.id])}><Trash2 className="mr-2 h-4 w-4" /> Delete</DropdownMenuItem>
                           </DropdownMenuContent>

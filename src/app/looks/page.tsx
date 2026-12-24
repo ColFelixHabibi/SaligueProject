@@ -41,7 +41,7 @@ function MyLooks() {
       <h1 className="flex items-center gap-2 text-2xl font-extrabold"><Layers className="h-6 w-6 text-primary" /> {t('My looks')}</h1>
       <form className="flex gap-2" onSubmit={(e) => {
         e.preventDefault();
-        if (name.trim()) createLook(name.trim()).then(() => setName('')).catch((error) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) }));
+        if (name.trim()) createLook(name.trim()).then(() => setName('')).catch((error) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) }));
       }}>
         <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder={t('New look, e.g. Wedding')} className="h-11" />
         <Button type="submit" size="icon" className="h-11 w-11 shrink-0" disabled={!name.trim()} aria-label={t('Create look')}><Plus className="h-5 w-5" /></Button>
@@ -89,7 +89,7 @@ function OneLook({ id }: { id: string }) {
   const items = look.items.filter((i) => i.kind === 'product').map((i) => products.find((p) => p.id === i.id)).filter((p) => !!p);
   const taught = look.items.filter((i) => i.kind === 'lesson').map((i) => lessons[i.id]).filter(Boolean);
   const total = items.reduce((sum, p) => sum + Number(p.price), 0);
-  const fail = (error: unknown) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+  const fail = (error: unknown) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
   const remove = (kind: 'product' | 'lesson', pieceId: string) => (look.auto ? removeFromCartLook(pieceId).then(setLook) : togglePiece(look.id, { kind, id: pieceId }).then(() => getLook(id).then(setLook))).catch(fail);
   const round = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-background hover:bg-muted';
   const x = 'absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white';

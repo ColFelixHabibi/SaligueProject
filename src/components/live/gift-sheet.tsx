@@ -67,7 +67,7 @@ export function GiftSheet({ liveId, open, onOpenChange, signedIn, recipients, to
       if (r.link) window.location.href = r.link;
       else setManual(r);
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not started', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Payment not started', description: friendlyError(error) });
     } finally {
       setBusy(null);
     }

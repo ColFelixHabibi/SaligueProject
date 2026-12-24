@@ -56,7 +56,7 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin, trigger }:
         } catch (error: any) {
             toast({
                 variant: 'destructive',
-                title: error?.code === 'too_young' ? t('Saligue is for people aged 16 and over') : t('Registration Failed'),
+                title: error?.code === 'too_young' ? t('Saligue is for people aged 16 and over') : t('Account not created'),
                 description: friendlyError(error),
             });
         } finally {
@@ -78,19 +78,19 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin, trigger }:
         <ScrollArea className="max-h-[90vh]">
             <Card className="rounded-lg border-0">
                 <DialogHeader className="p-6 pb-0">
-                  <DialogTitle className="text-3xl font-bold tracking-tight text-center">{t('Create an Account')}</DialogTitle>
+                  <DialogTitle className="text-3xl font-bold tracking-tight text-center">{t('Create your account')}</DialogTitle>
                   <DialogDescription className="text-muted-foreground text-center">
-                    {t('Join Saligue and start your fashion journey today.')}
+                    {t('Shop local fashion, see it on yourself first, and sell your own.')}
                   </DialogDescription>
                 </DialogHeader>
                 <CardContent className="p-6">
                     <div className="space-y-6">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-2">
-                            <Label htmlFor={`${id}-name`} className="text-lg font-medium">{t('Full Name')}</Label>
+                            <Label htmlFor={`${id}-name`} className="text-lg font-medium">{t('Full name')}</Label>
                             <div className="relative">
                                 <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                <Input id={`${id}-name`} placeholder="John Doe" className="pl-10 h-12 text-base" required value={name} onChange={(e) => setName(e.target.value)} />
+                                <Input id={`${id}-name`} placeholder="Your full name" className="pl-10 h-12 text-base" required value={name} onChange={(e) => setName(e.target.value)} />
                             </div>
                         </div>
 
@@ -111,7 +111,7 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin, trigger }:
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor={`${id}-birth-date`} className="text-lg font-medium">{t('Date of Birth')}</Label>
+                            <Label htmlFor={`${id}-birth-date`} className="text-lg font-medium">{t('Date of birth')}</Label>
                             <div className="relative">
                                 <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                 <Input id={`${id}-birth-date`} type="date" autoComplete="bday" max={yearsAgo(16)} min={yearsAgo(120)} className="pl-10 h-12 text-base" required value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
@@ -128,7 +128,7 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin, trigger }:
                             </span>
                         </label>
 
-                        <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={busy || !accepted}>{busy ? t('Creating account…') : t('Create Account')}</Button>
+                        <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={busy || !accepted}>{busy ? t('Creating account…') : t('Create account')}</Button>
                     </form>
                     <GoogleButton role={role} birthDate={birthDate} onDone={() => onOpenChange(false)} />
                     </div>

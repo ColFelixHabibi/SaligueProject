@@ -110,14 +110,14 @@ export default function EditProductView({ id }: { id: string | null }) {
         if (!user || role !== 'seller' || !product || product.sellerId !== user.uid) {
             toast({
                 variant: 'destructive',
-                title: 'Access Denied',
-                description: 'You do not have permission to edit products.',
+                title: 'Access denied',
+                description: 'You can only edit your own outfits.',
             });
             return;
         }
 
         if (!photo?.image) {
-            toast({ variant: 'destructive', title: 'Image Required', description: 'Please upload an image for your product.' });
+            toast({ variant: 'destructive', title: 'Photo required', description: 'Add a photo of your outfit.' });
             return;
         }
         
@@ -184,8 +184,8 @@ export default function EditProductView({ id }: { id: string | null }) {
             }
 
             toast({
-                title: 'Product Updated!',
-                description: 'Your outfit has been successfully updated.',
+                title: 'Outfit updated',
+                description: 'Your changes are saved.',
             });
             
             router.push('/dashboard/products');
@@ -193,7 +193,7 @@ export default function EditProductView({ id }: { id: string | null }) {
             console.error('Failed to update product:', error);
             toast({
                 variant: 'destructive',
-                title: 'Update Failed',
+                title: 'Changes not saved',
                 description: 'Something went wrong. Please try again.',
             });
         } finally {
@@ -205,7 +205,7 @@ export default function EditProductView({ id }: { id: string | null }) {
       <div className="container mx-auto max-w-3xl py-8 px-4 md:py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="text-3xl font-bold tracking-tight">Edit Your Outfit</CardTitle>
+            <CardTitle className="text-3xl font-bold tracking-tight">Edit your outfit</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -221,7 +221,7 @@ export default function EditProductView({ id }: { id: string | null }) {
                 }
                 setVideo(f);
               }}
-                onRemoveExisting={() => product && api(`/products/${product.id}/video`, { method: 'DELETE' }).then(() => toast({ title: 'Video removed' })).catch((e) => toast({ variant: 'destructive', title: 'Not removed', description: friendlyError(e) }))} />
+                onRemoveExisting={() => product && api(`/products/${product.id}/video`, { method: 'DELETE' }).then(() => toast({ title: 'Video removed' })).catch((e) => toast({ variant: 'destructive', title: 'Video not removed', description: friendlyError(e) }))} />
 
               <CategoryField value={category} onChange={setCategory} type={type} onTypeChange={setType} />
 
@@ -229,10 +229,10 @@ export default function EditProductView({ id }: { id: string | null }) {
               <SoundField value={sound} onChange={setSound} />
 
               <div className="space-y-2">
-                  <Label htmlFor="name" className="text-lg font-medium">Product Title</Label>
+                  <Label htmlFor="name" className="text-lg font-medium">Outfit name</Label>
                   <div className="relative">
                       <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="name" placeholder="e.g., Vintage Denim Jacket" className="pl-10 h-12 text-base" required value={formValues.name} onChange={handleInputChange} />
+                      <Input id="name" placeholder="e.g. Vintage denim jacket" className="pl-10 h-12 text-base" required value={formValues.name} onChange={handleInputChange} />
                   </div>
               </div>
 
@@ -254,7 +254,7 @@ export default function EditProductView({ id }: { id: string | null }) {
                           onWrite={(text) => setFormValues((prev) => ({ ...prev, description: text }))}
                       />
                   </div>
-                  <Textarea id="description" placeholder="Describe your outfit, its condition, material, etc." className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
+                  <Textarea id="description" placeholder="Describe the outfit: condition, fabric, fit…" className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
                   <MentionSuggestions value={formValues.description} onChange={(description) => setFormValues((prev) => ({ ...prev, description }))} />
               </div>
 
@@ -270,7 +270,7 @@ export default function EditProductView({ id }: { id: string | null }) {
                       <Label htmlFor="size" className="text-lg font-medium">Size</Label>
                       <div className="relative">
                           <Shirt className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input id="size" placeholder="e.g., Medium, 42, 10" className="pl-10 h-12 text-base" required value={formValues.size} onChange={handleInputChange} />
+                          <Input id="size" placeholder="e.g. M, 42, 10" className="pl-10 h-12 text-base" required value={formValues.size} onChange={handleInputChange} />
                       </div>
                   </div>
               </div>
@@ -291,17 +291,17 @@ export default function EditProductView({ id }: { id: string | null }) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                      <Label htmlFor="color" className="text-lg font-medium">Color</Label>
+                      <Label htmlFor="color" className="text-lg font-medium">Colour</Label>
                       <div className="relative">
                           <Palette className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input id="color" placeholder="e.g., Blue" className="pl-10 h-12 text-base" required value={formValues.color} onChange={handleInputChange}/>
+                          <Input id="color" placeholder="e.g. Blue" className="pl-10 h-12 text-base" required value={formValues.color} onChange={handleInputChange}/>
                       </div>
                   </div>
                   <div className="space-y-2">
                       <Label htmlFor="brand" className="text-lg font-medium">Brand</Label>
                       <div className="relative">
                           <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input id="brand" placeholder="e.g., Levi's" className="pl-10 h-12 text-base" value={formValues.brand} onChange={handleInputChange}/>
+                          <Input id="brand" placeholder="e.g. Levi's" className="pl-10 h-12 text-base" value={formValues.brand} onChange={handleInputChange}/>
                       </div>
                   </div>
               </div>
@@ -310,7 +310,7 @@ export default function EditProductView({ id }: { id: string | null }) {
                   <Label htmlFor="condition" className="text-lg font-medium">Condition</Label>
                   <div className="relative">
                       <Info className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="condition" placeholder="e.g., New with tags, Like new, Used" className="pl-10 h-12 text-base" required value={formValues.condition} onChange={handleInputChange}/>
+                      <Input id="condition" placeholder="e.g. New with tags, Like new, Used" className="pl-10 h-12 text-base" required value={formValues.condition} onChange={handleInputChange}/>
                   </div>
               </div>
 
@@ -318,12 +318,12 @@ export default function EditProductView({ id }: { id: string | null }) {
                   <Label htmlFor="stock" className="text-lg font-medium">Quantity in stock</Label>
                   <div className="relative">
                       <Boxes className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="stock" type="number" min="0" step="1" placeholder="Leave empty if you don't count" className="pl-10 h-12 text-base" value={formValues.stock} onChange={handleInputChange}/>
+                      <Input id="stock" type="number" min="0" step="1" placeholder="Leave empty if you don't track stock" className="pl-10 h-12 text-base" value={formValues.stock} onChange={handleInputChange}/>
                   </div>
               </div>
 
               <div className="space-y-2">
-                  <Label htmlFor="contact" className="text-lg font-medium">Contact Info</Label>
+                  <Label htmlFor="contact" className="text-lg font-medium">Contact details</Label>
                   <div className="relative">
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                       <Input id="contact" type="text" placeholder="Your phone, email, or chat link" className="h-12 text-base pl-10" required value={formValues.contact} onChange={handleInputChange}/>
@@ -331,7 +331,7 @@ export default function EditProductView({ id }: { id: string | null }) {
               </div>
               
               <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={isSubmitting || isPreparingPhoto}>
-                  {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : 'Save Changes'}
+                  {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : 'Save changes'}
               </Button>
             </form>
           </CardContent>

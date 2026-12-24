@@ -25,7 +25,7 @@ export function useFollow(sellerId?: string | null) {
     try {
       setState(await api<{ following: boolean; followers: number }>(`/follow/${sellerId}`, { body: {} }));
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
   return { following: !!state?.following, clients: state?.followers ?? null, toggle, own: !!sellerId && sellerId === authUid };

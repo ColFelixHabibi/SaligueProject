@@ -36,7 +36,7 @@ export function SignInActivity() {
       await api('/me/sign-out-others', { method: 'POST' });
       toast({ title: t('Signed out everywhere else') });
     } catch (error) {
-      toast({ variant: 'destructive', title: t('Not done'), description: friendlyError(error) });
+      toast({ variant: 'destructive', title: t('Something went wrong'), description: friendlyError(error) });
     }
   };
   return (

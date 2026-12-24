@@ -24,7 +24,7 @@ export function PushCard({ plain = false }: { plain?: boolean } = {}) {
       setState(next);
       if (next === 'on') toast({ title: t('Notifications on'), description: t('Quiet from 22:00 to 07:00, except orders.') });
     } catch {
-      toast({ variant: 'destructive', title: t('Not done'), description: t('This device could not be registered.') });
+      toast({ variant: 'destructive', title: t('Something went wrong'), description: t('This device could not be registered.') });
     } finally {
       setBusy(false);
     }

@@ -116,7 +116,7 @@ export default function CheckoutPage() {
           return;
         }
       }
-      toast({ title: 'Order placed!', description: shops.length > 1 ? `${shops.length} shops have received your order.` : 'The shop has received your order.' });
+      toast({ title: 'Order placed', description: shops.length > 1 ? `${shops.length} shops have received your order.` : 'The shop has received your order.' });
       router.push('/orders');
     } catch (error: any) {
       console.error('Placing order failed:', error);
@@ -148,7 +148,7 @@ export default function CheckoutPage() {
       <div className="container mx-auto max-w-xl px-4 py-16 text-center">
         <ShoppingBag className="mx-auto mb-4 h-14 w-14 text-primary" />
         <h1 className="text-3xl font-bold">Your cart is empty</h1>
-        <Button asChild className="mt-6"><Link href="/">Start Shopping</Link></Button>
+        <Button asChild className="mt-6"><Link href="/">Start shopping</Link></Button>
       </div>
     );
   }
@@ -259,7 +259,7 @@ export default function CheckoutPage() {
                 <span>Total</span>
                 <span>{formatPrice(total)}</span>
               </div>
-              <p className="text-xs text-muted-foreground">Delivery cost, if any, is agreed with the shop.</p>
+              <p className="text-xs text-muted-foreground">Any delivery cost is agreed directly with the shop.</p>
             </CardContent>
             <CardFooter className="flex-col gap-2">
               <Button type="submit" size="lg" className="w-full" disabled={placing}>

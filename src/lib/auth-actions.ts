@@ -162,7 +162,7 @@ export async function startAppGoogleSignIn(role?: 'buyer' | 'seller') {
  */
 export async function nativeGoogleToken(): Promise<string | null> {
   const clientId = await googleClientId();
-  if (!clientId) throw Object.assign(new Error('Google sign-in is not switched on yet.'), { code: 'google_not_configured' });
+  if (!clientId) throw Object.assign(new Error('Google sign-in is not available yet. Please log in with your email address.'), { code: 'google_not_configured' });
   try {
     const { SocialLogin } = await import('@capgo/capacitor-social-login');
     await SocialLogin.initialize({ google: { webClientId: clientId, mode: 'online' } });

@@ -122,7 +122,7 @@ function ProfileView({ id }: { id: string }) {
     try {
       router.push(`/messages?c=${await startConversation({ userId: id })}`);
     } catch (e) {
-      toast({ variant: 'destructive', title: t('Not done'), description: friendlyError(e) });
+      toast({ variant: 'destructive', title: t('Something went wrong'), description: friendlyError(e) });
     } finally {
       setOpening(false);
     }
@@ -192,7 +192,7 @@ function ProfileView({ id }: { id: string }) {
               )}
               {profile.email && <DropdownMenuItem asChild><a href={`mailto:${profile.email}`}><Mail className="mr-2 h-4 w-4" /> {t('Email')}</a></DropdownMenuItem>}
               <DropdownMenuItem onClick={share}><Share2 className="mr-2 h-4 w-4" /> {t('Share')}</DropdownMenuItem>
-              <DropdownMenuItem className={isBlocked ? '' : 'text-destructive'} onClick={() => setBlocked(id, !isBlocked).then(() => toast({ title: isBlocked ? `${profile.name} unblocked` : `${profile.name} blocked`, description: isBlocked ? undefined : 'You won’t see their outfits, lessons or comments.' })).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }))}>
+              <DropdownMenuItem className={isBlocked ? '' : 'text-destructive'} onClick={() => setBlocked(id, !isBlocked).then(() => toast({ title: isBlocked ? `${profile.name} unblocked` : `${profile.name} blocked`, description: isBlocked ? undefined : 'You won’t see their outfits, lessons or comments.' })).catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }))}>
                 <Ban className="mr-2 h-4 w-4" /> {isBlocked ? t('Unblock') : t('Block')}
               </DropdownMenuItem>
             </DropdownMenuContent>

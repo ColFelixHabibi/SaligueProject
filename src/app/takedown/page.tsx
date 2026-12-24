@@ -38,7 +38,7 @@ export default function TakedownPage() {
         <Link href="/privacy" className="text-primary hover:underline">
           Privacy Policy
         </Link>
-        . Own the item and it was hidden by mistake? Answer in{' '}
+        . Is the outfit yours and was it hidden by mistake? Reply in{' '}
         <Link href="/my-account/support" className="text-primary hover:underline">
           Help &amp; Support
         </Link>

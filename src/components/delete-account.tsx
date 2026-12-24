@@ -37,7 +37,7 @@ export function DeleteAccount({ seller }: { seller?: boolean }) {
       toast({ title: t('Your account was deleted') });
       router.replace('/');
     } catch (error) {
-      toast({ variant: 'destructive', title: t('Not deleted'), description: friendlyError(error) });
+      toast({ variant: 'destructive', title: t('Account not deleted'), description: friendlyError(error) });
     } finally {
       setBusy(false);
     }
@@ -71,7 +71,7 @@ export function DownloadData() {
       await saveImage(url, `saligue-my-data-${new Date().toISOString().slice(0, 10)}.json`);
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     } catch {
-      toast({ variant: 'destructive', title: t('Not downloaded'), description: t('Try again in a moment.') });
+      toast({ variant: 'destructive', title: t('Download failed'), description: t('Try again in a moment.') });
     } finally {
       setBusy(false);
     }

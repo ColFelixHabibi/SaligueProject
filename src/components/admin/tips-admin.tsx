@@ -25,7 +25,7 @@ export function TipsAdmin() {
       toast({ title: done });
       void load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
   return (
@@ -69,7 +69,7 @@ export function CoinsAdmin() {
   useEffect(() => void load(), [load]);
   const decide = (id: string, decision: 'confirm' | 'cancel') =>
     api(`/admin/coins/${id}`, { body: { decision } }).then(() => { toast({ title: decision === 'confirm' ? 'Coins added' : 'Cancelled' }); void load(); })
-      .catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
+      .catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }));
   return (
     <Card>
       <CardHeader>
@@ -107,7 +107,7 @@ export function SharesAdmin() {
   const act = (path: string, body: object, done: string) =>
     api(path, { body })
       .then(() => { toast({ title: done }); void load(); })
-      .catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
+      .catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }));
   const count = (data?.review.length ?? 0) + (data?.due.length ?? 0);
   return (
     <Card>

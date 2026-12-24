@@ -148,7 +148,7 @@ function Watch() {
       await fn();
       toast({ title: done });
     } catch (err) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(err) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(err) });
     }
     setSelected(null);
   };
@@ -159,7 +159,7 @@ function Watch() {
       await answerInvite(id, accept);
       await reload();
     } catch (err) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(err) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(err) });
     }
   };
 

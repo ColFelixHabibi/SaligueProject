@@ -31,7 +31,7 @@ export function TwoFactorCode({ challenge, onDone, onBack }: { challenge: TwoFac
       <div className="rounded-xl border bg-muted/40 p-3 text-sm">
         <p className="font-semibold">{t('Enter the 6-digit code we emailed you.')}</p>
         <p className="mt-1 break-all text-muted-foreground">{challenge.email}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{t('The code works once and expires in 10 minutes. Check Spam if it has not arrived.')}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{t('The code works once and expires in 10 minutes. If it hasn’t arrived, check your spam folder.')}</p>
       </div>
     </CodeField>
   );

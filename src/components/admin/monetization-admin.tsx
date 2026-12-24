@@ -50,7 +50,7 @@ export function MonetizationAdmin() {
       toast({ title: done });
       load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
 

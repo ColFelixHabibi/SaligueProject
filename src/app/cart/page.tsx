@@ -21,7 +21,7 @@ export default function CartPage() {
     <div className="container mx-auto max-w-4xl py-8 px-4 md:py-12">
       <div className="mb-6 text-center md:mb-12">
         <ShoppingCart className="mx-auto mb-4 hidden h-16 w-16 text-primary md:block" />
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Your Cart</h1>
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Your cart</h1>
       </div>
 
       {cartItems.length > 0 ? (
@@ -90,7 +90,7 @@ export default function CartPage() {
           <div>
             <Card>
               <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+                <CardTitle>Order summary</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between font-bold text-lg">
@@ -100,7 +100,7 @@ export default function CartPage() {
               </CardContent>
               <CardFooter>
                 <Button size="lg" className="w-full" asChild>
-                  <Link href="/checkout">Proceed to Checkout</Link>
+                  <Link href="/checkout">Proceed to checkout</Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -110,7 +110,7 @@ export default function CartPage() {
         <div className="text-center py-16 border-2 border-dashed rounded-lg">
           <h2 className="text-2xl font-semibold text-muted-foreground">Your cart is empty</h2>
           <Button asChild className="mt-4">
-            <Link href="/">Start Shopping</Link>
+            <Link href="/">Start shopping</Link>
           </Button>
         </div>
       )}

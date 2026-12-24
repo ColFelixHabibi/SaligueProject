@@ -115,7 +115,7 @@ export function MorePhotosField({ photos, onChange, hasVideo, busy }: {
           </button>
         )}
       </div>
-      {hasVideo && photos.length >= room && <p className="text-xs text-muted-foreground">With a video, an item has up to {room} more photos. Remove the video for one more.</p>}
+      {hasVideo && photos.length >= room && <p className="text-xs text-muted-foreground">With a video, an outfit has up to {room} more photos. Remove the video for one more.</p>}
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => add(e.target.files)} />
     </div>
   );

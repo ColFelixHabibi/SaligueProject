@@ -44,7 +44,7 @@ export function ReportButton({ product, className, iconOnly }: { product: Produc
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>What&apos;s wrong with this item?</DialogTitle>
+            <DialogTitle>What&apos;s wrong with this outfit?</DialogTitle>
             <DialogDescription>{product.name}</DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">

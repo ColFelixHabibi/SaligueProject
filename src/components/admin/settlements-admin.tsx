@@ -30,7 +30,7 @@ export function SettlementsAdmin() {
       toast({ title: 'Settled' });
       void load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
 
@@ -92,7 +92,7 @@ export function OrderProblemsAdmin() {
       toast({ title: decision === 'refund' ? 'Marked as refunded' : 'Payment released' });
       void load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
   if (!rows?.length) return null;

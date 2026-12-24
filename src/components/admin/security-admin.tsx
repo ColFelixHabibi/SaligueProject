@@ -45,7 +45,7 @@ export function SecurityAdmin({ main = false }: { main?: boolean }) {
     return () => clearInterval(t);
   }, [load]);
   const act = (p: Promise<Security>, done: string) =>
-    p.then((d) => { setData(d); toast({ title: done }); }).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
+    p.then((d) => { setData(d); toast({ title: done }); }).catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }));
   const block = (target: string) => act(api<Security>('/admin/security/block', { body: { ip: target, hours: 24 * 30, reason: 'Blocked by an admin' } }), `${target} blocked for 30 days`);
   const clear = () => act(api<Security>('/admin/security/clear', { method: 'POST' }), 'Counters cleared');
   // Main admin only: the history of attacks and every admin's security alerts go; blocked addresses and the places

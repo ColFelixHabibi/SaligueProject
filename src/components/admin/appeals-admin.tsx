@@ -26,7 +26,7 @@ export function AppealsAdmin() {
       toast({ title: decision === 'restore' ? 'Shown again' : 'Kept hidden' });
       void load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
   return (

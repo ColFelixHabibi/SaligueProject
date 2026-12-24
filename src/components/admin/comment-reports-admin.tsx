@@ -21,7 +21,7 @@ export function CommentReportsAdmin() {
   const decide = (r: Row, decision: 'keep' | 'remove') =>
     api('/admin/comment-reports', { body: { kind: r.kind, id: r.id, decision } })
       .then(() => { toast({ title: decision === 'remove' ? 'Comment removed' : 'Comment kept' }); void load(); })
-      .catch((error) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) }));
+      .catch((error) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) }));
   return (
     <Card>
       <CardHeader>

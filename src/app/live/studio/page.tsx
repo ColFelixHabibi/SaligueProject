@@ -152,7 +152,7 @@ function Setup() {
     );
   }
   if (lives && !lives.enabled) {
-    return <p className="p-10 text-center text-muted-foreground">Live is not switched on for this Saligue server yet.</p>;
+    return <p className="p-10 text-center text-muted-foreground">Live shopping is not available yet.</p>;
   }
 
   return (
@@ -331,7 +331,7 @@ function Studio({ id }: { id: string }) {
       await fn();
       if (done) toast({ title: done });
     } catch (e) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) });
     }
   };
 
@@ -639,7 +639,7 @@ function PollPanel({ id, live }: { id: string; live: Live }) {
   const { toast } = useToast();
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState(['', '']);
-  const save = (body: Parameters<typeof updateLive>[1], done: string) => updateLive(id, body).then(() => toast({ title: done })).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
+  const save = (body: Parameters<typeof updateLive>[1], done: string) => updateLive(id, body).then(() => toast({ title: done })).catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }));
   if (live.poll) {
     return (
       <div className="space-y-3">
@@ -743,7 +743,7 @@ function ProductsPanel({ id, featured, mine, pinnedId, drops, onDrop, dropping, 
 
 function GuestsPanel({ id, requests, onCamera, bare }: { id: string; requests: { uid: string; name: string }[]; onCamera: { uid: string; name: string }[]; bare?: boolean }) {
   const { toast } = useToast();
-  const decide = (uid: string, decision: 'accept' | 'decline' | 'remove') => decideGuest(id, uid, decision).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
+  const decide = (uid: string, decision: 'accept' | 'decline' | 'remove') => decideGuest(id, uid, decision).catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }));
   return (
     <div className={cn(!bare && 'rounded-2xl border bg-card p-5')}>
       {!bare && <h2 className="mb-1 font-bold">Guests on camera</h2>}
@@ -772,7 +772,7 @@ function ViewersPanel({ id, live, audience, guests, bare }: { id: string; live: 
   const { toast } = useToast();
   const mods = new Set((live.moderators ?? []).map((m) => m.uid));
   const onCamera = new Set(guests.filter((g) => g.status === 'accepted').map((g) => g.uid));
-  const act = (fn: () => Promise<unknown>, done: string) => fn().then(() => toast({ title: done })).catch((e) => toast({ variant: 'destructive', title: 'Not done', description: friendlyError(e) }));
+  const act = (fn: () => Promise<unknown>, done: string) => fn().then(() => toast({ title: done })).catch((e) => toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(e) }));
   // Moderators who aren't watching right now still show, so they can be removed.
   const people = [...audience, ...(live.moderators ?? []).filter((m) => !audience.some((a) => a.uid === m.uid)).map((m) => ({ uid: m.uid, name: m.name, role: 'away', account: true }))];
   const icon = 'flex h-9 w-9 items-center justify-center rounded-full border transition hover:bg-muted disabled:opacity-40';

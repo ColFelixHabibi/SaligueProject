@@ -80,7 +80,7 @@ function NewLesson() {
     } catch (error) {
       // Don't leave a lesson without its video.
       if (created) await deleteLesson(created).catch(() => {});
-      toast({ variant: 'destructive', title: 'Not posted', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Lesson not posted', description: friendlyError(error) });
       setUploading(null);
     }
   };

@@ -37,8 +37,8 @@ export default function PageError({ error, reset }: { error: Error & { digest?: 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8 text-center">
       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-3xl font-extrabold text-primary">S</span>
-      <h1 className="text-xl font-bold">{t('This page needs a fresh start')}</h1>
-      <p className="max-w-xs text-sm text-muted-foreground">{t('Reload it, or carry on from another page.')}</p>
+      <h1 className="text-xl font-bold">{t('Something went wrong on this page')}</h1>
+      <p className="max-w-xs text-sm text-muted-foreground">{t('Reload the page, or continue from another page.')}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button onClick={() => location.reload()}><RefreshCw className="mr-2 h-4 w-4" /> {t('Reload')}</Button>
         <Button variant="outline" onClick={() => (window.history.length > 1 ? router.back() : router.push('/'))}><ArrowLeft className="mr-2 h-4 w-4" /> {t('Back')}</Button>

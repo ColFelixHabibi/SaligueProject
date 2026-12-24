@@ -33,7 +33,7 @@ export default function MyCoins() {
         void load();
       }
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not started', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Payment not started', description: friendlyError(error) });
     } finally {
       setBusy(null);
     }

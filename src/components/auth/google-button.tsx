@@ -210,8 +210,8 @@ export function GoogleButton({ role, birthDate, onDone, onSuspended, forApp }: {
           disabled={state === 'loading'}
           onClick={() =>
             toast({
-              title: t('Google sign-in is not switched on yet'),
-              description: t('Use email for now. Saligue needs a Google client ID on the server to turn this on.'),
+              title: t('Google sign-in is not available yet'),
+              description: t('Please log in with your email address for now.'),
             })
           }
         >
@@ -220,7 +220,7 @@ export function GoogleButton({ role, birthDate, onDone, onSuspended, forApp }: {
       )}
       {askedAge && (
         <form onSubmit={confirmAge} className="space-y-3 rounded-lg border p-4 text-left">
-          <Label htmlFor={`${ageId}-google-birth-date`} className="text-base font-medium">{t('First time here? Your date of birth')}</Label>
+          <Label htmlFor={`${ageId}-google-birth-date`} className="text-base font-medium">{t('New to Saligue? Enter your date of birth')}</Label>
           <Input id={`${ageId}-google-birth-date`} type="date" autoComplete="bday" required max={yearsAgo(16)} min={yearsAgo(120)} className="h-12 text-base" value={typedDate} onChange={(e) => setTypedDate(e.target.value)} />
           <p className="text-xs text-muted-foreground">{t('Saligue is for people aged 16 and over. Only your age is kept, and it is never shown to anyone.')}</p>
           <Button type="submit" size="lg" className="h-12 w-full" disabled={checking || !typedDate}>{checking ? t('Signing you in…') : t('Continue')}</Button>

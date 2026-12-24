@@ -76,7 +76,7 @@ function NewChallenge({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
       toast({ title: 'Challenge started' });
       onOpenChange(false);
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not started', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Challenge not started', description: friendlyError(error) });
     } finally {
       setBusy(false);
     }

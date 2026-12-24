@@ -62,7 +62,7 @@ export async function downloadItem(productId: string, name: string, kind: 'image
       return 'gallery' as const;
     } catch (error) {
       const code = String((error as Error)?.message ?? '');
-      if (code.includes('too_many_downloads')) throw new ApiError(429, 'too_many_downloads', 'You downloaded a lot just now. Try again in an hour.');
+      if (code.includes('too_many_downloads')) throw new ApiError(429, 'too_many_downloads', 'You’ve reached the download limit for now. Please try again in an hour.');
       // Older Android (or the gallery refused): the share menu, where "Save" is.
     }
   }

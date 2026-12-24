@@ -86,7 +86,7 @@ export function ItemPhotoField({ photo, photoType = 'item', onPhotoTypeChange, o
       if (check.suggestion) onSuggestion?.(check.suggestion);
     } catch (error: any) {
       console.error('Preparing outfit photo failed:', error);
-      toast({ variant: 'destructive', title: 'Image Error', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Photo not added', description: friendlyError(error) });
     } finally {
       setBusy(null);
       onBusyChange?.(false);

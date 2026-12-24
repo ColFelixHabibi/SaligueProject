@@ -59,7 +59,7 @@ export function WithdrawalsAdmin() {
       await api(`/admin/withdrawals/${w.id}`, { body: decision === 'paid' ? { decision, reference: answer } : { decision, note: answer } });
       load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
   const payday = new Date(`${data.nextPayday}T12:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });

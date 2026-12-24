@@ -42,7 +42,7 @@ export function MoreSheet({ product, reason, sponsored, onHide, className, inlin
     try {
       await action();
     } catch (error) {
-      toast({ variant: 'destructive', title: t('Not done'), description: friendlyError(error) });
+      toast({ variant: 'destructive', title: t('Something went wrong'), description: friendlyError(error) });
     } finally {
       setBusy(null);
     }

@@ -48,7 +48,7 @@ export function ComingUp({ seller, className }: { seller?: string; className?: s
       setList((l) => l?.map((x) => (x.id === s.id ? { ...x, reminded: next.reminded, reminders: next.reminders } : x)) ?? l);
       if (next.reminded) toast({ title: t('We’ll remind you'), description: t('15 minutes before, and when it starts.') });
     } catch (error) {
-      toast({ variant: 'destructive', title: t('Not done'), description: friendlyError(error) });
+      toast({ variant: 'destructive', title: t('Something went wrong'), description: friendlyError(error) });
     }
   };
   return (

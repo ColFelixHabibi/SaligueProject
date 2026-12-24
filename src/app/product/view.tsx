@@ -114,8 +114,8 @@ export default function ProductView({ id }: { id: string | null }) {
   if (!product || product.status === 'archived') {
     return (
       <div className="container mx-auto py-8 px-4 md:py-12 text-center">
-        <h1 className="text-2xl font-bold">Product not found</h1>
-        <p className="text-muted-foreground">This product may have been archived or does not exist.</p>
+        <h1 className="text-2xl font-bold">Outfit not found</h1>
+        <p className="text-muted-foreground">This outfit may have been removed or is no longer available.</p>
       </div>
     );
   }
@@ -129,7 +129,7 @@ export default function ProductView({ id }: { id: string | null }) {
         return;
       }
       toast({
-        title: "Added to Cart",
+        title: "Added to cart",
         description: `${product.name} has been added to your cart.`,
       });
     } catch (error) {
@@ -271,7 +271,7 @@ export default function ProductView({ id }: { id: string | null }) {
           {productDetails.length > 0 && (
             <Card>
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-xl"><Sparkles className="h-5 w-5 text-accent"/> Product Details</CardTitle>
+                    <CardTitle className="flex items-center gap-2 text-xl"><Sparkles className="h-5 w-5 text-accent"/> Outfit details</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <div className="grid grid-cols-2 gap-4">
@@ -335,7 +335,7 @@ export default function ProductView({ id }: { id: string | null }) {
 
       {relatedProducts.length > 0 && (
         <div className="mt-16">
-          <h2 className="text-3xl font-bold text-center mb-8">Related Products</h2>
+          <h2 className="text-3xl font-bold text-center mb-8">You may also like</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {relatedProducts.map((p) => (
               <ProductCard key={p.id} product={p} />

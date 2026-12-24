@@ -77,7 +77,7 @@ export function AccountSettings() {
     setIsPasswordSaving(true);
 
     if (!user) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Not logged in.' });
+        toast({ variant: 'destructive', title: 'Error', description: 'Please log in to continue.' });
         setIsPasswordSaving(false);
         return;
     }
@@ -87,7 +87,7 @@ export function AccountSettings() {
         return;
     }
     if (!currentPassword || !newPassword) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Please fill all password fields.' });
+        toast({ variant: 'destructive', title: 'Error', description: 'Please fill in all password fields.' });
         setIsPasswordSaving(false);
         return;
     }
@@ -97,7 +97,7 @@ export function AccountSettings() {
             
             toast({
                 title: 'Success',
-                description: 'Your password has been changed successfully.',
+                description: 'Your password has been changed.',
             });
             setCurrentPassword('');
             setNewPassword('');
@@ -105,7 +105,7 @@ export function AccountSettings() {
     } catch (error: any) {
         toast({
             variant: 'destructive',
-            title: 'Error changing password',
+            title: 'Password not changed',
             description: friendlyError(error),
         });
     } finally {
@@ -128,16 +128,16 @@ export function AccountSettings() {
       <Card>
         <form onSubmit={handleSaveChanges}>
           <CardHeader>
-            <CardTitle>{shop ? 'Store Name' : 'Profile Information'}</CardTitle>
+            <CardTitle>{shop ? 'Shop name' : 'Profile information'}</CardTitle>
           </CardHeader>
           <CardContent>
               <div className="space-y-2">
-                <Label htmlFor="displayName">{shop ? 'Store Name' : 'Full Name'}</Label>
+                <Label htmlFor="displayName">{shop ? 'Shop name' : 'Full name'}</Label>
                 <Input 
                   id="displayName" 
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder={shop ? 'Your Store Name' : 'Your Name'}
+                  placeholder={shop ? 'Your shop name' : 'Your name'}
                 />
               </div>
               <div className="mt-4 space-y-2">
@@ -158,11 +158,11 @@ export function AccountSettings() {
       <Card>
         <form onSubmit={handlePasswordChange}>
           <CardHeader>
-            <CardTitle>Change Password</CardTitle>
+            <CardTitle>Change password</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="currentPassword">Current Password</Label>
+                <Label htmlFor="currentPassword">Current password</Label>
                 <Input
                   id="currentPassword"
                   type="password"
@@ -172,7 +172,7 @@ export function AccountSettings() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="newPassword">New Password</Label>
+                <Label htmlFor="newPassword">New password</Label>
                 <Input 
                   id="newPassword" 
                   type="password"
@@ -182,7 +182,7 @@ export function AccountSettings() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                <Label htmlFor="confirmPassword">Confirm new password</Label>
                 <Input 
                   id="confirmPassword" 
                   type="password"
@@ -193,7 +193,7 @@ export function AccountSettings() {
               </div>
           </CardContent>
           <CardFooter className="border-t px-6 py-4">
-            <Button type="submit" disabled={isPasswordSaving}>Update Password</Button>
+            <Button type="submit" disabled={isPasswordSaving}>Update password</Button>
           </CardFooter>
         </form>
       </Card>

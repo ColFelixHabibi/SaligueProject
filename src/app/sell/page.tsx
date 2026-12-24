@@ -81,7 +81,7 @@ export default function SellPage() {
         if (category && type) return;
         setCategory(s.category);
         if (s.type) setType(s.type);
-        setAiHint(`AI suggests ${s.type ?? categoryLabel(s.category)}${s.from ? `, learned from ${s.from} similar items on Saligue` : ''}. Change it if it's wrong.`);
+        setAiHint(`AI suggests ${s.type ?? categoryLabel(s.category)}${s.from ? `, learned from ${s.from} similar outfits on Saligue` : ''}. Change it if it's wrong.`);
     };
     const [sound, setSound] = useState<ChosenSound | null>(null);
     // "Use this sound" on a sound's page opens this form with it already chosen (/sell?sound=key).
@@ -164,8 +164,8 @@ export default function SellPage() {
         if (role !== 'seller') {
             toast({
                 variant: 'destructive',
-                title: 'Access Denied',
-                description: 'Only sellers can list products. Please log in as a seller.',
+                title: 'Access denied',
+                description: 'Only shops can list outfits. Please log in with your shop account.',
             });
             return;
         }
@@ -176,12 +176,12 @@ export default function SellPage() {
         }
 
         if (!photo) {
-            toast({ variant: 'destructive', title: 'Image Required', description: 'Please upload an image for your product.' });
+            toast({ variant: 'destructive', title: 'Photo required', description: 'Add a photo of your outfit.' });
             return;
         }
 
         if (!category || !type) {
-            toast({ variant: 'destructive', title: 'Category and type required', description: 'Choose the category and the exact type of fashion outfit.' });
+            toast({ variant: 'destructive', title: 'Category and type required', description: 'Choose the category and the exact type of outfit.' });
             return;
         }
         
@@ -243,8 +243,8 @@ export default function SellPage() {
             }
 
             toast({
-                title: 'Product Listed!',
-                description: 'Your outfit is now available on the marketplace.',
+                title: 'Outfit listed',
+                description: 'Your outfit is now live on Saligue.',
             });
             
             resetForm();
@@ -252,7 +252,7 @@ export default function SellPage() {
             console.error('Failed to list product:', error);
             toast({
                 variant: 'destructive',
-                title: 'Listing Failed',
+                title: 'Outfit not listed',
                 description: friendlyError(error),
             });
         } finally {
@@ -265,7 +265,7 @@ export default function SellPage() {
       <div className="container mx-auto max-w-3xl py-8 px-4 md:py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="text-3xl font-bold tracking-tight">List Your Outfit</CardTitle>
+            <CardTitle className="text-3xl font-bold tracking-tight">List your outfit</CardTitle>
           </CardHeader>
           <CardContent>
             <SellSteps step={step} />
@@ -296,7 +296,7 @@ export default function SellPage() {
               <div className="space-y-4 rounded-xl border border-primary/30 bg-primary/5 p-5">
                 <div>
                   <h2 className="text-lg font-semibold">Add your profile photo</h2>
-                  <p className="text-sm text-muted-foreground">Shoppers trust shops they can see. Your photo or logo appears with {shop?.name ?? 'your shop'} on every item, in messages and on orders.</p>
+                  <p className="text-sm text-muted-foreground">Shoppers trust shops they can see. Your photo or logo appears with {shop?.name ?? 'your shop'} on every outfit, in messages and on orders.</p>
                 </div>
                 <ProfilePhotoField name={shop?.name ?? user?.displayName} required />
               </div>
@@ -321,10 +321,10 @@ export default function SellPage() {
               <SoundField value={sound} onChange={setSound} />
 
               <div className="space-y-2">
-                  <Label htmlFor="title" className="text-lg font-medium">Product Title</Label>
+                  <Label htmlFor="title" className="text-lg font-medium">Outfit name</Label>
                   <div className="relative">
                       <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="title" placeholder="e.g., Vintage Denim Jacket" className="pl-10 h-12 text-base" required value={formValues.title} onChange={handleInputChange} />
+                      <Input id="title" placeholder="e.g. Vintage denim jacket" className="pl-10 h-12 text-base" required value={formValues.title} onChange={handleInputChange} />
                   </div>
               </div>
 
@@ -346,7 +346,7 @@ export default function SellPage() {
                           onWrite={(text) => setFormValues((prev) => ({ ...prev, description: text }))}
                       />
                   </div>
-                  <Textarea id="description" placeholder="Describe your outfit, its condition, material, etc." className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
+                  <Textarea id="description" placeholder="Describe the outfit: condition, fabric, fit…" className="min-h-[120px] text-base" required value={formValues.description} onChange={handleInputChange} />
                   <MentionSuggestions value={formValues.description} onChange={(description) => setFormValues((prev) => ({ ...prev, description }))} />
               </div>
 
@@ -362,7 +362,7 @@ export default function SellPage() {
                       <Label htmlFor="size" className="text-lg font-medium">Size</Label>
                       <div className="relative">
                           <Shirt className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input id="size" placeholder="e.g., Medium, 42, 10" className="pl-10 h-12 text-base" required value={formValues.size} onChange={handleInputChange} />
+                          <Input id="size" placeholder="e.g. M, 42, 10" className="pl-10 h-12 text-base" required value={formValues.size} onChange={handleInputChange} />
                       </div>
                   </div>
               </div>
@@ -383,17 +383,17 @@ export default function SellPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                      <Label htmlFor="color" className="text-lg font-medium">Color</Label>
+                      <Label htmlFor="color" className="text-lg font-medium">Colour</Label>
                       <div className="relative">
                           <Palette className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input id="color" placeholder="e.g., Blue" className="pl-10 h-12 text-base" required value={formValues.color} onChange={handleInputChange}/>
+                          <Input id="color" placeholder="e.g. Blue" className="pl-10 h-12 text-base" required value={formValues.color} onChange={handleInputChange}/>
                       </div>
                   </div>
                   <div className="space-y-2">
                       <Label htmlFor="brand" className="text-lg font-medium">Brand</Label>
                       <div className="relative">
                           <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input id="brand" placeholder="e.g., Levi's" className="pl-10 h-12 text-base" value={formValues.brand} onChange={handleInputChange}/>
+                          <Input id="brand" placeholder="e.g. Levi's" className="pl-10 h-12 text-base" value={formValues.brand} onChange={handleInputChange}/>
                       </div>
                   </div>
               </div>
@@ -402,7 +402,7 @@ export default function SellPage() {
                   <Label htmlFor="stock" className="text-lg font-medium">Quantity in stock</Label>
                   <div className="relative">
                       <Boxes className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="stock" type="number" min="0" step="1" placeholder="e.g., 5 (leave empty if you don't count)" className="pl-10 h-12 text-base" value={formValues.stock} onChange={handleInputChange}/>
+                      <Input id="stock" type="number" min="0" step="1" placeholder="e.g. 5 (leave empty if you don't track stock)" className="pl-10 h-12 text-base" value={formValues.stock} onChange={handleInputChange}/>
                   </div>
               </div>
 
@@ -410,12 +410,12 @@ export default function SellPage() {
                   <Label htmlFor="condition" className="text-lg font-medium">Condition</Label>
                   <div className="relative">
                       <Info className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="condition" placeholder="e.g., New with tags, Like new, Used" className="pl-10 h-12 text-base" required value={formValues.condition} onChange={handleInputChange}/>
+                      <Input id="condition" placeholder="e.g. New with tags, Like new, Used" className="pl-10 h-12 text-base" required value={formValues.condition} onChange={handleInputChange}/>
                   </div>
               </div>
 
               <div className="space-y-2">
-                  <Label htmlFor="contact" className="text-lg font-medium">Contact Info</Label>
+                  <Label htmlFor="contact" className="text-lg font-medium">Contact details</Label>
                   <div className="relative">
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                       <Input id="contact" type="text" placeholder="Your phone, email, or chat link" className="h-12 text-base pl-10" required value={formValues.contact} onChange={handleInputChange}/>
@@ -423,7 +423,7 @@ export default function SellPage() {
               </div>
               
               <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={isSubmitting || isPreparingPhoto}>
-                  {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : 'List Product'}
+                  {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : 'List outfit'}
               </Button>
             </form>
             )}

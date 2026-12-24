@@ -390,7 +390,7 @@ function productFields(body) {
     fields.price = price;
   }
   if (body.status !== undefined) {
-    if (!['active', 'archived', 'draft'].includes(body.status)) fail(400, 'invalid_status', 'Invalid status.');
+    if (!['active', 'archived', 'draft'].includes(body.status)) fail(400, 'invalid_status', 'Choose a valid order status.');
     fields.status = body.status;
   }
   // A % off shown on the post: 1–90, and 0 (or null) takes it off again.
@@ -567,7 +567,7 @@ route('POST', '/api/auth/guest', ({ user }) => {
 });
 
 route('GET', '/api/auth/me', ({ user }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   return { user: publicUser(user) };
 });
 
@@ -653,7 +653,7 @@ function welcome(userId, name, role) {
     type: 'account',
     title: `Welcome to Saligue, ${name}!`,
     // One account for everything, so one welcome: shopping and selling both start from it.
-    body: 'Your account is ready. Try anything on in the Fitting Room, or post your first outfit to sell it.',
+    body: 'Your account is ready. See any outfit on yourself in the Fitting Room, or list your first outfit for sale.',
     link: '/mirror',
   });
 }
@@ -674,7 +674,7 @@ route('POST', '/api/auth/forgot', ({ body }) => {
     sendEmail(account.email, {
       subject: 'Reset your Saligue password',
       lines: [
-        `Hi ${account.display_name || ''}, we got a request to reset your password.`,
+        `Hi ${account.display_name || ''}, we received a request to reset your password.`,
         'The link works for one hour. If you did not ask for this, ignore this email; your password stays the same.',
       ],
       button: { label: 'Choose a new password', url: `/reset-password?token=${token}` },
@@ -740,7 +740,7 @@ const suspendRefusal = (account) => {
 function liftIfOver(account) {
   if (!account?.suspended || !account.suspended_until || account.closure_requested_at || account.suspended_until > now()) return account;
   db.prepare('update users set suspended = 0, suspend_reason = null, suspended_at = null, suspended_until = null, suspend_appeal = null, suspend_appeal_at = null where id = ? and suspended = 1').run(account.id);
-  notify(account.id, { type: 'account', title: 'Your Saligue account is open again', body: 'Your suspension has ended. Please keep to the Terms of Service.', link: '/' });
+  notify(account.id, { type: 'account', title: 'Your Saligue account is open again', body: 'Your suspension has ended. Please continue to follow the Terms of Service.', link: '/' });
   return db.prepare('select * from users where id = ?').get(account.id);
 }
 
@@ -765,7 +765,7 @@ const CODE_MAIL = {
   sign_in: (name) => ({
     subject: 'Your Saligue sign-in code',
     title: 'Your sign-in code',
-    lines: [`Hi ${name}, here is the code that finishes signing in. It works once, for ten minutes.`, 'If you did not try to sign in, change your password: someone has it.'],
+    lines: [`Hi ${name}, here is the code that finishes signing in. It works once, for ten minutes.`, 'If this wasn’t you, change your password now: someone else knows it.'],
   }),
   on: (name) => ({
     subject: 'Turn on two-step sign-in for Saligue',
@@ -898,7 +898,7 @@ function sameGmailInbox(email) {
 
 async function googleIdentity(credential) {
   const clientId = googleClientId();
-  if (!clientId) fail(503, 'google_not_configured', 'Google sign-in is not switched on yet.');
+  if (!clientId) fail(503, 'google_not_configured', 'Google sign-in is not available yet. Please log in with your email address.');
   // GOOGLE_TOKENINFO_URL is only for the tests' stand-in; everyone else asks Google.
   const tokeninfo = process.env.GOOGLE_TOKENINFO_URL || 'https://oauth2.googleapis.com/tokeninfo';
   const response = await fetch(`${tokeninfo}?id_token=${encodeURIComponent(String(credential ?? ''))}`);
@@ -1021,7 +1021,7 @@ route('DELETE', '/api/push', ({ user, url }) => {
 
 // Download my data: everything Saligue keeps about the person, as one JSON file (no lock-in).
 route('GET', '/api/auth/me/export', ({ user, res }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const id = user.id;
   const all = (sql, ...args) => db.prepare(sql).all(...args);
   const data = {
@@ -1123,7 +1123,7 @@ function eraseAccount(user, note = 'Account deleted by its owner') {
 }
 
 route('POST', '/api/auth/me/delete', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   if (String(body.confirm ?? '').trim().toUpperCase() !== 'DELETE') fail(400, 'not_confirmed', 'Type DELETE to confirm.');
   if (user.admin_level === 1) fail(403, 'main_admin', 'The main admin can’t delete their account. Give main admin to someone else first.');
   const open = db.prepare("select count(*) as n from orders where (buyer_id = ? or seller_id = ?) and status in ('placed', 'confirmed', 'shipped')").get(user.id, user.id).n;
@@ -1138,7 +1138,7 @@ route('POST', '/api/auth/me/delete', ({ user, body }) => {
 });
 
 route('PATCH', '/api/auth/me', async ({ user, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   if (body.displayName !== undefined) {
     const name = String(body.displayName).trim().slice(0, 80);
     if (!name) fail(400, 'missing_name', 'Please enter your name.');
@@ -1333,7 +1333,7 @@ route('POST', '/api/products', async ({ user, body }) => {
 });
 
 route('PATCH', '/api/products/([\\w-]+)', async ({ user, params, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const before = ownProduct(user, params[0]);
   const fields = productFields(body);
   // During a live deal or a discount the app shows the lower price: sent back unchanged (as the edit form does),
@@ -1408,7 +1408,7 @@ function deleteProducts(ids) {
 }
 
 route('DELETE', '/api/products/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   ownProduct(user, params[0]);
   deleteProducts([params[0]]);
   return { ok: true };
@@ -1482,7 +1482,7 @@ route('GET', '/api/me/following/resaligues', ({ user }) => {
 // Pin: a shop keeps up to 3 of its items at the top of its profile.
 const MAX_PINS = 3;
 route('POST', '/api/products/([\\w-]+)/pin', ({ user, body, params }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const p = db.prepare('select id, seller_id, pinned_at from products where id = ?').get(params[0]);
   if (!p) fail(404, 'not_found', 'This outfit no longer exists.');
   if (p.seller_id !== user.id) fail(403, 'not_yours', 'Only the shop can pin its outfits.');
@@ -1503,7 +1503,7 @@ route('GET', '/api/products/([\\w-]+)/download', async ({ user, params, url, req
   if (!p) fail(404, 'not_found', 'This outfit no longer exists.');
   const who = user?.id ?? clientIp(req);
   const recent = (downloads.get(who) ?? []).filter((t) => t > Date.now() - 3_600_000);
-  if (recent.length >= 20) fail(429, 'too_many_downloads', 'You downloaded a lot just now. Try again in an hour.');
+  if (recent.length >= 20) fail(429, 'too_many_downloads', 'You’ve reached the download limit for now. Please try again in an hour.');
   downloads.set(who, [...recent, Date.now()]);
   const seller = db.prepare('select * from users where id = ?').get(p.seller_id);
   const label = seller?.username || (seller?.role === 'seller' ? shopNameOf(seller) : personNameOf(seller));
@@ -1693,7 +1693,7 @@ route('POST', '/api/products/([\\w-]+)/comments', ({ user, params, body }) => {
   const name = user.is_guest ? 'Guest' : user.display_name || user.email?.split('@')[0] || 'Saligue user';
   const rules = commentRules(product.seller_id, user);
   const recent = db.prepare('select count(*) as n from comments where user_id = ? and created_at > ?').get(user.id, new Date(Date.now() - 60_000).toISOString()).n;
-  if (recent >= 8) fail(429, 'too_many', 'Slow down a little — wait a minute.');
+  if (recent >= 8) fail(429, 'too_many', 'You’re commenting quickly. Please wait a minute and try again.');
   const parent = body.parentId ? db.prepare('select id, user_id from comments where id = ? and product_id = ?').get(String(body.parentId), product.id) : null;
   if (body.parentId && !parent) fail(404, 'not_found', 'That comment was removed.');
   const id = randomUUID();
@@ -1719,7 +1719,7 @@ route('POST', '/api/products/([\\w-]+)/comments', ({ user, params, body }) => {
 });
 
 route('DELETE', '/api/comments/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const comment = db.prepare('select c.*, p.seller_id from comments c join products p on p.id = c.product_id where c.id = ?').get(params[0]);
   if (!comment) return { ok: true };
   // Once sent, a comment stays: only the shop that owns the item (or a moderator) can remove it.
@@ -1770,7 +1770,7 @@ route('GET', '/api/looks/cart', ({ user }) => {
   return cartLook(user);
 });
 route('DELETE', '/api/looks/cart/items/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   db.prepare('delete from cart_history where user_id = ? and product_id = ?').run(user.id, params[0]);
   return cartLook(user);
 });
@@ -1963,7 +1963,7 @@ route('POST', '/api/stories', async ({ user, body }) => {
 
 // Watching a story. The author's own view is not counted, so "watched by" means other people.
 route('POST', '/api/stories/([\\w-]+)/seen', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const s = db.prepare('select id, user_id from stories where id = ?').get(params[0]);
   if (!s) fail(404, 'not_found', 'That story has already gone.');
   if (s.user_id !== user.id) db.prepare('insert or ignore into story_views (story_id, user_id, created_at) values (?, ?, ?)').run(s.id, user.id, now());
@@ -2053,7 +2053,7 @@ function storyChat(user, otherId) {
 }
 
 route('DELETE', '/api/stories/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const s = db.prepare('select id, user_id, media from stories where id = ?').get(params[0]);
   if (!s) fail(404, 'not_found', 'That story has already gone.');
   if (s.user_id !== user.id && user.admin_level !== 1) fail(403, 'not_yours', 'That is not your story.');
@@ -2084,7 +2084,7 @@ const closeFriendOut = (u) => ({ id: u.id, name: u.display_name || u.username ||
 // this account — someone it follows, or someone who follows it — exactly the rule a direct chat uses, so a stranger
 // cannot be put on the list.
 route('GET', '/api/close-friends', ({ user }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const friends = db.prepare('select u.* from close_friends f join users u on u.id = f.friend_id where f.user_id = ? order by u.display_name').all(user.id);
   const people = db.prepare(`select u.* from users u where u.id != ? and u.is_guest = 0 and u.suspended = 0
       and (exists (select 1 from follows f where f.follower_id = u.id and f.seller_id = ?)
@@ -2096,7 +2096,7 @@ route('GET', '/api/close-friends', ({ user }) => {
 route('POST', '/api/close-friends/([\\w-]+)', ({ user, params, body }) => {
   if (!user || user.is_guest) fail(401, 'not_signed_in', 'Create an account to choose close friends.');
   const friendId = params[0];
-  if (friendId === user.id) fail(400, 'own_account', 'That is you.');
+  if (friendId === user.id) fail(400, 'own_account', 'You can’t add yourself.');
   const add = body.in !== false;
   if (add) {
     if (!connected(user.id, friendId)) fail(403, 'not_connected', 'You can add people you are connected to: someone you follow, or someone who follows you.');
@@ -2153,7 +2153,7 @@ route('POST', '/api/products/([\\w-]+)/questions', ({ user, params, body }) => {
   const text = String(body.text ?? '').trim().slice(0, 300);
   if (text.length < 3) fail(400, 'empty', 'Write your question first.');
   const recent = db.prepare('select count(*) as n from product_questions where user_id = ? and created_at > ?').get(user.id, new Date(Date.now() - 3_600_000).toISOString()).n;
-  if (recent >= 10) fail(429, 'too_many', 'Slow down a little — try again in an hour.');
+  if (recent >= 10) fail(429, 'too_many', 'You’ve asked several questions. Please try again in an hour.');
   const id = randomUUID();
   db.prepare('insert into product_questions (id, product_id, user_id, text, created_at) values (?, ?, ?, ?, ?)').run(id, product.id, user.id, text, now());
   broadcast('questions', { productId: product.id });
@@ -2163,7 +2163,7 @@ route('POST', '/api/products/([\\w-]+)/questions', ({ user, params, body }) => {
 });
 // The shop's questions across all its items, waiting ones first (Seller Center → Questions).
 route('GET', '/api/seller/questions', ({ user }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   return db.prepare('select q.*, p.name as product_name, coalesce(p.cutout, p.image) as product_image from product_questions q join products p on p.id = q.product_id where p.seller_id = ? order by q.answer is null desc, q.created_at desc limit 200')
     .all(user.id).map((q) => ({ ...questionOut(q, user, user.id), productId: q.product_id, productName: q.product_name, productImage: q.product_image }));
 });
@@ -2195,7 +2195,7 @@ const morePhotos = (product) => (Array.isArray(parse(product.photos)) ? parse(pr
 const roomForMore = (product) => ITEM_MEDIA_MAX - 1 - (product.video ? 1 : 0) - morePhotos(product).length;
 
 route('POST', '/api/products/([\\w-]+)/photos', ({ user, params, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const product = ownProduct(user, params[0]);
   if (roomForMore(product) <= 0) fail(400, 'too_many_media', `An outfit has up to ${ITEM_MEDIA_MAX} photos and videos (${ITEM_MEDIA_MAX} photos, or ${ITEM_MEDIA_MAX - 1} and a video).`);
   const image = String(body?.image ?? '');
@@ -2209,7 +2209,7 @@ route('POST', '/api/products/([\\w-]+)/photos', ({ user, params, body }) => {
 
 // Reorders or removes more photos: only photos the item already has, each once.
 route('PUT', '/api/products/([\\w-]+)/photos', ({ user, params, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const product = ownProduct(user, params[0]);
   const had = morePhotos(product);
   const wanted = Array.isArray(body?.photos) ? body.photos.map(String) : null;
@@ -2220,7 +2220,7 @@ route('PUT', '/api/products/([\\w-]+)/photos', ({ user, params, body }) => {
 });
 
 route('DELETE', '/api/products/([\\w-]+)/video', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   ownProduct(user, params[0]);
   db.prepare('update products set video = null, video_poster = null, video_duration = null where id = ?').run(params[0]);
   broadcast('products');
@@ -2253,7 +2253,7 @@ route('GET', '/api/products/([\\w-]+)/sound', ({ params }) => {
 
 // Sets an item's sound: a new clip (`data`), or a sound already on Saligue (`from`: its key).
 route('PUT', '/api/products/([\\w-]+)/sound', ({ user, params, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   ownProduct(user, params[0]);
   let data, name, duration;
   if (body.from) {
@@ -2355,7 +2355,7 @@ route('POST', '/api/orders', ({ user, body }) => {
     const groups = new Map();
     for (const line of lines) {
       const quantity = Math.floor(Number(line.quantity));
-      if (!(quantity >= 1 && quantity <= 99)) fail(400, 'invalid_quantity', 'Invalid quantity.');
+      if (!(quantity >= 1 && quantity <= 99)) fail(400, 'invalid_quantity', 'Choose a valid quantity.');
       const product = db.prepare("select * from products where id = ? and status = 'active' and hidden = 0").get(String(line.productId));
       if (!product) fail(409, 'unavailable', 'An outfit in your cart is no longer available.');
       if (product.seller_id === user.id) fail(400, 'own_item', `"${product.name}" is your own outfit.`);
@@ -2456,12 +2456,12 @@ route('GET', '/api/orders', ({ user, url }) => {
 });
 
 route('PATCH', '/api/orders/([\\w-]+)', ({ user, params, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const order = db.prepare('select * from orders where id = ?').get(params[0]);
   if (!order) fail(404, 'not_found', 'Order not found.');
   if (order.seller_id === user.id) {
-    if (body.status !== undefined && !ORDER_STATUSES.includes(body.status)) fail(400, 'invalid_status', 'Invalid status.');
-    if (body.paymentStatus !== undefined && !['unpaid', 'paid'].includes(body.paymentStatus)) fail(400, 'invalid_status', 'Invalid payment status.');
+    if (body.status !== undefined && !ORDER_STATUSES.includes(body.status)) fail(400, 'invalid_status', 'Choose a valid order status.');
+    if (body.paymentStatus !== undefined && !['unpaid', 'paid'].includes(body.paymentStatus)) fail(400, 'invalid_status', 'Choose a valid payment status.');
     // A payment confirmed by Flutterwave can't be undone by hand.
     if (body.paymentStatus === 'unpaid' && order.payment_ref) fail(400, 'paid_online', 'This order was paid online; the payment cannot be removed here.');
     if (order.status === 'cancelled' && body.status && body.status !== 'cancelled') fail(400, 'cancelled', 'A cancelled order cannot be reopened. Ask the buyer to order again.');
@@ -2750,7 +2750,7 @@ route('GET', '/api/conversations', ({ user }) => {
 // Puts a chat away for this account alone: it leaves the list and comes back when it is asked for. Nothing is
 // deleted, the other person is not told, and — unlike clearing — its messages stay readable.
 route('POST', '/api/conversations/([\\w-]+)/archive', ({ user, params, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const c = ownConversation(user, params[0]);
   const side = c.buyer_id === user.id ? 'buyer' : 'seller';
   const archived = body.archived !== false;
@@ -2764,7 +2764,7 @@ route('POST', '/api/conversations/([\\w-]+)/archive', ({ user, params, body }) =
 // with, and unsending that one deletes it, so a forward must never point at a file another message owns.
 route('POST', '/api/conversations/([\\w-]+)/forward', ({ user, params, body }) => {
   needFeature('messages');
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const to = ownConversation(user, params[0]);
   const source = db.prepare('select * from messages where id = ?').get(String(body.messageId ?? ''));
   if (!source) fail(404, 'not_found', 'Message not found.');
@@ -2799,7 +2799,7 @@ route('POST', '/api/conversations', ({ user, body }) => {
     // A person in your Clients or Network. With a shop it is the usual shop chat; otherwise a direct chat.
     const other = db.prepare('select id, role, shop, is_guest, suspended from users where id = ?').get(String(body.userId));
     if (!other || other.is_guest || other.suspended) fail(404, 'not_found', 'This account does not exist.');
-    if (other.id === user.id) fail(400, 'own_account', 'This is you.');
+    if (other.id === user.id) fail(400, 'own_account', 'That’s your own account.');
     if (user.is_guest) fail(401, 'not_signed_in', 'Create an account to message people.');
     if (blockedBetween(user.id, other.id)) fail(403, 'blocked', 'You can’t message this account.');
     // Every account is the same kind now (one account per person), so what makes it a shop chat is having a shop.
@@ -2838,7 +2838,7 @@ route('POST', '/api/conversations', ({ user, body }) => {
 });
 
 route('GET', '/api/conversations/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const c = ownConversation(user, params[0]);
   const messages = db.prepare('select * from messages where conversation_id = ? and created_at > ? order by created_at desc limit 300')
     .all(c.id, clearedAtOf(c, user)).reverse().map(messageOut);
@@ -2849,7 +2849,7 @@ route('GET', '/api/conversations/([\\w-]+)', ({ user, params }) => {
 
 route('POST', '/api/conversations/([\\w-]+)/messages', ({ user, params, body }) => {
   needFeature('messages');
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const c = ownConversation(user, params[0]);
   const id = addMessage(user, c, { text: body.text, productId: body.productId ? String(body.productId) : null, orderId: body.orderId ? String(body.orderId) : null });
   return messageOut(db.prepare('select * from messages where id = ?').get(id));
@@ -2857,7 +2857,7 @@ route('POST', '/api/conversations/([\\w-]+)/messages', ({ user, params, body }) 
 
 // Unsend: your own message disappears for both (its photo, video or voice note is deleted).
 route('DELETE', '/api/conversations/([\\w-]+)/messages/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const c = ownConversation(user, params[0]);
   const m = db.prepare('select * from messages where id = ? and conversation_id = ?').get(params[1], c.id);
   if (!m || m.sender_id !== user.id) fail(404, 'not_found', 'Message not found.');
@@ -2870,7 +2870,7 @@ route('DELETE', '/api/conversations/([\\w-]+)/messages/([\\w-]+)', ({ user, para
 });
 
 route('POST', '/api/conversations/([\\w-]+)/read', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const c = ownConversation(user, params[0]);
   db.prepare(`update conversations set ${c.buyer_id === user.id ? 'buyer_read_at' : 'seller_read_at'} = ? where id = ?`).run(now(), c.id);
   sendTo([c.buyer_id, c.seller_id], 'messages', { conversationId: c.id, read: true });
@@ -2880,7 +2880,7 @@ route('POST', '/api/conversations/([\\w-]+)/read', ({ user, params }) => {
 // Clears a chat for the account asking: their view of it is emptied and it leaves their list until a new message
 // arrives. The other person keeps their side, photos and voice notes included, and is not told.
 route('DELETE', '/api/conversations/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const c = ownConversation(user, params[0]);
   const side = c.buyer_id === user.id ? 'buyer' : 'seller';
   const time = now();
@@ -2935,7 +2935,7 @@ route('POST', '/api/products/([\\w-]+)/reviews', ({ user, params, body }) => {
 });
 
 route('DELETE', '/api/products/([\\w-]+)/reviews', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   transaction(() => {
     db.prepare('delete from reviews where product_id = ? and user_id = ?').run(params[0], user.id);
     refreshRating(params[0]);
@@ -2965,7 +2965,7 @@ route('POST', '/api/products/([\\w-]+)/view', ({ req, user, params }) => {
 // ---------------------------------------------------------------------------
 
 route('GET', '/api/seller/stats', ({ user, url }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const days = Math.min(365, Math.max(7, Math.floor(Number(url.searchParams.get('days')) || 30)));
   const start = new Date();
   start.setUTCHours(0, 0, 0, 0);
@@ -3043,7 +3043,7 @@ route('GET', '/api/seller/stats', ({ user, url }) => {
 
 // Several items at once from the dashboard: change status, or delete.
 route('POST', '/api/seller/products/bulk', ({ user, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const ids = Array.isArray(body.ids) ? body.ids.map(String).slice(0, 500) : [];
   if (!ids.length) fail(400, 'invalid', 'Select at least one item.');
   const action = String(body.action);
@@ -3210,7 +3210,7 @@ route('POST', '/api/payments/start', async ({ req, user, body }) => {
 });
 
 route('POST', '/api/payments/verify', async ({ user, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const payment = db.prepare('select * from payments where id = ? and user_id = ?').get(String(body.txRef ?? ''), user.id);
   if (!payment) fail(404, 'not_found', 'Payment not found.');
   const status = await settle(payment, { transactionId: body.transactionId ? String(body.transactionId) : undefined });
@@ -3449,7 +3449,7 @@ route('POST', '/api/lives/([\\w-]+)/drops/([\\w-]+)/claim', ({ user, params }) =
   const claim = transaction(() => {
     releaseLateClaims(drop.id);
     if (db.prepare("select 1 from live_claims where drop_id = ? and user_id = ? and status = 'held'").get(drop.id, user.id)) fail(409, 'already_claimed', 'You already have a place: pay for it from your bag.');
-    if (db.prepare("select count(*) as n from live_claims where drop_id = ? and status in ('held', 'paid')").get(drop.id).n >= drop.slots) fail(409, 'all_claimed', 'Someone was faster. Places come free again after ten minutes — stay close.');
+    if (db.prepare("select count(*) as n from live_claims where drop_id = ? and status in ('held', 'paid')").get(drop.id).n >= drop.slots) fail(409, 'all_claimed', 'Someone claimed it first. Unpaid places are released after ten minutes, so check back soon.');
     const row = { id: randomUUID(), drop_id: drop.id, user_id: user.id, name, status: 'held', created_at: now(), expires_at: new Date(Date.now() + CLAIM_MINUTES * 60_000).toISOString() };
     db.prepare('insert into live_claims (id, drop_id, user_id, name, status, created_at, expires_at) values (?, ?, ?, ?, ?, ?, ?)')
       .run(row.id, row.drop_id, row.user_id, row.name, row.status, row.created_at, row.expires_at);
@@ -3576,7 +3576,7 @@ route('POST', '/api/lives', async ({ user, body }) => {
   needFeature('live');
   if (!user || user.is_guest) fail(401, 'not_signed_in', 'Create an account to go live.');
   if (user.role !== 'seller') fail(403, 'not_a_seller', 'Create an account to go live.');
-  if (!liveSettings().enabled) fail(503, 'live_off', 'Live is not switched on yet.');
+  if (!liveSettings().enabled) fail(503, 'live_off', 'Live shopping is not available yet.');
   const title = String(body.title ?? '').trim().slice(0, 100);
   if (!title) fail(400, 'missing_title', 'Give your live a title.');
   // One live at a time per shop: an older one still marked live is closed.
@@ -3929,7 +3929,7 @@ route('POST', '/api/lives/([\\w-]+)/comments', ({ user, params, body }) => {
   }
   const window = Date.now() - 10_000;
   const recent = (liveCommentRuns.get(user.id) ?? []).filter((t) => t > window);
-  if (kind !== 'join' && recent.length >= 5) fail(429, 'too_many', 'Slow down a little — wait a few seconds.');
+  if (kind !== 'join' && recent.length >= 5) fail(429, 'too_many', 'You’re commenting quickly. Please wait a few seconds.');
   liveCommentRuns.set(user.id, [...recent, Date.now()]);
   // "joined" is shown once per person per live.
   if (kind === 'join' && db.prepare("select 1 from live_comments where live_id = ? and user_id = ? and kind = 'join'").get(live.id, user.id)) return { ok: true };
@@ -4846,7 +4846,7 @@ route('POST', '/api/lessons/([\\w-]+)/comments', ({ user, params, body }) => {
   const kind = body.kind === 'question' && !parent ? 'question' : 'comment';
   const rules = commentRules(lesson.user_id, user);
   const recent = db.prepare('select count(*) as n from lesson_comments where user_id = ? and created_at > ?').get(user.id, new Date(Date.now() - 60_000).toISOString()).n;
-  if (recent >= 8) fail(429, 'too_many', 'Slow down a little — wait a minute.');
+  if (recent >= 8) fail(429, 'too_many', 'You’re commenting quickly. Please wait a minute and try again.');
   const id = randomUUID();
   const quiet = hasHiddenWord(text, rules.words ?? []);
   db.prepare('insert into lesson_comments (id, lesson_id, user_id, parent_id, kind, text, hidden, created_at) values (?, ?, ?, ?, ?, ?, ?, ?)').run(id, lesson.id, user.id, parent?.id ?? null, kind, text, quiet ? 1 : 0, now());
@@ -5062,7 +5062,7 @@ route('POST', '/api/tips', async ({ req, user, body }) => {
 
 // The receiver's tips: totals, what is waiting to be paid out, and where to send it.
 route('GET', '/api/me/tips', ({ user }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   const rows = db.prepare("select t.*, u.display_name, u.email, u.is_guest from tips t join users u on u.id = t.from_user where t.to_user = ? and t.status = 'paid' order by t.paid_at desc limit 200").all(user.id);
   const account = db.prepare('select momo_number, momo_name from tip_accounts where user_id = ?').get(user.id) ?? db.prepare("select momo_number, momo_name from creators where user_id = ?").get(user.id);
   return {
@@ -5076,7 +5076,7 @@ route('GET', '/api/me/tips', ({ user }) => {
 });
 
 route('PUT', '/api/me/tips/account', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const number = String(body.momoNumber ?? '').trim().slice(0, 30);
   const name = String(body.momoName ?? '').trim().slice(0, 80);
   if (number.replace(/\D/g, '').length < 9 || name.length < 2) fail(400, 'invalid', 'Enter your Mobile Money number and the name on it.');
@@ -5172,12 +5172,12 @@ route('GET', '/api/admin/security/sign-ins', ({ user, url }) => {
 
 // The account's own sign-ins and attempts (where from, which device, and whether it looked like them).
 route('GET', '/api/me/sign-ins', ({ user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   return signInsOf(user.id);
 });
 // Signs this account out on every other phone and computer; this one stays signed in.
 route('POST', '/api/me/sign-out-others', ({ req, user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const token = tokenOf(req);
   const removed = db.prepare('delete from sessions where user_id = ? and token != ? and token != ?').run(user.id, sessionHash(token ?? ''), String(token ?? '')).changes;
   return { ok: true, removed };
@@ -5187,18 +5187,18 @@ route('POST', '/api/me/sign-out-others', ({ req, user }) => {
 // inbox, so someone who has only the password can change neither — and turning it on cannot happen by accident on a
 // deployment whose mail is not working, because a code that never arrives is a step that never completes.
 route('GET', '/api/me/two-factor', ({ user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   return { on: !!user.two_factor, email: user.email, ready: mailConfigured() };
 });
 route('POST', '/api/me/two-factor', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   if (!user.email) fail(400, 'no_email', 'This account has no email address, so a code cannot be sent.');
   const on = body.on === true;
   if (on === !!user.two_factor) fail(400, on ? 'already_on' : 'already_off', on ? 'Two-step sign-in is already on for this account.' : 'Two-step sign-in is already off for this account.');
   return { ticket: startCode(user, on ? 'on' : 'off'), email: user.email, minutes: CODE_TTL / 60_000 };
 });
 route('POST', '/api/me/two-factor/confirm', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   // What the ticket was asked for, not what the browser echoes back: an app that leaves `on` out must not turn the step
   // off (the first version did, which made a code mailed for "on" unusable), and a sign-in ticket proves an inbox but is
   // no permission to change this account.
@@ -5995,7 +5995,7 @@ function checkBadges() {
 const verificationOut = (v) => v && { id: v.id, type: v.type, legalName: v.legal_name, businessName: v.business_name, status: v.status, amount: v.amount, reference: v.reference, note: v.note, createdAt: v.created_at, decidedAt: v.decided_at };
 
 route('GET', '/api/verification', ({ user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const a = adSettings();
   const last = db.prepare('select * from verifications where user_id = ? order by created_at desc limit 1').get(user.id);
   const renewal = db.prepare("select id, reference, amount from verification_renewals where user_id = ? and status = 'pending_payment' order by created_at desc limit 1").get(user.id);
@@ -6048,7 +6048,7 @@ route('POST', '/api/verification', async ({ req, user, body }) => {
 
 // Renew the badge for a month (documents were already checked): online, or Mobile Money with a reference.
 route('POST', '/api/verification/renew', async ({ req, user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   needFeature('verification');
   if (!user.identity_checked) fail(400, 'not_checked', 'Send your documents first.');
   db.prepare("update verification_renewals set status = 'cancelled' where user_id = ? and status = 'pending_payment'").run(user.id);
@@ -6163,7 +6163,7 @@ const APPEAL_TARGETS = { product: 'products', lesson: 'lessons' };
 const appealTarget = (kind, id) => db.prepare(`select id, ${kind === 'product' ? 'name' : 'title'} as title, ${kind === 'product' ? 'seller_id' : 'user_id'} as owner, hidden from ${APPEAL_TARGETS[kind]} where id = ?`).get(id);
 
 route('POST', '/api/appeals', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   if (!APPEAL_TARGETS[body.kind]) fail(400, 'invalid', 'Choose what to appeal.');
   const target = appealTarget(body.kind, String(body.targetId ?? ''));
   if (!target || target.owner !== user.id) fail(404, 'not_found', 'Not found.');
@@ -6232,7 +6232,7 @@ route('POST', '/api/follow/([\\w-]+)', ({ user, params }) => {
   // Anyone with an account: shops, teachers and shoppers. Followers are someone's Clients; who they follow is their Network.
   const seller = db.prepare('select id, display_name, shop, role from users where id = ? and is_guest = 0 and suspended = 0').get(params[0]);
   if (!seller) fail(404, 'not_found', 'This account does not exist.');
-  if (seller.id === user.id) fail(400, 'own_shop', 'This is you.');
+  if (seller.id === user.id) fail(400, 'own_shop', 'That’s your own account.');
   if (blockedBetween(user.id, seller.id)) fail(403, 'blocked', 'You can’t follow this account.');
   const following = transaction(() => {
     if (db.prepare('select 1 from follows where follower_id = ? and seller_id = ?').get(user.id, seller.id)) {
@@ -6463,7 +6463,7 @@ const period = (offset = 0) => {
 };
 
 route('GET', '/api/creator', ({ user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const creator = db.prepare('select * from creators where user_id = ?').get(user.id);
   const month = earnings(period());
   const mine = month.rows.find((r) => r.userId === user.id) ?? null;
@@ -6548,7 +6548,7 @@ setInterval(watchTunnel, 60_000).unref();
 // A teacher's part of the Learning ads pool: this month so far (an estimate) and last month, with the points behind it.
 // It goes into their Saligue balance when the month closes.
 route('GET', '/api/teacher/earnings', ({ user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   return { share: adSettings().teacherShare, points: LESSON_POINTS, thisMonth: teacherEarnings(user.id, period()), lastMonth: teacherEarnings(user.id, period(-1)) };
 });
 
@@ -6557,7 +6557,7 @@ route('GET', '/api/teacher/earnings', ({ user }) => {
 const momoOf = (userId) => db.prepare('select momo_number as number, momo_name as name from tip_accounts where user_id = ?').get(userId)
   ?? db.prepare('select momo_number as number, momo_name as name from creators where user_id = ?').get(userId) ?? null;
 route('GET', '/api/me/wallet', ({ user }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const wallet = walletOf(user.id);
   const month = earnings(period()).rows.find((r) => r.userId === user.id)?.amount ?? 0;
   const teaching = teacherEarnings(user.id, period()).amount;
@@ -6574,7 +6574,7 @@ route('GET', '/api/me/wallet', ({ user }) => {
 });
 // Asks to withdraw an amount (from the minimum up to the balance); paid on the next payday, without approval.
 route('POST', '/api/me/wallet/withdraw', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const momo = body.momoNumber ? { number: String(body.momoNumber).trim(), name: String(body.momoName ?? '').trim() } : momoOf(user.id);
   let w;
   try {
@@ -6589,7 +6589,7 @@ route('POST', '/api/me/wallet/withdraw', ({ user, body }) => {
 });
 // Changed one's mind before payday: the amount comes back to the balance.
 route('DELETE', '/api/me/wallet/withdraw/([\\w-]+)', ({ user, params }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   try {
     cancelWithdrawal(user.id, params[0]);
   } catch (error) {
@@ -6601,7 +6601,7 @@ route('DELETE', '/api/me/wallet/withdraw/([\\w-]+)', ({ user, params }) => {
 
 // Where the money goes: the Mobile Money number on the account (also used for tips).
 route('PUT', '/api/me/wallet/momo', ({ user, body }) => {
-  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
   const number = String(body.momoNumber ?? '').trim().slice(0, 30);
   const name = String(body.momoName ?? '').trim().slice(0, 80);
   if (number.replace(/\D/g, '').length < 9 || name.length < 2) fail(400, 'invalid', 'Enter your Mobile Money number and the name on it.');
@@ -6863,7 +6863,7 @@ route('GET', '/api/me/notifications', ({ user }) => {
 });
 
 route('POST', '/api/me/notifications/read', ({ user, body }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   if (body.id) db.prepare('update notifications set read = 1 where id = ? and user_id = ?').run(String(body.id), user.id);
   else db.prepare('update notifications set read = 1 where user_id = ?').run(user.id);
   return { ok: true };
@@ -6872,14 +6872,14 @@ route('POST', '/api/me/notifications/read', ({ user, body }) => {
 // Removing a notification: one, or all of them. It only deletes the list entry — the email the same event sent
 // stays in the mailbox — so nothing about the order, chat or payout it announced changes.
 route('DELETE', '/api/me/notifications/([\\w-]+)', ({ user, params }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   db.prepare('delete from notifications where id = ? and user_id = ?').run(params[0], user.id);
   broadcast('notifications');
   return { ok: true };
 });
 
 route('DELETE', '/api/me/notifications', ({ user, url }) => {
-  if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+  if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
   // ?only=security clears just the security alerts (each opens Admin → Security), leaving orders and chats.
   if (url.searchParams.get('only') === 'security') db.prepare("delete from notifications where user_id = ? and link like '/admin?tab=security%'").run(user.id);
   else db.prepare('delete from notifications where user_id = ?').run(user.id);
@@ -6891,7 +6891,7 @@ route('DELETE', '/api/me/notifications', ({ user, url }) => {
 route('POST', '/api/support', ({ user, body }) => {
   if (!user) fail(401, 'not_signed_in', 'Please wait a moment and try again.');
   const message = String(body.message ?? '').trim();
-  if (!body.subject || !message) fail(400, 'incomplete', 'Please select a subject and write a message.');
+  if (!body.subject || !message) fail(400, 'incomplete', 'Please choose a subject and write your message.');
   db.prepare('insert into support_requests (id, user_id, name, email, contact, subject, message, source, created_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .run(randomUUID(), user.id, String(body.name ?? ''), String(body.email ?? ''), String(body.contact ?? ''), String(body.subject), message.slice(0, 5000), String(body.source ?? ''), now());
   return { ok: true };
@@ -7052,7 +7052,7 @@ route('POST', '/api/ai/tryon', async ({ user, body }) => {
   const recent = (tryOnRuns.get(user.id) ?? []).filter((t) => t > hour);
   // With the paid provider there is no daily limit; this only stops runaway scripts.
   const perHour = unlimitedTryOn() ? 300 : 20;
-  if (recent.length >= perHour) fail(429, 'too_many', 'You have made many realistic looks this hour. Try again a bit later.');
+  if (recent.length >= perHour) fail(429, 'too_many', 'You’ve reached this hour’s limit for realistic looks. Please try again later.');
   tryOnRuns.set(user.id, [...recent, Date.now()]);
   try {
     const look = await tryOn(
@@ -7158,7 +7158,7 @@ route('POST', '/api/ai/write', async ({ user, body }) => {
   if (!item.title && !item.category) fail(400, 'incomplete', 'Add the outfit’s title first, so the AI knows what it is.');
   const hour = Date.now() - 3_600_000;
   const recent = (writeRuns.get(user.id) ?? []).filter((t) => t > hour);
-  if (recent.length >= WRITE_PER_HOUR) fail(429, 'too_many', 'You used AI writing a lot this hour. Try again a bit later.');
+  if (recent.length >= WRITE_PER_HOUR) fail(429, 'too_many', 'You’ve reached this hour’s limit for AI writing. Please try again later.');
   writeRuns.set(user.id, [...recent, Date.now()]);
   // The seller's language, so the description matches the app they are using; English otherwise.
   const language = WRITE_LANGUAGES[body.lang] ?? WRITE_LANGUAGES.en;
@@ -7539,7 +7539,7 @@ function readBody(req) {
       try {
         resolveBody(JSON.parse(Buffer.concat(chunks).toString('utf8')));
       } catch {
-        reject(new HttpError(400, 'bad_request', 'Invalid request.'));
+        reject(new HttpError(400, 'bad_request', 'This request could not be processed. Please try again.'));
       }
     });
     req.on('error', reject);
@@ -7727,7 +7727,7 @@ const server = http.createServer(async (req, res) => {
     try {
       if (!featureOn('messages')) fail(403, 'feature_off', 'Messages are turned off for now.');
       const user = userOf(req);
-      if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+      if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
       const c = ownConversation(user, chatUpload[1]);
       const kind = chatUpload[2];
       const type = String(req.headers['content-type'] || '');
@@ -7759,7 +7759,7 @@ const server = http.createServer(async (req, res) => {
   if (lessonUpload) {
     try {
       const user = userOf(req);
-      if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please sign in.');
+      if (!user || user.is_guest) fail(401, 'not_signed_in', 'Please log in to continue.');
       const lesson = db.prepare('select * from lessons where id = ?').get(lessonUpload[1]);
       if (!lesson || lesson.user_id !== user.id) fail(404, 'not_found', 'Lesson not found.');
       if (!/^video\//.test(String(req.headers['content-type'] || ''))) fail(400, 'invalid_video', 'Choose a video file.');
@@ -7820,7 +7820,7 @@ const server = http.createServer(async (req, res) => {
   if (videoUpload) {
     try {
       const user = userOf(req);
-      if (!user) fail(401, 'not_signed_in', 'Please sign in.');
+      if (!user) fail(401, 'not_signed_in', 'Please log in to continue.');
       const product = ownProduct(user, videoUpload[1]);
       // A new video in place of the old one takes no more room; a first video needs a free place among the 10.
       if (!product.video && roomForMore(product) <= 0) fail(400, 'too_many_media', `An outfit has up to ${ITEM_MEDIA_MAX} photos and videos: remove a photo to add a video.`);
@@ -7850,7 +7850,7 @@ const server = http.createServer(async (req, res) => {
     // (A policy report is exempt: browsers post it as `application/csp-report`, and refusing it would throw away the
     // very warning it exists to carry.)
     if (!bearer && cookieToken(req) && ['POST', 'PUT', 'PATCH'].includes(req.method) && url.pathname !== CSP_REPORT_PATH && !String(req.headers['content-type'] || '').startsWith('application/json')) {
-      fail(403, 'forbidden', 'Invalid request.');
+      fail(403, 'forbidden', 'This request could not be processed. Please try again.');
     }
     body = ['POST', 'PUT', 'PATCH'].includes(req.method) ? await readBody(req) : {};
     user = userOf(req);

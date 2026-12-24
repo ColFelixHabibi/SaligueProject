@@ -66,10 +66,10 @@ export function WalletCard({ full }: { full?: boolean }) {
     try {
       await api('/me/wallet/withdraw', { body: { amount: Number(amount), momoNumber: momo.number, momoName: momo.name } });
       setAmount('');
-      toast({ title: t('Withdrawal asked'), description: `${t('Paid on')} ${payday}.` });
+      toast({ title: t('Withdrawal requested'), description: `${t('Paid on')} ${payday}.` });
       load();
     } catch (error) {
-      toast({ variant: 'destructive', title: t('Not asked'), description: friendlyError(error) });
+      toast({ variant: 'destructive', title: t('Withdrawal not requested'), description: friendlyError(error) });
     } finally {
       setBusy(false);
     }
@@ -80,7 +80,7 @@ export function WalletCard({ full }: { full?: boolean }) {
       await api(`/me/wallet/withdraw/${id}`, { method: 'DELETE' });
       load();
     } catch (error) {
-      toast({ variant: 'destructive', title: t('Not done'), description: friendlyError(error) });
+      toast({ variant: 'destructive', title: t('Something went wrong'), description: friendlyError(error) });
     } finally {
       setBusy(false);
     }

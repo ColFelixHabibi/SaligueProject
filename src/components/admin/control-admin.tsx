@@ -26,7 +26,7 @@ function useAct() {
       if (done) toast({ title: done });
       return r;
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
       return null;
     }
   };

@@ -156,7 +156,7 @@ export function LessonSlide({ lesson }: { lesson: Lesson }) {
       await fn();
       if (done) toast({ title: done });
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not done', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Something went wrong', description: friendlyError(error) });
     }
   };
   const share = async () => {

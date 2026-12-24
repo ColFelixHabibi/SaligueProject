@@ -77,7 +77,7 @@ export function LoginDialog({
       }
       toast({
         variant: 'destructive',
-        title: t('Login Failed'),
+        title: t('Login failed'),
         description: friendlyError(error),
       });
     } finally {
@@ -99,9 +99,9 @@ export function LoginDialog({
         <ScrollArea className="max-h-[90vh]">
             <Card className="rounded-lg border-0">
                 <DialogHeader className="p-6 pb-0">
-                    <DialogTitle className="text-3xl font-bold tracking-tight text-center">{t('Welcome Back')}</DialogTitle>
+                    <DialogTitle className="text-3xl font-bold tracking-tight text-center">{t('Welcome back')}</DialogTitle>
                     <DialogDescription className="text-muted-foreground text-center">
-                        {t('Log in to access your account and start styling.')}
+                        {t('Log in to shop, sell and see outfits on yourself.')}
                     </DialogDescription>
                 </DialogHeader>
                 <CardContent className="p-6">
@@ -127,7 +127,7 @@ export function LoginDialog({
                             </div>
                         </div>
 
-                        <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={busy}>{busy ? t('Logging in…') : t('Log In')}</Button>
+                        <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={busy}>{busy ? t('Logging in…') : t('Log in')}</Button>
                         </form>
                         {/* No date is collected here: a brand-new Google account is asked for it inside the button. */}
                         <GoogleButton onDone={() => setOpen(false)} onSuspended={(message, credential) => setSuspended({ message, proof: { credential } })} />

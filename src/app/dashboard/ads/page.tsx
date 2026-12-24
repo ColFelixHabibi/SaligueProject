@@ -85,7 +85,7 @@ export default function AdsPage() {
       toast({ title: 'Ad removed', description: c.creditUsed ? `${formatPrice(c.creditUsed)} is back in your ad balance.` : undefined });
       await load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not removed', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Ad not removed', description: friendlyError(error) });
     }
   };
   useEffect(() => {
@@ -133,7 +133,7 @@ export default function AdsPage() {
       await api(`/ads/campaigns/${c.id}/${c.status === 'active' ? 'pause' : 'resume'}`, { body: {} });
       await load();
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Not changed', description: friendlyError(error) });
+      toast({ variant: 'destructive', title: 'Ad not updated', description: friendlyError(error) });
     }
   };
 

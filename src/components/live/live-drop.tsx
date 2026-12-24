@@ -70,7 +70,7 @@ export function LiveDropCard({ drop, signedIn, busy, onClaim, onPay, onRelease, 
           </>
         ) : drop.open ? (
           <button type="button" onClick={() => onClaim(drop.id)} disabled={busy || !signedIn} title={signedIn ? 'Take a place' : 'Create an account to claim'} className="flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground disabled:opacity-60">
-            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} {signedIn ? t('Claim') : t('Sign in to claim')}
+            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} {signedIn ? t('Claim') : t('Log in to claim')}
           </button>
         ) : (
           <span className="rounded-full bg-muted px-3 py-1.5 text-xs font-bold text-muted-foreground">{t('All claimed')}</span>
@@ -117,7 +117,7 @@ export function DropsPanel({ drops, busy, onClose, bare }: { drops: LiveDrop[]; 
       ))}
     </div>
   ) : (
-    <p className="text-sm text-muted-foreground">No drops yet. Hold an outfit up with <b>Drop it</b> in your items, and it appears on everyone&apos;s screen to claim.</p>
+    <p className="text-sm text-muted-foreground">No drops yet. Hold an outfit up with <b>Drop it</b> in your outfits, and it appears on everyone&apos;s screen to claim.</p>
   );
   if (bare) return list;
   return (

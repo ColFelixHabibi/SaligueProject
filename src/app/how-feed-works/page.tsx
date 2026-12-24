@@ -62,7 +62,7 @@ export default function HowFeedWorksPage() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Saligue by INDECIANA</p>
         <h1 className="mt-1 text-3xl font-extrabold tracking-tight">How For You works</h1>
-        <p className="mt-2 text-muted-foreground">No secrets: this is how Saligue decides which items you see, and how you stay in control.</p>
+        <p className="mt-2 text-muted-foreground">No secrets: this is how Saligue decides which outfits you see, and how you stay in control.</p>
       </div>
       {SECTIONS.map((s) => (
         <section key={s.title} className="rounded-2xl border bg-card p-5">
